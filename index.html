@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人工智能导论 · 期末复习系统（6章知识点 + 题库 + 模拟卷 + 25天计划）</title>
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#ffffff; --text:#1f2430; --muted:#6b7280; --line:#e5e7eb;
+  --primary:#4f6ef7; --primary-soft:#e8edff; --accent:#0ea5a4; --accent-soft:#dcf7f6;
+  --s3:#e11d48; --s3-soft:#ffe4e6; --s2:#ea760c; --s2-soft:#fff1dc; --s1:#2563eb; --s1-soft:#dbeafe;
+  --ok:#16a34a; --ok-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --warn:#b45309; --warn-soft:#fef3c7;
+  --shadow:0 2px 10px rgba(20,30,60,.06); --radius:14px; --sidebar:270px; --top:60px;
+}
+[data-theme="dark"]{
+  --bg:#0f1218; --panel:#171b24; --text:#e6e8ee; --muted:#9aa3b2; --line:#2a3140;
+  --primary:#7c93ff; --primary-soft:#1e2745; --accent:#2dd4bf; --accent-soft:#0f2e2b;
+  --s3:#fb7185; --s3-soft:#3a1620; --s2:#fbbf24; --s2-soft:#3a2a0c; --s1:#60a5fa; --s1-soft:#15243d;
+  --ok:#4ade80; --ok-soft:#0f2e1a; --bad:#f87171; --bad-soft:#3a1414; --warn:#fcd34d; --warn-soft:#33260c;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 12px)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+a{color:var(--primary)}
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:50}
+.topbar .brand{font-weight:700;white-space:nowrap;font-size:15px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:11px;line-height:1.1}
+.searchbox{flex:1;max-width:520px;position:relative}
+.searchbox input{width:100%;padding:8px 12px 8px 34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px;outline:none}
+.searchbox input:focus{border-color:var(--primary)}
+.searchbox::before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6;pointer-events:none}
+.tabs{display:flex;gap:4px;margin-left:auto;overflow:auto}
+.tabs button{border:none;background:transparent;color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer;font-size:14px;white-space:nowrap}
+.tabs button.active{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.iconbtn{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:7px 10px;cursor:pointer;font-size:14px}
+#menuBtn{display:none}
+.sidebar{position:fixed;top:var(--top);left:0;bottom:0;width:var(--sidebar);overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 10px 40px;z-index:40}
+.side-title{font-size:12px;color:var(--muted);letter-spacing:1px;margin:6px 8px}
+.chap-item{border-radius:10px;margin-bottom:6px;border:1px solid var(--line)}
+.chap-item>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.chap-item>summary::-webkit-details-marker{display:none}
+.chap-item .num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.chap-item .bar{margin-left:auto;width:46px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.chap-item .bar i{display:block;height:100%;background:var(--ok);width:0}
+.kp-list{padding:4px 8px 8px 40px}
+.kp-list a{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text);text-decoration:none;padding:4px 6px;border-radius:6px}
+.kp-list a:hover{background:var(--primary-soft)}
+.lvl{display:inline-block;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;white-space:nowrap;font-weight:600}
+.lvl3{background:var(--s3-soft);color:var(--s3)}
+.lvl2{background:var(--s2-soft);color:var(--s2)}
+.lvl1{background:var(--s1-soft);color:var(--s1)}
+main{margin-left:var(--sidebar);padding:calc(var(--top) + 16px) 22px 60px;max-width:1100px}
+.view{display:none}
+.view.active{display:block}
+.hero{background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;border:1px solid var(--line)}
+.hero h1{margin:0 0 6px;font-size:22px}
+.hero p{margin:4px 0;color:var(--muted)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{font-size:22px;display:block;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.progress-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}
+.progress-track{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
+.progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .4s}
+details.chapter{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden}
+details.chapter>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:12px;background:var(--primary-soft)}
+details.chapter>summary::-webkit-details-marker{display:none}
+details.chapter>summary h2{margin:0;font-size:19px}
+details.chapter>summary .meta{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.chapter-body{padding:16px 20px}
+.intro{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:14px}
+.intro b{color:var(--accent)}
+details.kp{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+details.kp>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.kp>summary::-webkit-details-marker{display:none}
+details.kp>summary .kname{font-weight:700;font-size:15px}
+details.kp>summary .slides{font-size:12px;color:var(--muted);margin-left:auto}
+details.kp[open]{border-color:var(--primary)}
+.kp-body{padding:4px 16px 16px;border-top:1px dashed var(--line)}
+.kp-body h4{margin:12px 0 4px;font-size:13px;color:var(--primary);letter-spacing:.5px}
+.kp-body p{margin:4px 0}
+.frm{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:4px 0;font-family:"Cambria Math","Times New Roman",serif;font-size:16px}
+ul.tight{margin:4px 0;padding-left:20px}
+ul.tight li{margin:2px 0}
+.pitfall{background:var(--bad-soft);border-left:4px solid var(--bad);padding:8px 12px;border-radius:8px;margin:6px 0}
+.example{background:var(--ok-soft);border-left:4px solid var(--ok);padding:8px 12px;border-radius:8px;margin:6px 0}
+.note{background:var(--warn-soft);border-left:4px solid var(--warn);padding:8px 12px;border-radius:8px;margin:6px 0;font-size:14px}
+.why{font-size:13px;color:var(--muted)}
+table.tbl{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;max-width:100%}
+.tbl-wrap table.tbl{margin:0}
+.kp-body,.qcard,.exam-panel{overflow-wrap:anywhere}
+.frm{max-width:100%;overflow-x:auto;white-space:normal;word-break:break-word;line-height:1.9}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--primary-soft)}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.qhead .qid{font-weight:700;color:var(--primary)}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.tag.d-基础{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tag.d-提高{background:var(--s2-soft);color:var(--s2);border-color:transparent}
+.tag.d-综合{background:var(--s3-soft);color:var(--s3);border-color:transparent}
+.tag.t-选择,.tag.t-判断,.tag.t-填空{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.qhead .kp-refs{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.kp-chip{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);cursor:pointer;border:1px solid transparent;white-space:nowrap}
+.kp-chip:hover{border-color:var(--accent)}
+.stem{font-weight:600;margin:4px 0 8px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);cursor:pointer;font-size:14px;line-height:1.5}
+.opt:hover{border-color:var(--primary)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.judge-row{display:flex;gap:10px}
+.judge-row .opt{flex:1;justify-content:center;font-weight:600}
+.fill-input{width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
+.ans-box{margin-top:10px;border-radius:10px;padding:10px 14px;background:var(--bg);border:1px dashed var(--line);display:none}
+.ans-box.show{display:block}
+.ans-box .lbl{font-weight:700;color:var(--primary)}
+.ans-box .tip{background:var(--warn-soft);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:14px}
+.result{font-weight:700;margin-top:6px}
+.result.ok{color:var(--ok)}
+.result.bad{color:var(--bad)}
+.btn{border:none;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;background:var(--primary);color:#fff;font-weight:600}
+.btn.ghost{background:var(--bg);color:var(--text);border:1px solid var(--line);font-weight:500}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn.small{padding:4px 10px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:default}
+.qfoot{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.qfoot .spacer{flex:1}
+.star{cursor:pointer;font-size:18px;background:none;border:none;color:var(--muted)}
+.star.on{color:#f59e0b}
+.master-btn{border:1px solid var(--ok);background:var(--ok);color:#fff;border-radius:10px;padding:5px 12px;cursor:pointer;font-size:13px}
+.master-btn.done{background:var(--ok-soft);color:var(--ok)}
+.map-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;overflow:auto}
+.map-root{display:flex;flex-direction:column;align-items:center;gap:20px;min-width:760px}
+.map-node{background:var(--primary);color:#fff;border-radius:12px;padding:10px 26px;font-weight:700;text-align:center}
+.map-cols{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:100%}
+.map-col{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left}
+.map-col h4{margin:0 0 6px;font-size:14px;color:var(--primary);border-bottom:1px solid var(--line);padding-bottom:4px}
+.map-col li{font-size:12px;margin:2px 0}
+.map-col ul{padding-left:16px;margin:0}
+.map-links{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.map-links div{background:var(--accent-soft);border-radius:10px;padding:8px 12px;font-size:13px}
+.plan-table{width:100%;border-collapse:collapse;background:var(--panel);font-size:14px}
+.plan-table th,.plan-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.plan-table th{background:var(--primary-soft);position:sticky;top:var(--top)}
+.plan-table td.d{font-weight:700;color:var(--primary);white-space:nowrap}
+.plan-table tr.mock td{background:var(--s3-soft)}
+.exam-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.exam-bar{position:sticky;top:var(--top);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;margin-bottom:12px;z-index:20;flex-wrap:wrap}
+.exam-bar .timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--s3)}
+.part-title{font-weight:700;margin:18px 0 8px;padding:8px 12px;background:var(--primary-soft);border-radius:10px}
+.score-box{text-align:center;padding:20px}
+.score-box .big{font-size:48px;font-weight:800;color:var(--primary)}
+.selfscore{width:64px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.mark{background:var(--s2-soft);padding:0 4px;border-radius:4px}
+.hidden{display:none!important}
+@media(max-width:900px){
+  :root{--top:96px;--sidebar:min(280px,84vw)}
+  .topbar{height:auto;min-height:var(--top);flex-wrap:wrap;padding:8px 10px;gap:8px;align-items:center}
+  .topbar .brand{display:none}
+  #menuBtn{order:1}
+  .tabs{order:2;flex:1 1 auto;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{padding:8px 10px;font-size:13px}
+  #themeBtn{order:3}
+  .searchbox{order:4;flex:1 1 100%;max-width:none}
+  .searchbox input{font-size:16px;padding:9px 12px 9px 34px}
+  #menuBtn{display:inline-block}
+  .sidebar{transform:translateX(-100%);transition:transform .25s;box-shadow:var(--shadow)}
+  .sidebar.open{transform:none}
+  main{margin-left:0;padding:calc(var(--top) + 12px) 12px 70px;max-width:100%}
+  .hero{padding:14px 16px;border-radius:12px}
+  .hero h1{font-size:19px}
+  .hero p{font-size:14px}
+  .stat-row{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat{padding:8px 12px}
+  .stat b{font-size:19px}
+  details.chapter>summary{padding:12px 14px;gap:8px;flex-wrap:wrap}
+  details.chapter>summary h2{font-size:16px;width:100%}
+  details.chapter>summary .meta{margin-left:0;font-size:12px;gap:8px}
+  .chapter-body{padding:12px 12px}
+  details.kp>summary{padding:10px 12px;gap:6px}
+  details.kp>summary .kname{font-size:14px;flex:1 1 100%}
+  details.kp>summary .slides{margin-left:0;font-size:11px}
+  .kp-body{padding:2px 12px 14px}
+  .frm{font-size:14px;padding:6px 10px;display:block}
+  table.tbl{font-size:12.5px;min-width:460px}
+  table.tbl th,table.tbl td{padding:5px 7px}
+  .qcard{padding:12px 12px}
+  .qhead{gap:6px}
+  .qhead .kp-refs{margin-left:0;width:100%}
+  .stem{font-size:15px}
+  .opt{padding:11px 12px;font-size:14px}
+  .judge-row{gap:8px}
+  .btn,.master-btn{min-height:40px}
+  .btn.small{min-height:32px}
+  .exam-bar{top:calc(var(--top) - 8px);padding:8px 10px;gap:8px}
+  .exam-bar .timer{font-size:19px}
+  .part-title{font-size:14px;padding:7px 10px}
+  .score-box .big{font-size:38px}
+  .map-box{padding:12px;overflow-x:hidden}
+  .map-root{min-width:0;gap:14px}
+  .map-node{width:100%;padding:10px 14px;font-size:14px}
+  .map-cols{grid-template-columns:repeat(2,1fr);gap:8px}
+  .map-col{padding:8px}
+  .map-col h4{font-size:13px}
+  .map-col li{font-size:11.5px}
+  .plan-table{font-size:12.5px;min-width:600px}
+  .plan-table th,.plan-table td{padding:6px 8px}
+  .plan-table th{position:static}
+  .hero p,#examIntro{font-size:13.5px}
+  .empty{padding:24px 8px}
+}
+@media(max-width:560px){
+  .tabs button{padding:8px 8px;font-size:12.5px}
+  .map-cols{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .qid{font-size:13px}
+  .tag{font-size:10.5px;padding:2px 6px}
+  .kp-chip{font-size:10.5px}
+  .exam-bar .btn{padding:6px 10px}
+  .plan-table{min-width:560px}
+}
+@media print{.topbar,.sidebar{display:none}main{margin:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn" id="menuBtn" title="目录">☰</button>
+  <div class="brand">人工智能导论 · 期末复习系统<small>严格基于 6 章 PPT 整理</small></div>
+  <div class="searchbox"><input id="search" type="search" placeholder="搜索知识点 / 题目（如：反向传播、纳什均衡、决策树）"></div>
+  <nav class="tabs" id="tabs">
+    <button data-view="kp" class="active">知识点</button>
+    <button data-view="quiz">练习题</button>
+    <button data-view="map">知识图谱</button>
+    <button data-view="plan">25天计划</button>
+    <button data-view="exam">模拟试卷</button>
+    <button data-view="wrong">错题本 <span id="wrongCount"></span></button>
+  </nav>
+  <button class="iconbtn" id="themeBtn" title="切换深色/浅色">🌓</button>
+</header>
+
+<div id="scrim" style="display:none;position:fixed;inset:var(--top) 0 0 0;background:rgba(10,14,24,.45);z-index:39"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="side-title">章节目录</div>
+  <div id="sideChapters"></div>
+  <div class="side-title" style="margin-top:14px">整体进度</div>
+  <div class="progress-track" style="margin:0 6px"><i id="sideProgress"></i></div>
+  <div style="font-size:12px;color:var(--muted);padding:6px 6px" id="sideProgressText"></div>
+</aside>
+
+<main>
+  <section class="view active" id="view-kp">
+    <div class="hero">
+      <h1>期末冲刺复习总览</h1>
+      <p>共 <b id="statKp"></b> 个知识点、<b id="statQ"></b> 道分章练习题、1 套模拟卷（100 分 / 120 分钟）、25 天复习计划。所有内容均来自课件原文，课件未展开的地方会明确标注。</p>
+      <div class="stat-row" id="statRow"></div>
+      <div class="progress-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:14px"><span>学习进度（已掌握章节 / 6）</span><b id="progressText">0%</b></div>
+        <div class="progress-track"><i id="progressBar"></i></div>
+      </div>
+    </div>
+    <div id="kpContainer"></div>
+  </section>
+
+  <section class="view" id="view-quiz">
+    <div class="hero"><h1>分章练习题</h1><p>选择题 / 判断题点击选项立即判对错；其他题型点击“显示答案”。做错自动进入错题本，也可点 ⭐ 手动收藏。题目上方标签可跳转到对应知识点。</p>
+      <div class="stat-row" id="quizStats"></div></div>
+    <div id="quizContainer"></div>
+  </section>
+
+  <section class="view" id="view-map">
+    <div class="hero"><h1>全课程知识结构图</h1><p>第一章给出全课程的总览与三大流派；第二章的机器学习流程（数据 → 模型 → 训练 → 评估）是后面所有章节的方法论骨架；第三、四、五章分别展开“连接主义”的深度网络、“看”的计算机视觉与“行为主义”的强化学习；第六章把规划、多智能体与智能驾驶综合起来。</p></div>
+    <div class="map-box"><div id="mapContainer"></div></div>
+  </section>
+
+  <section class="view" id="view-plan">
+    <div class="hero"><h1>25 天复习计划</h1><p>按知识点数量与重要程度分配天数：第 3 章最深（9 天权重最大），第 2、5 章次之，第 1、4、6 章相对记忆型内容较多。最后 3 天用于模拟考试与查漏补缺。每天结束请在左侧目录把对应章节标记为“已掌握”。</p></div>
+    <div id="planContainer"></div>
+  </section>
+
+  <section class="view" id="view-wrong">
+    <div class="hero"><h1>错题本</h1><p>做错的题自动收录，点 ⭐ 可手动收藏；数据保存在浏览器本地（localStorage），刷新不丢失。点“移出”可删除。</p></div>
+    <div id="wrongContainer"></div>
+  </section>
+
+  <section class="view" id="view-exam">
+    <div class="hero"><h1>期末模拟试卷</h1><p id="examIntro"></p></div>
+    <div id="examContainer"></div>
+  </section>
+</main>
+
+<script>
+/* ===================== 数据区（由构建脚本合并） ===================== */
+const KP = {};
+const QS = {};
+let EXAM = null;
+let PLAN = [];
+/* ================= 第一章 人工智能概述 ================= */
+KP.ch1 = {
+  title: "第一章 人工智能概述",
+  intro: "本章回答三个问题：人工智能是什么（让机器做人能做的事，由“能”入“智”）、人类模仿“智能”的三种思路（符号主义、连接主义、行为主义）以及人工智能从古代机械玩偶到达特茅斯会议、再到深度学习与大模型的完整发展历程，最后介绍 AI 的研究领域、中国 AI 的特色与未来方向。",
+  links: "本章的三大流派是全课程的纲领：符号主义对应第六章的传统逻辑规划与规则系统；连接主义对应第三章深度神经网络与第四章计算机视觉；行为主义对应第五章强化学习。本章的历史事件（M-P 神经元、感知机、XOR 问题、反向传播）在第三章会再次展开公式层面的讲解。",
+  points: [
+    { id:"c1k1", name:"人工智能的定义与“由能入智”", level:2, slides:"PPT 第4、9、11 页",
+      plain:"让机器去做人能做的事，就叫人工智能。人对智能的追求先从“能”（干活、动作）开始，再到“智”（思考），所以叫“由能入智”。",
+      formal:"人工智能（Artificial Intelligence，AI）是计算机科学的一个分支，研究和开发用于模拟和增强人类智能的算法和系统。AI 系统能够感知环境、推理和学习，以执行复杂任务。PPT 给出四个角度：广义定义、功能性定义（理解、解释和回应复杂输入并决策）、目的导向定义（创造能独立完成任务的智能代理）、技术定义（涵盖机器学习、自然语言处理、机器人学、计算机视觉等子领域）。",
+      example:"鲁班削竹木为鹊“成而飞之，三日不下”、偃师的歌舞机器人、加扎利（1136—1206）的机器玩偶，都是先模仿人的“动作”；现代 AI 开始模仿人的“思想”。",
+      pitfalls:["把 AI 等同于机器人：PPT 明确 AI 是计算机科学的分支，机器人学只是其子领域之一。"],
+      link:"第一章总定义中的子领域（机器学习、深度学习、NLP、CV、强化学习）分别是第二至五章的主题。" },
+    { id:"c1k2", name:"弱人工智能与强人工智能", level:2, slides:"PPT 第10页",
+      plain:"弱 AI 是“专才”，只会做一件特定的事，没有自主意识；强 AI 是“通才”，理论上什么智能任务都能做，并拥有类人水平的理解和意识。",
+      formal:"弱人工智能（Weak AI）：专门针对特定任务设计，没有自主意识或广泛智能。强人工智能（Strong AI）：理论上能够完成任何具有智能的任务，拥有类人水平的理解和意识（目前仍为理论概念）。",
+      example:"PPT 同页指出 AI 的特点是“模仿人的智能全过程”。当前的人脸识别、语音助手都属于弱 AI；强 AI 目前仍只存在于理论中。",
+      pitfalls:["认为强人工智能已经实现——PPT 明确写“目前仍为理论概念”。"],
+      link:"第三章结尾提出“深度学习是要制造一个超级大脑，具有人类一样的智慧？”，可与强弱 AI 的区分一起理解。" },
+    { id:"c1k3", name:"人工智能三大流派：符号主义、连接主义、行为主义", level:3, slides:"PPT 第13—24页（共 12 页，本章篇幅最大）",
+      plain:"科学家不知道“智能”长什么样，于是从三个角度去模仿：符号主义像做数学题，用规则和推理；连接主义像模仿大脑，用很多“神经元”连成网络；行为主义像训练宠物，靠试错和奖惩来学。",
+      formal:"<table class='tbl'><tr><th>流派</th><th>切入角度</th><th>核心思路</th><th>核心技术</th><th>成果 / 应用</th><th>局限或发展</th></tr>"
+        +"<tr><td>符号主义</td><td>数学切入</td><td>智能行为可以通过操控符号和使用明确的规则来实现</td><td>规则和逻辑编程、专家系统（If-Then 生产规则）</td><td>国际象棋软件、医学诊断、法律分析、数学证明</td><td>20 世纪中后期繁荣；预设规则无法涵盖所有情况</td></tr>"
+        +"<tr><td>连接主义</td><td>生物切入</td><td>模拟人脑结构，大量简单计算单元（类似神经元）相互连接实现智能</td><td>神经网络、深度学习</td><td>图像识别（CNN）、语音识别、自动驾驶</td><td>随算力和数据增长成为当前主流</td></tr>"
+        +"<tr><td>行为主义</td><td>整个智慧体</td><td>关注智能体与环境的互动，通过“试错”和“学习”适应环境</td><td>强化学习（奖励和惩罚机制）</td><td>AlphaGo、机器人导航与控制</td><td>与连接主义结合增强动态环境适应能力</td></tr></table>",
+      formula:"符号主义示例（PPT 第14页）：如果天气低于 15 度，同时风很大、湿度很高 → 天会下雨。专家系统的生产规则：如果“病人有发烧和咳嗽”，那么“可能患有流感”。",
+      example:"PPT 第24页课堂提问“以下属于哪个流派”：深蓝战胜卡斯帕罗夫（符号主义）、AlphaGo 击败柯洁（行为主义）、无人驾驶汽车（连接主义）。",
+      pitfalls:["把 AlphaGo 归为符号主义：PPT 把 AlphaGo 作为行为主义（强化学习）的成果。","把“专家系统”归为连接主义：专家系统是符号主义的典型应用。","连接主义的“神经元排成一层，再多层连接”是结构描述；行为主义强调的是与环境的反馈，不强调结构。"],
+      why:"PPT 用 12 页连续讲解，并设有“以下属于哪个流派”的课堂提问，是本章最可能出选择题与简答题的地方。",
+      link:"三大流派分别对应第三/四章（连接主义）、第五章（行为主义）、第六章（符号主义与强化学习规划）。" },
+    { id:"c1k4", name:"三大流派的总结与融合（智能的来源）", level:1, slides:"PPT 第25—26页",
+      plain:"三种流派让机器变聪明的办法不一样：符号主义是人把规则教给机器；连接主义是机器自己从数据里学；行为主义是机器在和环境打交道的过程中学。现代 AI（如 DeepSeek）把三者融合在一起。",
+      formal:"符号主义靠人工赋予机器智能；连接主义是靠机器自行习得智能；行为主义在与环境的作用和反馈中获得智能。机器要想更“智能”，也需要不断学习。在 DeepSeek 中：符号主义提供逻辑和规则的基础（准确性和可解释性），连接主义通过神经网络实现学习和泛化能力，行为主义通过反馈和适应机制不断优化。",
+      example:"人类具有智能不仅因为有大脑，还能持续学习——PPT 用这句话引出“机器也要不断学习”。",
+      pitfalls:["三种流派并非互斥，PPT 强调“并非孤立存在，而是相互融合、相辅相成”。"] },
+    { id:"c1k5", name:"发展历程（一）：起步、黄金时代与寒冬", level:3, slides:"PPT 第29—35页",
+      plain:"AI 诞生初期大家相信“写规则就能变聪明”，于是有了达特茅斯会议和专家系统；但单层感知机连“异或”都算不出来，加上算力和数据不够、期望太高，资金被削减，AI 进入寒冬。",
+      formal:"<table class='tbl'><tr><th>阶段</th><th>时间</th><th>重要事件</th></tr>"
+        +"<tr><td>初步探索</td><td>1943 年</td><td>麦卡洛（Warren McCulloch）和皮茨（Walter Pitts）提出 M-P 神经元模型，第一个用数学公式描述神经元的模型，是二进制阈值模型（输入输出为 0/1），奠定了人工神经网络的理论基础</td></tr>"
+        +"<tr><td>起步阶段</td><td>1950s—1960s</td><td>1956 年达特茅斯会议，人工智能作为正式研究领域诞生；符号主义占主导；逻辑理论家程序、通用问题求解器（GPS，1957）；1958 年感知器模型（Perceptron）</td></tr>"
+        +"<tr><td>符号主义黄金时代</td><td>1960s—1970s</td><td>专家系统开始萌芽；知识表示为 If-Then 规则；美国国防高级研究计划局（DARPA）等政府资助增加</td></tr>"
+        +"<tr><td>瓶颈与寒冬</td><td>1970s—1980s</td><td>1969 年明斯基（Minsky）和帕珀特（Papert）在《感知器》一书中指出单层感知器无法解决线性不可分问题（如 XOR）；计算能力和数据不足；过高的期望；资金削减</td></tr></table>"
+        +"寒冬中的亮色：专家系统 MYCIN（医疗诊断）、形式化方法、计算机视觉和 NLP 的初步研究、Lisp 和 Prolog 语言。",
+      example:"PPT 用“如果病人有发烧和咳嗽，那么可能患有流感”说明专家系统把人类知识转化为可推理的规则。",
+      pitfalls:["年份混淆：1943 M-P 模型、1956 达特茅斯会议、1958 感知机、1969《感知器》一书指出 XOR 问题。","AI 诞生标志是 1956 年达特茅斯会议，不是 1943 年的 M-P 模型。","寒冬原因有多条（感知器局限、算力数据不足、期望过高、资金削减、缺乏有效算法），答简答题不要只写一条。"],
+      why:"PPT 用 7 页讲解发展历程，年份与人物密集，是选择题、填空题的高频来源。",
+      link:"M-P 神经元和感知机在第三章 1.1 节以公式形式详细展开；XOR 问题引出第三章的多层网络与 BP 算法。" },
+    { id:"c1k6", name:"发展历程（二）：连接主义复兴到现代 AI", level:2, slides:"PPT 第36—44页",
+      plain:"反向传播算法让多层网络能训练了，神经网络重新火起来；后来互联网带来数据、GPU 带来算力、大公司投入资金，深度学习爆发，强化学习结合深度学习造就 AlphaGo，2020 年后进入多模态和大模型时代。",
+      formal:"连接主义复兴（1980s—1990s）：Geoffrey Hinton 等人重新发现并推广反向传播算法；David Rumelhart 等提出并行分布式处理（PDP）理论；John Hopfield 1982 年提出 Hopfield 网络；1990 年代 Yann LeCun 等开发卷积神经网络识别手写数字；Sepp Hochreiter 等提出长短期记忆网络（LSTM）。现代 AI 崛起（2000—2015）：互联网海量数据、GPU 提升算力、深度学习与强化学习融合（AlphaGo）。2016—2020：AI 商业化（智能助手、推荐系统、自动驾驶）、伦理与法规讨论。2020 至今：多模态（DALL-E、ChatGPT）、大规模预训练模型（GPT、BERT）、人机协作。",
+      formula:"PPT 第41页思考题：为什么 GPU 的发展可以促进人工智能的发展？提示：GPU 的并行运行逻辑与神经网络中大量神经元同时计算的模式相匹配（PPT 以“GPU 运行逻辑”与“神经网络”两张图并列给出提示）。",
+      example:"AlphaGo 通过强化学习战胜围棋世界冠军；ChatGPT、GPT、BERT 等预训练模型推动生成式 AI。",
+      pitfalls:["反向传播是 Hinton 等人“重新发现并推广”，PPT 表述为 1980 年代。","LSTM 解决的是长序列数据（语音、文本）的“遗忘”问题。"],
+      link:"CNN、LSTM、Transformer、GPT、BERT 在第三章第二节逐一讲解；AlphaGo 在第五章作为强化学习应用出现。" },
+    { id:"c1k7", name:"麦卡洛-皮茨神经元模型与感知器模型的区别", level:2, slides:"PPT 第29—30、37页",
+      plain:"M-P 模型像一本写死的规则书，只会做与、或、非这类逻辑题；感知器会“从错误中进步”，判错了会自动调整，还有了可以调的偏置项。",
+      formal:"麦卡洛-皮茨神经元模型（1943）：第一个用数学公式描述神经元的模型，简单的二进制阈值模型，输入输出均为二进制值（0 或 1），用于模拟与、或、非等逻辑运算，适用于理论研究但缺乏实际应用能力。感知器模型是其升级版本：①从“死板”到“会学习”（判断错了会自动调整）；②从“单一标准”到“灵活判断”（引入偏置项）；③从“逻辑游戏”到“解决实际问题”；④从“理论概念”到“实用工具”。",
+      example:"PPT 第30页以逻辑“AND”运算为例说明 M-P 模型如何处理逻辑问题；感知器可根据身高、体重判断性别或识别简单图案。",
+      pitfalls:["感知器由罗森布拉特（Rosenblatt）于 1958 年提出（PPT 第32页），而 M-P 模型是 1943 年——注意区分。","感知器的局限：无法解决非线性问题（异或），1969 年由 Minsky 和 Papert 指出。"],
+      link:"第三章给出感知机的公式 y=f(Σxw+θ) 与学习步骤。" },
+    { id:"c1k8", name:"人工智能的研究与应用领域", level:2, slides:"PPT 第51—58页",
+      plain:"AI 不是一门单科，而是一组方向：让电脑从数据里学（机器学习）、用多层网络模拟大脑（深度学习）、理解语言（NLP）、看图（计算机视觉）、试错学策略（强化学习）、做机器人、模拟思维（认知计算）。",
+      formal:"<table class='tbl'><tr><th>领域</th><th>PPT 定义要点</th><th>主流方法 / 成果</th></tr>"
+        +"<tr><td>机器学习</td><td>研究算法和统计模型，使计算机能够从数据中学习和预测；数据驱动，寻找模式和规律</td><td>监督学习（决策树、支持向量机）、无监督学习（聚类）、半监督学习、集成学习（随机森林）</td></tr>"
+        +"<tr><td>深度学习</td><td>研究多层神经网络，以模拟人脑的学习过程</td><td>—</td></tr>"
+        +"<tr><td>自然语言处理</td><td>结构、理解、生成人的语言，使机器之间可以互相沟通</td><td>PPT 以 DeepSeek 与 ChatGPT 的“改规则对弈”说明语言生成与理解能力</td></tr>"
+        +"<tr><td>计算机视觉</td><td>使计算机能够从图像和视频中理解和提取信息</td><td>—</td></tr>"
+        +"<tr><td>强化学习</td><td>研究智能体如何通过与环境交互学习最优策略</td><td>AlphaGo 击败柯洁</td></tr>"
+        +"<tr><td>机器人学</td><td>研究机器人的设计、制造、操作和应用</td><td>运动规划、传感器融合、控制系统、行为生成；人形机器人</td></tr>"
+        +"<tr><td>认知计算</td><td>研究模拟人类思维过程的计算系统</td><td>认知架构、情感计算、自适应学习系统</td></tr></table>",
+      example:"垃圾邮件分类（机器学习）、Siri 语音助手（NLP）、看图识花（计算机视觉）。",
+      pitfalls:["PPT 对 NLP 的描述是“结构，理解，生成人的语言”，三者顺序不要写反或漏项。"],
+      link:"机器学习→第二章，深度学习→第三章，计算机视觉→第四章，强化学习→第五章，机器人/规划→第六章。" },
+    { id:"c1k9", name:"中国人工智能发展与 DeepSeek", level:1, slides:"PPT 第45—49、62—65页",
+      plain:"中国 AI 起步晚但发展快：80 年代起步、90 年代探索、2017 年上升为国家战略、2020 年代大模型崛起。DeepSeek 用 MoE 架构和开源策略证明了“更便宜也能做好 AI”。",
+      formal:"国内发展阶段：起步阶段（20 世纪 80 年代，集中在高校和科研机构）→ 探索阶段（90 年代至 21 世纪初）→ 快速发展阶段（2010 年代：2017 年国务院发布《新一代人工智能发展规划》，AI 上升为国家战略）→ 深化发展阶段（2020 年代至今：通义千问、DeepSeek、Manus 等大模型）。DeepSeek 的突破：MoE 架构（按需调用专家）、学习更快、硬件接触底层、数学推理/代码生成/中文理解优势、更快更便宜、开源。中国 AI 特色：应用驱动与场景创新、政府主导与政策扶持、产业协同、人口红利与数据优势、市场接受度高。",
+      example:"PPT 第46页“大模型的原有思维”需要大量数据、大量运算、大量能耗；第47页 DeepSeek 用 MoE 架构“按需调用专家，不用全员动工”。",
+      pitfalls:["《新一代人工智能发展规划》的发布时间是 2017 年。"] },
+    { id:"c1k10", name:"人工智能的未来发展方向", level:1, slides:"PPT 第60—61、64页",
+      plain:"未来 AI 从三个方向走：思路上跨学科、人机共生、自主学习；技术上改进深度学习、量子计算、边缘计算；应用上做个性化医疗、智能城市、个性化教育和环境监测。",
+      formal:"思路方向：跨学科整合、人机共生、自主学习与自适应性、多个人工智能体联合开拓（Manus）。技术方向：深度学习的进化、量子计算与 AI 结合、边缘计算与 AI 融合。应用方向：个性化医疗、智能城市和基础设施、教育领域的个性化学习、可持续发展与环境监测。人才需求：科研人员、数据专家、应用型人才、政策与规划专家、教育培训人才、国际交流人才、法律专家。",
+      example:"“人机共生”强调 AI 对人类生活的补充而非替代。",
+      pitfalls:["注意区分“思路方向 / 技术方向 / 应用方向”三个类别，不要把量子计算写到应用方向。"] }
+  ]
+};
+
+QS.ch1 = [
+  // ★★ 1-1
+  { id:"c1q1", type:"choice", diff:"基础", kp:["c1k1"], q:"PPT 中“由能入智”指的是：", opts:["从模仿人的动作（能干活）到模仿人的思想（能思考）","从计算机硬件发展到软件","从弱人工智能发展到强人工智能","从符号主义发展到连接主义"], a:"A",
+    an:"PPT 第11页：从模仿人的动作（能干活）到模仿人的思想（能思考），即“由能入智”。", tip:"“能”对应动作，“智”对应思想，不要和强弱 AI 混淆。" },
+  { id:"c1q2", type:"judge", diff:"基础", kp:["c1k1"], q:"按照 PPT 的定义，人工智能是计算机科学的一个分支，研究和开发用于模拟和增强人类智能的算法和系统。", a:"正确",
+    an:"这是 PPT 第9页的“广义定义”原文。", tip:"记住关键词“模拟和增强人类智能”。" },
+  // ★★ 1-2
+  { id:"c1q3", type:"choice", diff:"基础", kp:["c1k2"], q:"下列关于弱人工智能和强人工智能的说法，正确的是：", opts:["强人工智能目前已经广泛应用于人脸识别","弱人工智能拥有类人水平的理解和意识","强人工智能理论上能完成任何具有智能的任务，但目前仍是理论概念","弱人工智能具有自主意识和广泛智能"], a:"C",
+    an:"PPT 第10页：强 AI 理论上能完成任何智能任务并拥有类人水平的理解和意识（目前仍为理论概念）；弱 AI 专门针对特定任务，没有自主意识或广泛智能。", tip:"“目前仍为理论概念”是常考的判断点。" },
+  { id:"c1q4", type:"fill", diff:"提高", kp:["c1k2"], q:"专门针对特定任务设计、没有自主意识或广泛智能的人工智能称为________人工智能。", a:["弱","弱人工智能","Weak AI"],
+    an:"PPT 第10页：弱人工智能（Weak AI）。", tip:"与强 AI 的区别在于是否有自主意识和广泛智能。" },
+  // ★★★ 1-3
+  { id:"c1q5", type:"choice", diff:"基础", kp:["c1k3"], q:"“通过大量简单计算单元（类似神经元）相互连接来实现智能行为，通过大量数据训练网络自动调整连接权重进行学习”，这描述的是：", opts:["符号主义","连接主义","行为主义","专家系统"], a:"B",
+    an:"PPT 第20页：连接主义力求模拟人脑的结构，神经网络是其核心，深度学习是现代连接主义的重要方向。", tip:"看到“神经元、网络、权重”就想到连接主义。" },
+  { id:"c1q6", type:"choice", diff:"提高", kp:["c1k3"], q:"下列成果与流派的对应关系，错误的是：", opts:["深蓝战胜卡斯帕罗夫——符号主义","医学诊断专家系统——符号主义","AlphaGo 击败柯洁——行为主义","决策树分类——行为主义"], a:"D",
+    an:"PPT 第24页明确深蓝属符号主义、AlphaGo 属行为主义、无人驾驶属连接主义；决策树是机器学习方法（第1章第51页与第2章），不属于行为主义。", tip:"PPT 课堂提问的三组对应要背下来。" },
+  { id:"c1q7", type:"short", diff:"提高", kp:["c1k3"], q:"简述人工智能三大流派的核心思路、核心技术及代表性成果。",
+    a:"（1）符号主义：思路是智能行为可通过操控符号和使用明确规则实现；技术是规则和逻辑编程、专家系统；成果有国际象棋软件、医学诊断系统。（2）连接主义：思路是模拟人脑结构，由大量简单计算单元相互连接实现智能；技术是神经网络、深度学习；成果有图像识别、语音识别、自动驾驶。（3）行为主义：思路是关注智能体与环境的互动，通过试错和学习适应环境；技术是强化学习（奖励和惩罚机制）；成果有 AlphaGo、机器人导航。",
+    an:"按“思路—技术—成果”三栏对照 PPT 第14、20、22页作答，每个流派至少写出思路和一项成果。", tip:"不要把 AlphaGo 写成连接主义或符号主义。" },
+  // ★ 1-4
+  { id:"c1q8", type:"judge", diff:"基础", kp:["c1k4"], q:"符号主义是靠机器自行习得智能，连接主义是靠人工赋予机器智能。", a:"错误",
+    an:"PPT 第26页：符号主义靠人工赋予机器智能，连接主义是靠机器自行习得智能，行为主义在与环境的作用和反馈中获得智能。题干把前两者说反了。", tip:"三者顺序：人工赋予 → 自行习得 → 环境反馈。" },
+  // ★★★ 1-5
+  { id:"c1q9", type:"choice", diff:"基础", kp:["c1k5"], q:"人工智能作为一个正式的研究领域诞生的标志是：", opts:["1943 年麦卡洛-皮茨神经元模型","1956 年达特茅斯会议","1958 年感知器模型","1969 年《感知器》一书出版"], a:"B",
+    an:"PPT 第31页：1956 年在达特茅斯会议上，人工智能作为一个正式的研究领域诞生。", tip:"1943 年是 M-P 模型，不是 AI 学科的诞生。" },
+  { id:"c1q10", type:"choice", diff:"提高", kp:["c1k5"], q:"1969 年明斯基和帕珀特指出单层感知器的局限，导致连接主义研究陷入低谷。该局限是：", opts:["无法处理逻辑与、或、非运算","无法解决线性不可分问题（如异或问题）","参数量过大导致无法训练","需要大量带标签的数据"], a:"B",
+    an:"PPT 第32、34、37页：单层感知器无法解决线性不可分问题（如 XOR 问题），1969 年由 Minsky 和 Papert 指出。", tip:"XOR 是“线性不可分”的典型例子。" },
+  { id:"c1q11", type:"short", diff:"提高", kp:["c1k5"], q:"简述 20 世纪 70—80 年代人工智能进入“寒冬”的主要原因。",
+    a:"（1）感知器的局限性：单层感知器无法解决线性不可分问题（XOR）；（2）计算能力和数据不足；（3）过高的期望和未能实现的承诺；（4）资金削减（如 DARPA 减少投资）；（5）缺乏有效的算法，尤其难以处理不确定性和模糊性任务。",
+    an:"PPT 第34页列出五条原因，答出其中四条即可得满分。", tip:"不要只答“感知机的局限”一条。" },
+  // ★★ 1-6
+  { id:"c1q12", type:"choice", diff:"提高", kp:["c1k6"], q:"解决了长序列数据（如语音或文本）处理中“遗忘”问题的新型神经网络是：", opts:["Hopfield 网络","卷积神经网络","长短期记忆网络（LSTM）","感知机"], a:"C",
+    an:"PPT 第40页：Sepp Hochreiter 等人提出的长短期记忆网络（LSTM）解决了传统模型处理长序列数据时的“遗忘”问题。", tip:"Hopfield 网络对应“记忆与优化”，CNN 对应图像。" },
+  { id:"c1q13", type:"short", diff:"提高", kp:["c1k6"], q:"结合 PPT，说明为什么 GPU 的发展可以促进人工智能的发展。",
+    a:"PPT 第41页以“GPU 运行逻辑”和“神经网络”两张图并列提示：GPU 的并行运行方式与神经网络中大量神经元同时计算的模式相匹配，能大幅提升计算能力；计算能力的提升使更深、更大的神经网络可以训练，从而推动深度学习发展。",
+    an:"回答要点：并行计算 + 神经网络的结构匹配 + 算力提升带来更深的网络。", tip:"PPT 以图片形式提示，未给出文字结论，答题时从“并行”角度展开即可。" },
+  // ★★ 1-7
+  { id:"c1q14", type:"choice", diff:"提高", kp:["c1k7"], q:"与麦卡洛-皮茨神经元模型相比，感知器模型的“升级”不包括：", opts:["从“死板”到“会学习”，判断错了会自动调整","引入偏置项，使判断标准更灵活","从只能解决逻辑问题扩展到解决实际问题","能够解决异或等线性不可分问题"], a:"D",
+    an:"PPT 第37页列出四点升级，但同时指出感知器仍无法解决非线性问题（如异或问题）。", tip:"感知器不能解决 XOR，这是它的局限。" },
+  { id:"c1q15", type:"term", diff:"基础", kp:["c1k7"], q:"名词解释：麦卡洛-皮茨神经元模型。",
+    a:"由 Warren McCulloch 和 Walter Pitts 于 1943 年提出，是第一个用数学公式描述神经元的模型，奠定了人工神经网络的理论基础。它是一个简单的二进制阈值模型，输入和输出均为二进制值（0 或 1），主要用于模拟神经元的逻辑功能（如与、或、非），适用于理论研究但缺乏实际应用能力。",
+    an:"要点：1943 年、McCulloch 和 Pitts、第一个数学神经元模型、二进制阈值、与或非逻辑。", tip:"不要与 1958 年的感知机混淆。" },
+  // ★★ 1-8
+  { id:"c1q16", type:"choice", diff:"基础", kp:["c1k8"], q:"“研究智能体如何通过与环境交互学习最优策略”对应的人工智能研究领域是：", opts:["计算机视觉","自然语言处理","强化学习","认知计算"], a:"C",
+    an:"PPT 第55页：强化学习研究智能体如何通过与环境交互学习最优策略，即通过试错学会最佳策略。", tip:"“与环境交互、试错”是强化学习的关键词。" },
+  { id:"c1q17", type:"judge", diff:"基础", kp:["c1k8"], q:"按照 PPT，机器学习的主流方法包括监督学习、无监督学习、半监督学习和集成学习。", a:"正确",
+    an:"PPT 第51页：主流方法包括监督学习（如决策树、支持向量机）、无监督学习（如聚类算法）、半监督学习和集成学习（如随机森林）。", tip:"集成学习的例子是随机森林。" },
+  // ★ 1-9
+  { id:"c1q18", type:"choice", diff:"基础", kp:["c1k9"], q:"中国国务院发布《新一代人工智能发展规划》，将 AI 上升为国家战略是在哪一年？", opts:["2012 年","2015 年","2017 年","2020 年"], a:"C",
+    an:"PPT 第45页：2017 年国务院发布《新一代人工智能发展规划》，将 AI 上升为国家战略。", tip:"与 2006 年深度学习崛起、2012 年深度学习引领变革区分。" },
+  // ★ 1-10
+  { id:"c1q19", type:"short", diff:"基础", kp:["c1k10"], q:"按照 PPT，人工智能未来发展的三个方向类别是什么？各举一例。",
+    a:"思路方向（如人机共生、跨学科整合）、技术方向（如量子计算与 AI 结合、边缘计算与 AI 融合）、应用方向（如个性化医疗、智能城市、个性化教育、环境监测）。",
+    an:"PPT 第60页按“思路方向、技术方向、应用方向”三类展开，每类举一例即可。", tip:"量子计算属于技术方向，不是应用方向。" }
+];
+
+/* ================= 第二章 机器学习 ================= */
+KP.ch2 = {
+  title: "第二章 机器学习",
+  intro: "本章讲机器学习“是什么、怎么做、有哪些经典方法”：先给出定义与推理方式（归纳为主），再用猫狗分类的例子串起“数据集 → 模型 → 训练 → 模型评估”的一般步骤和其中的核心术语（样本、特征、标记、训练/验证/测试集、假设空间），最后重点讲解两类经典方法——有监督的决策树（ID3 / C4.5 / CART）与无监督的聚类。",
+  links: "本章的流程与术语是第三、四、五章的公共基础：第三章的 BP 网络是“有监督学习，需要大量带标签数据”；第四章图像分类属于本章的“分类任务”；第五章强化学习则与本章的监督/无监督学习并列（PPT 第五章第5页直接对比了三者）。决策树的信息增益与第五章的“不确定性”思想相通。",
+  points: [
+    { id:"c2k1", name:"机器学习的定义（周志华 / Mitchell）", level:3, slides:"PPT 第6—9页",
+      plain:"机器学习就是让计算机从数据里自己总结规律，而不是让人把规则一条条写好。",
+      formal:"周志华（2016）：机器学习主要研究在计算机上从数据（Data）中产生模型（Model）的算法，即研究学习算法的学问。Mitchell（1977）形式化定义：假设 P 来评估计算机程序在任务 T 上的性能；若一个程序/智能体/模型 A 通过利用经验/数据/观测 E 在 T 中获得性能改善，则关于 T 和 P，A 对 E 进行了学习。",
+      formula:"<span class='frm'>任务 T · 性能 P · 经验 E · 模型 A</span><br>T（任务）：要完成的目标；P（性能）：衡量做得好不好的指标；E（经验）：用于学习的数据或观测；A：通过学习让性能得到改善的模型/方法。适用条件：只有在 T 上的性能 P 随经验 E 增加而改善时，才说 A “学习”了。",
+      example:"PPT 第7页：深圳大学到宝安国际机场的行程安排——T：到达宝安国际机场；P：快速、准时；E：历史记录、实时交通路况；A：通过学习让行程性能得到改善的方法。第6页：预测任务“这个西瓜甜吗？”",
+      pitfalls:["T、P、E 三个字母的含义要能一一对应，选择题常把 P 与 E 对调。","定义强调的是“性能改善”，而不是“得到一个模型”。"],
+      why:"PPT 用 4 页讲解并在多处标注（L2），是本章开篇的核心概念。",
+      link:"第五章的智能体同样是“在与环境的交互中改善性能”，但经验来自试错而不是标注数据。" },
+    { id:"c2k2", name:"机器学习的推理方式：演绎与归纳", level:2, slides:"PPT 第10页",
+      plain:"演绎是“一般到特殊”（先有规则再推结论），归纳是“特殊到一般”（先看很多例子再总结规律）。现代机器学习以归纳为主。",
+      formal:"推理手段包括演绎（Deduction）与归纳（Induction）。演绎学习：从一般性的原理推导出具体的结论（一般到特殊）。归纳学习：从样例中学习是一个归纳的过程（特殊到一般）。现代机器学习大多以归纳学习为主，高质量的样例（数据）极其重要。",
+      example:"PPT 以“天鹅是什么颜色”为例：演绎从“天鹅都是白的”推出“这只天鹅是白的”；归纳则从见过的多只白天鹅总结出“天鹅是白的”。",
+      pitfalls:["归纳得到的结论不保证绝对正确（见过的天鹅都是白的，不代表所有天鹅都是白的），这正是数据质量重要的原因。"] },
+    { id:"c2k3", name:"机器学习的发展时间线", level:1, slides:"PPT 第5页",
+      plain:"机器学习经历了探索初期、规则时代、统计学习，再到深度学习与大模型。",
+      formal:"20 世纪 50—70 年代（探索初期）：1950 年代图灵测试、感知机；1960—70 年代 KNN、贝叶斯方法。20 世纪 80 年代（规则时代）：人工智能的寒冬与专家系统；1986 年神经网络模型与反向传播学习。20 世纪 90 年代（统计学习）：支持向量机（SVM）、随机森林等经典数学模型诞生。21 世纪初至今（深度学习）：2006 年大数据与深度学习崛起；2010 年代深度学习引领变革；2020 年后大语言模型引发通用人工智能热潮。近期进展：GPU/NPU 硬件加速、开源框架（TensorFlow、PyTorch）。未来趋势：量子机器学习、低资源机器学习、具身智能、AI 伦理。",
+      pitfalls:["SVM、随机森林属于 1990 年代的“统计学习”阶段，不是深度学习阶段。"] },
+    { id:"c2k4", name:"数据集基本概念：样本、特征、标记、样本空间、样例", level:3, slides:"PPT 第13—18页",
+      plain:"一张表格里，每一行是一个样本（一只动物），每一列是一个特征（鼻子、耳朵、叫声），要预测的那一列（类别）叫标记；所有特征张成的空间叫样本空间；带标记的样本叫样例。",
+      formal:"样本（sample）：数据集中的单一实例，由一组特征值组成，是模型训练和测试的基本单位。特征（feature）：描述样本的属性或变量，也称属性，其取值称属性值。标记（label）：每个样本对应的真实值或目标输出，监督学习中试图预测或分类的值。样本（特征）空间：样本中每个特征所张成的空间，空间中的每个点对应一个坐标向量，因此一个样本也称为“特征向量”。样例（example）：拥有了标记信息的样本。",
+      formula:"<span class='frm'>(x<sub>i</sub>, y<sub>i</sub>)：第 i 个样例，y<sub>i</sub> ∈ Y 是 x<sub>i</sub> 的标记，Y 是所有标记的集合，称为标记空间（label space）或输出空间</span><br><span class='frm'>样例（example）= 样本（sample）+ 标记（label）</span>",
+      example:"猫狗分类数据集（PPT 第13页）：特征为类别、鼻子、叫声、耳朵……；属性值如“耳朵=直立”“鼻子=较小”“叫声=喵喵”；“类别=猫”是标记。把耳朵作为 x 轴、鼻子作为 y 轴、叫声作为 z 轴，三个属性张成一个三维样本空间。",
+      pitfalls:["样本与样例的区别：样例 = 样本 + 标记，没有标记的只能叫样本。","样本空间由特征张成，标记不属于样本空间的维度。","特征（属性）与属性值：耳朵是特征，“直立”是属性值。"],
+      why:"PPT 连续 6 页逐个讲解这些术语，并以公式形式给出样例定义，是名词解释和填空题的直接来源。",
+      link:"样本、标记的概念贯穿第三章 BP 网络“需要带标签数据”与第五章“没有监督数据只有奖励信号”的对比。" },
+    { id:"c2k5", name:"数据集划分：训练集、验证集、测试集", level:3, slides:"PPT 第20、23—25页",
+      plain:"训练集是课本（让模型学规律），验证集是模拟考（用来调超参数），测试集是真正的高考（检验泛化能力，不能用来调参）。",
+      formal:"数据集一般分成训练集、验证集、测试集。训练集：用于训练模型，让模型学习数据中的规律和特征，是一组带有数据特征和对应标记的样本数据，供算法在迭代过程中学习。验证集：用于确定网络结构以及调整模型的超参数，快速调参（如网络层数、节点数、迭代次数）以获得当前最优模型；验证集是在训练集中划分出的一部分。测试集：评估模型泛化能力的关键，用于模拟模型在实际应用中的表现。",
+      formula:"<span class='frm'>训练集 70%—80% · 验证集 10%—15% · 测试集 10%—15%</span>",
+      example:"PPT 第23页把训练比作“宝宝（初始模型）长大成人（训练好的模型）”，期间多次用验证集做阶段性检验；第25页用测试集让模型预测“猫？狗？”并计算评估指标。",
+      pitfalls:["验证集用于调参，测试集用于最终评估，两者不能混用。","验证集是从训练集中划分出来的一部分。","比例记忆：训练集最大（70—80%），验证与测试各 10—15%。"],
+      why:"PPT 反复强调三者的作用，并用多页图示，是选择题、填空题的高频考点。",
+      link:"第二章决策树的剪枝也“用验证集评估挑选最好的子树”（第39页）；第三章训练神经网络同样需要划分验证集。" },
+    { id:"c2k6", name:"模型与模型训练过程", level:2, slides:"PPT 第12、19、21—23页",
+      plain:"模型就像一个宝宝，给它吃“数据”，它会慢慢长大变成大人；常见的模型有线性模型、支持向量机、决策树和神经网络。",
+      formal:"机器学习的一般步骤：数据集 → 模型 → 训练 → 模型评估。模型训练是机器学习的核心步骤，模型通过迭代训练逐渐成长，并通过划分验证集进行阶段性检验。常见数学模型：线性模型（拟合一条直线预测连续数值输出）、支持向量机（寻找最佳分割超平面进行分类）、决策树（可处理非线性数据、易解释）、神经网络（模拟人脑结构，通过层叠神经元学习数据特征，处理复杂非线性关系）。",
+      example:"PPT 第19页类比：食物（数据集）→ 长大（训练）→ 宝宝（模型）变成大人（训练好的模型）。",
+      pitfalls:["线性回归预测的是连续数值；支持向量机通过寻找分割超平面进行分类。"] },
+    { id:"c2k7", name:"模型评估指标（分类任务 / 回归任务）", level:2, slides:"PPT 第26页",
+      plain:"分类任务看“分对了多少”（准确率、精确率、召回率），回归任务看“数值差了多少”（均方差等）。",
+      formal:"评价指标是对机器学习模型进行性能评估的指标。分类任务：预测任务是给出类别，指标有准确率和错误率、精确率和召回率。回归任务：预测任务给出数值，指标有均方差（Mean Squared Error, MSE）、峰值信噪比（Peak Signal to Noise Ratio, PSNR）、结构相似性（Structural Similarity, SSIM）。",
+      example:"猫狗分类属于分类任务，用准确率等评估；预测房价属于回归任务，用 MSE 等评估。",
+      pitfalls:["MSE、PSNR、SSIM 属于回归任务指标，不要与分类任务的精确率、召回率混在一起。","各指标的具体计算公式 PPT 未详细说明，建议查阅教材。"] },
+    { id:"c2k8", name:"假设空间与版本空间", level:2, slides:"PPT 第27—28页",
+      plain:"假设空间是所有可能的“答案”（比如所有可能的分界线），版本空间是其中与训练数据全部相符的那一部分。",
+      formal:"假设空间（Hypothesis Space）：把学习过程看做在所有假设（Hypothesis）组成的空间中进行搜索的过程；如果使用线性模型，任意一条直线就是一个假设；假设空间是机器学习模型可以选择的所有潜在解的集合，每个假设代表模型在给定输入下如何预测；搜索目标是找到与训练集匹配的假设。版本空间（version space）：与训练集一致的“假设集合”，是假设空间的子集；训练过程中版本空间逐渐变小，最终只剩符合训练数据的最优假设或假设集；可能存在多个假设与训练集一致。",
+      example:"PPT 用“耳朵—鼻子—叫声”三维空间中的不同分界面示意假设 i、假设 j；假设 j 因与训练集不一致而被删除。",
+      pitfalls:["版本空间是假设空间的子集，不要写反。","版本空间可能包含多个假设，不一定只剩一个。"] },
+    { id:"c2k9", name:"监督学习与无监督学习", level:3, slides:"PPT 第30页",
+      plain:"有老师批改作业（带标签）叫监督学习，目标是找到区分正负样本的决策边界；没有标签、自己找结构叫无监督学习。",
+      formal:"监督学习：训练集有标签，目标是找到能够区分正样本和负样本的决策边界，需要据此拟合一个假设函数（对应分类任务）。无监督学习：数据没有附带任何标签，主要分为聚类、降维、关联规则等方面（对应聚类任务）。",
+      example:"猫狗分类是有监督→分类任务；把没有标签的顾客按消费习惯分成不同群体是无监督→聚类任务。",
+      pitfalls:["降维、关联规则也属于无监督学习，不要只记聚类。","第五章强化学习既不是监督（没有监督数据，只有奖励信号）也不是无监督。"],
+      why:"PPT 用整页对比并以 (L2) 标注，是区分学习方法类别的基础考点。",
+      link:"本章的决策树属于监督学习（分类），聚类属于无监督学习；第五章开头再次对比了监督、无监督与强化学习。" },
+    { id:"c2k10", name:"决策树模型的结构与分类过程", level:2, slides:"PPT 第32—33页",
+      plain:"决策树像一连串“如果……就……”的问答，从根节点开始一路问下去，走到叶子节点就得到分类结果。",
+      formal:"分类决策树模型是一种描述对样本数据进行分类的树形结构模型，由节点和有向边组成；节点分为根节点、内部节点、叶子节点。从根节点开始，对样本数据的某一个特征进行测试，根据测试结果将样本分配到子节点上形成多棵子树；对每棵子树重复同样的过程，直到把样本分到某个叶子节点为止。分类规则：①叶子节点中哪个类别的样本多，就把叶子节点归为该类别；②每个叶子节点对应一条规则；③所有叶子节点的规则组成一个决策树分类器。",
+      example:"猫狗分类：先问“耳朵是否下垂”，再问“叫声是否为汪汪”，最终到达叶子“狗”。从根节点到叶子节点形成一条分类规则。",
+      pitfalls:["根节点、内部节点、叶子节点三种节点要分清：叶子节点表示分类结果。","叶子节点的类别由其中样本数最多的类别决定。"] },
+    { id:"c2k11", name:"决策树的构建：三个步骤与 ID3 / C4.5 / CART", level:3, slides:"PPT 第34、37页",
+      plain:"建树分三步：挑最好的特征、按它把数据分开、最后把长得太细的枝条剪掉防止死记硬背。三种经典算法的区别只在于“怎么挑特征”。",
+      formal:"① 特征变量选择：面对大量特征变量，选择合适的变量直接决定最终预测效果。② 决策树的生成：从根节点开始，按照最优特征递归划分数据，形成树形结构；数据纯度达到一定标准或样本量不足时停止。③ 决策树的剪枝：完全生长的树可能过拟合（高度拟合训练集但测试集表现不佳），需要适当剪枝。常用算法：<table class='tbl'><tr><th>算法</th><th>选择分支特征变量的准则</th></tr><tr><td>ID3</td><td>信息增益</td></tr><tr><td>C4.5</td><td>信息增益比（整体与 ID3 相似，仅准则不同）</td></tr><tr><td>CART</td><td>基尼指数</td></tr></table>",
+      example:"PPT 第37页给出的生成流程：计算最优特征与最优切分点 → 分裂为两个子节点 → 判断是否满足停止条件。",
+      pitfalls:["算法与准则的一一对应不能错：ID3—信息增益，C4.5—信息增益比，CART—基尼指数。","剪枝是为了避免过拟合，获得较好的泛化效果。","过拟合 = 训练集表现很好但测试集表现不佳。"],
+      why:"PPT 用表格和整页讲解三种算法及其准则，是本章最可能出选择题与简答题的内容。",
+      link:"验证集在第39页用于挑选剪枝后的最优子树，呼应 c2k5。" },
+    { id:"c2k12", name:"特征选择准则：信息增益、信息增益比、基尼系数", level:3, slides:"PPT 第35—36页",
+      plain:"信息增益 = 知道某个特征后“心里更有底了多少”（不确定性减少多少）；基尼系数 = 一堆样本“有多混杂”。前两个越大越好，基尼系数越小越好。",
+      formal:"信息增益：知道某个特征之后使得不确定性减少的程度（知道某个特征前的熵与知道之后的熵之差）。信息增益比：为解决信息增益偏向选择取值较多的特征的问题，是信息增益与该特征的固有熵的比值。基尼系数：衡量随机变量不纯度的一种方法，基尼系数越小样本纯度越高，越大则纯度越低。两者区别：基尼系数更多强调分类的不纯度，信息增益关注不确定性的减少。决策角度：信息增益、信息增益比通常越大越好，基尼系数通常越小越好。",
+      formula:"<span class='frm'>信息增益 = 划分前的熵 − 划分后的熵</span><br><span class='frm'>信息增益比 = 信息增益 ÷ 该特征的固有熵</span><br><span class='note'>熵与基尼系数的具体计算公式 PPT 未给出，建议查阅教材。</span>",
+      example:"PPT 第35页：按“天气”特征划分前，熵为 1；按天气（晴天 / 雨天）划分后，熵为 0，不确定性完全消除。PPT 第36页用社会财富分配类比：基尼系数越小，财富分配越均匀。",
+      pitfalls:["方向记反：信息增益越大越好，基尼系数越小越好。","信息增益偏向取值较多的特征，这是 C4.5 改用信息增益比的原因。","“熵”和“基尼系数”都衡量不确定性/不纯度，但信息增益是“熵的减少量”。"],
+      why:"PPT 用两页专门讲解并配有图示，是决策树部分的核心计算与概念考点。",
+      link:"熵描述“不确定性”，与第五章马尔可夫决策中用概率描述环境不确定性思想相通。" },
+    { id:"c2k13", name:"决策树的剪枝", level:2, slides:"PPT 第38—39页",
+      plain:"树长得太细会把训练数据里的“个性”也当成规律记住（过拟合），剪枝就是把多余的枝条剪掉，让它在新数据上也表现好。",
+      formal:"由于过度学习了训练数据中一些个性化的规则，导致在真实数据环境下的预测效果变差，此时需要对树进行剪枝。剪枝中的两个问题：①剪枝可能性数量庞大，每一个内部节点都可能是剪枝对象，应该怎么剪？②如何平衡模型的训练拟合度与复杂度：剪得太多会导致拟合度下降，剪得太少会过度拟合、样本外预测效果变差。基本思想：首先挑选出一系列候选的剪枝后子树，然后用真实数据（非训练数据/验证集）验证这一系列子树，从中挑选出预测效果最好的子树。",
+      example:"先生成一系列候选的剪枝后子树，再利用验证集评估，挑选实战效果最好的模型。",
+      pitfalls:["剪枝用的是验证集（非训练数据）来评估。","“剪得太多”与“剪得太少”的后果要分清：太多→拟合度下降（欠拟合），太少→过拟合。"] },
+    { id:"c2k14", name:"决策树模型的优缺点", level:1, slides:"PPT 第40页",
+      plain:"决策树的优点是像人的决策过程一样好解释；缺点是树太深容易过拟合、特征太多时性能受影响。",
+      formal:"解释性好：树形结构类似于人类的决策过程，决策路径清晰，能直观展示特征与结果之间的关系。准确性一般：树过深容易在训练数据上过拟合，泛化能力差，需要剪枝。维度灾难：特征数量很多时性能可能受影响，训练过程变得复杂，需要更多计算资源。",
+      pitfalls:["“维度灾难”指特征数量过多带来的问题，不是样本数量过多。"] },
+    { id:"c2k15", name:"聚类与簇、聚类有效性指标", level:2, slides:"PPT 第41—43页",
+      plain:"聚类就是把没有标签的一堆东西自动“物以类聚”，分出来的一组叫一个“簇”。",
+      formal:"聚类（clustering）是无监督学习的重要方向，试图将样本集划分为若干不相交的子集，每个子集称为簇（cluster）；通过对无标记训练样本的学习来揭示数据的内在性质与规律。聚类性能度量亦称为聚类“有效性指标”（validity index），用于评估模型好坏，也可作为优化目标，原则是“同一簇的样本尽可能相似，不同簇的样本尽可能不同”。外部指标：评估聚类结果与真实标签之间的一致性，反映准确性。内部指标：通过衡量簇的紧密度和分离度来评估质量，无需真实标签。",
+      example:"图像分割（按颜色、亮度对像素聚类，区分正常组织与病灶）、推荐系统/用户细分、商业选址/城市规划。",
+      pitfalls:["外部指标需要真实标签，内部指标不需要。","聚类是无监督学习，样本没有标记。"] },
+    { id:"c2k16", name:"距离度量", level:2, slides:"PPT 第44—45页",
+      plain:"距离用来衡量两个样本“有多像”：距离越小越相似。数值数据常用欧氏距离（直线），格子路常用曼哈顿距离（横竖走），文本常用余弦相似度。",
+      formal:"在聚类问题中，距离度量用于衡量数据点之间的相似性或差异性；距离越小表示越相似，距离越大差异越大。常见距离度量：<table class='tbl'><tr><th>度量</th><th>适用数据</th><th>举例</th></tr><tr><td>欧几里得距离</td><td>数值型数据</td><td>图像处理、空间计算</td></tr><tr><td>曼哈顿距离</td><td>离散网格数据</td><td>棋盘、街区路径</td></tr><tr><td>余弦相似度距离</td><td>高维数据</td><td>文本、推荐系统</td></tr><tr><td>汉明距离</td><td>二进制向量或字符串</td><td>衡量两者之间的差异</td></tr><tr><td>杰卡德距离</td><td>样本集合</td><td>两个样本集之间的相似性，反映一对一匹配程度</td></tr></table>离散属性指取值为有限类别的变量，如性别（男/女）、天气（晴/阴/雨）。",
+      example:"PPT 第44页：图中橙色线为欧氏距离，蓝色折线为曼哈顿距离。",
+      pitfalls:["欧氏距离是直线距离，曼哈顿距离是沿网格走的距离，不要对调。","汉明距离、杰卡德距离用于离散（类别）属性。","各距离的具体计算公式 PPT 未详细说明，建议查阅教材。"] },
+    { id:"c2k17", name:"聚类算法的分类", level:1, slides:"PPT 第46页",
+      plain:"聚类方法有按层次合并的、按中心点划分的、按密度抱团的和按概率模型拟合的。",
+      formal:"基于树状结构的层次聚类；基于中心点划分的 K-Means 聚类；基于密度的聚类 DBSCAN；基于概率模型的高斯混合模型。",
+      pitfalls:["K-Means 是基于中心点的划分方法，不是基于密度的方法（基于密度的是 DBSCAN）。"] },
+    { id:"c2k18", name:"机器学习在生活中的应用", level:1, slides:"PPT 第41、48—49页",
+      plain:"推荐、选址、图像分割、垃圾邮件分类都是机器学习。",
+      formal:"PPT 列举的应用：图像分割（医疗影像）、推荐系统/用户细分（根据浏览习惯与职业推荐产品）、商业选址/城市规划（根据位置信息对人群行为模式聚类）。第51页（第一章）：用分类判断邮件是否是垃圾邮件，用聚类找到相似的图片。第49页课堂讨论：分析常用 APP 中可能用到机器学习的模块及其工作原理。",
+      example:"分组讨论：两人一组，选一个熟悉的 APP，挖掘其中可能用到机器学习的模块并猜想其工作原理。" }
+  ]
+};
+
+QS.ch2 = [
+  // ★★★ 2-1
+  { id:"c2q1", type:"choice", diff:"基础", kp:["c2k1"], q:"Mitchell 对机器学习的形式化定义中，T、P、E 分别代表：", opts:["任务、程序、经验","任务、性能、经验","数据、性能、任务","任务、性能、环境"], a:"B",
+    an:"PPT 第6页：假设 P 来评估程序在任务 T 上的性能；若模型 A 通过利用经验/数据/观测 E 在 T 中获得性能改善，则 A 对 E 进行了学习。", tip:"P 是 Performance（性能），E 是 Experience（经验）。" },
+  { id:"c2q2", type:"short", diff:"提高", kp:["c2k1"], q:"以“从深圳大学到宝安国际机场的行程安排”为例，说明机器学习定义中的任务 T、性能 P、经验 E 和模型 A。",
+    a:"任务（T）：到达宝安国际机场；性能（P）：快速、准时；经验（E）：历史记录、实时交通路况；模型（A）：通过学习让行程性能得到改善的方法。",
+    an:"PPT 第7页原例，四个要素要一一对应。", tip:"不要把“实时交通路况”当成模型 A。" },
+  { id:"c2q3", type:"term", diff:"基础", kp:["c2k1"], q:"名词解释：机器学习（周志华定义）。",
+    a:"机器学习主要研究在计算机上从数据（Data）中产生模型（Model）的算法，即研究学习算法的学问。",
+    an:"关键词：从数据中产生模型、学习算法。", tip:"答题时写出“数据→模型”的因果关系。" },
+  // ★★ 2-2
+  { id:"c2q4", type:"choice", diff:"基础", kp:["c2k2"], q:"“从一般性的原理推导出具体的结论”描述的推理方式是：", opts:["归纳学习","演绎学习","类比学习","强化学习"], a:"B",
+    an:"PPT 第10页：演绎推理是从一般到特殊；归纳学习是从样例中学习，即特殊到一般。", tip:"演绎=一般到特殊，归纳=特殊到一般。" },
+  { id:"c2q5", type:"judge", diff:"提高", kp:["c2k2"], q:"现代机器学习大多以演绎学习为主。", a:"错误",
+    an:"PPT 第10页：现代机器学习大多以归纳学习为主，高质量的样例（数据）极其重要。", tip:"机器学习是从数据中总结规律，属于归纳。" },
+  // ★ 2-3
+  { id:"c2q6", type:"choice", diff:"基础", kp:["c2k3"], q:"按照 PPT 的机器学习发展时间线，支持向量机（SVM）、随机森林等经典数学模型诞生于：", opts:["20 世纪 50—70 年代","20 世纪 80 年代","20 世纪 90 年代","2010 年代"], a:"C",
+    an:"PPT 第5页：20 世纪 90 年代（统计学习）——支持向量机、随机森林等经典数学模型诞生。", tip:"1986 年对应的是反向传播学习。" },
+  // ★★★ 2-4
+  { id:"c2q7", type:"choice", diff:"基础", kp:["c2k4"], q:"在猫狗分类数据集中，“类别=猫”这一项称为：", opts:["特征","属性值","标记","样本空间"], a:"C",
+    an:"PPT 第16页：标记是每个样本对应的真实值或目标输出，在基于图像识别任务的猫狗数据集中，动物类别可以设为标记。", tip:"鼻子、耳朵、叫声是特征；猫/狗是标记。" },
+  { id:"c2q8", type:"fill", diff:"提高", kp:["c2k4"], q:"拥有了标记信息的样本（示例）称为________；它等于样本加上________。", a:["样例","样例，标记","样例、标记"],
+    an:"PPT 第18页：样例（example）= 样本（sample）+ 标记（label）。", tip:"两空分别填“样例”和“标记”。" },
+  { id:"c2q9", type:"term", diff:"提高", kp:["c2k4"], q:"名词解释：样本空间。",
+    a:"样本中每个特征所张成的空间称为样本（特征）空间。空间中的每个点对应一个坐标向量，因此也把一个样本称为一个“特征向量”。例如把耳朵、鼻子、叫声分别作为 x、y、z 轴，三个属性张成一个三维空间。",
+    an:"要点：特征张成的空间；样本对应其中的坐标向量。", tip:"样本空间由特征（而非标记）张成。" },
+  // ★★★ 2-5
+  { id:"c2q10", type:"choice", diff:"基础", kp:["c2k5"], q:"用于确定网络结构、调整模型超参数（如网络层数、节点数、迭代次数）的数据集是：", opts:["训练集","验证集","测试集","样本空间"], a:"B",
+    an:"PPT 第24页：验证集用于确定网络结构以及调整模型的超参数，目的是快速调参获得当前最优模型。", tip:"测试集只用于评估泛化能力，不能拿来调参。" },
+  { id:"c2q11", type:"choice", diff:"提高", kp:["c2k5"], q:"关于数据集划分，下列说法错误的是：", opts:["训练集用于训练模型，让模型学习数据中的规律和特征","验证集是在训练集中划分出的一部分","测试集是评估模型泛化能力的关键，用于模拟模型在实际应用中的表现","通常训练集占 10%—15%，测试集占 70%—80%"], a:"D",
+    an:"PPT 第20页：训练集 70%—80%，验证集 10%—15%，测试集 10%—15%。D 项把比例说反了。", tip:"训练集比例最大。" },
+  { id:"c2q12", type:"short", diff:"综合", kp:["c2k5","c2k13"], q:"在决策树的构建中，剪枝时为什么强调要用“真实数据（非训练数据）”来验证候选子树？结合训练集、验证集、测试集的作用说明。",
+    a:"因为完全生长的树会过度学习训练数据中的个性化规则（过拟合），在训练集上的表现不能反映真实效果；所以要用未参与训练的验证集来评估一系列候选剪枝子树，挑选预测效果最好的模型（PPT 第39页）。验证集的作用正是调参和选择模型结构（PPT 第24页），而测试集只在最终评估泛化能力时使用。",
+    an:"把第39页的剪枝思想与第24页验证集的作用联系起来作答。", tip:"区分：验证集用于选模型/调参，测试集用于最终评估。" },
+  // ★★ 2-6
+  { id:"c2q13", type:"choice", diff:"基础", kp:["c2k6"], q:"PPT 中机器学习的一般步骤正确顺序是：", opts:["模型 → 数据集 → 模型评估 → 训练","数据集 → 模型 → 训练 → 模型评估","数据集 → 训练 → 模型 → 模型评估","训练 → 数据集 → 模型 → 模型评估"], a:"B",
+    an:"PPT 第12页：数据集 → 模型 → 训练 → 模型评估。", tip:"先有数据，再选模型，然后训练，最后评估。" },
+  { id:"c2q14", type:"choice", diff:"提高", kp:["c2k6"], q:"下列模型与其特点的对应，错误的是：", opts:["线性回归模型——通过拟合一条直线预测连续的数值型输出","支持向量机——通过寻找最佳的分割超平面来分类数据","决策树——可处理非线性数据，容易解释","神经网络——只能处理线性关系，难以处理复杂非线性问题"], a:"D",
+    an:"PPT 第22页：神经网络通过层叠的神经元网络学习数据特征，能够处理复杂非线性关系。", tip:"神经网络的优势正是处理复杂非线性关系。" },
+  // ★★ 2-7
+  { id:"c2q15", type:"choice", diff:"基础", kp:["c2k7"], q:"下列指标中，用于回归任务（预测数值）的是：", opts:["准确率","召回率","精确率","均方差（MSE）"], a:"D",
+    an:"PPT 第26页：回归任务的指标包括均方差（MSE）、峰值信噪比（PSNR）、结构相似性（SSIM）；前三项属于分类任务指标。", tip:"分类看准确/精确/召回，回归看 MSE/PSNR/SSIM。" },
+  { id:"c2q16", type:"judge", diff:"提高", kp:["c2k7"], q:"准确率和错误率、精确率和召回率是分类任务的评价指标。", a:"正确",
+    an:"PPT 第26页：分类任务的预测任务是给出类别，指标为准确率和错误率、精确率和召回率。", tip:"记住分类与回归两套指标的归属。" },
+  // ★★ 2-8
+  { id:"c2q17", type:"choice", diff:"提高", kp:["c2k8"], q:"关于假设空间与版本空间，下列说法正确的是：", opts:["版本空间包括假设空间中所有的假设","版本空间是与训练集一致的假设集合，是假设空间的子集","训练过程中版本空间越来越大","版本空间中一定只剩一个假设"], a:"B",
+    an:"PPT 第28页：版本空间是与训练集一致的假设集合，是假设空间的子集；训练过程中版本空间越来越小；可能存在多个假设与训练集一致。", tip:"版本空间随训练缩小，且可能包含多个假设。" },
+  { id:"c2q18", type:"term", diff:"提高", kp:["c2k8"], q:"名词解释：假设空间。",
+    a:"把学习过程看做在所有假设（Hypothesis）组成的空间中进行搜索的过程，这个所有假设组成的空间就是假设空间；它是机器学习模型可以选择的所有潜在解的集合，每个假设代表模型在给定输入下如何进行预测，搜索目标是找到与训练集匹配的假设。若使用线性模型，任意一条直线就是一个假设。",
+    an:"要点：所有假设的集合；搜索；与训练集匹配。", tip:"与版本空间（子集）对比记忆。" },
+  // ★★★ 2-9
+  { id:"c2q19", type:"choice", diff:"基础", kp:["c2k9"], q:"监督学习的特点是：", opts:["数据没有附带任何标签，主要分为聚类、降维、关联规则","训练集有标签，目标是找到能区分正负样本的决策边界","没有监督数据，只有奖励信号","通过试错与环境交互来学习"], a:"B",
+    an:"PPT 第30页：监督学习训练集有标签，目标是找到能区分正样本和负样本的决策边界，拟合假设函数。A 是无监督学习，C 是强化学习的特点。", tip:"把监督、无监督、强化学习的区别对照记忆。" },
+  { id:"c2q20", type:"choice", diff:"提高", kp:["c2k9"], q:"下列任务中，属于无监督学习的是：", opts:["判断邮件是否为垃圾邮件","猫狗图像分类","根据消费习惯把顾客分成不同群体","预测房价"], a:"C",
+    an:"顾客分群属于聚类，是无监督学习（PPT 第30、41页）；A、B 是有标签的分类任务，D 是回归任务。", tip:"聚类、降维、关联规则属于无监督学习。" },
+  { id:"c2q21", type:"short", diff:"提高", kp:["c2k9"], q:"简述监督学习与无监督学习的区别。",
+    a:"监督学习：训练集有标签，目标是找到能够区分正样本和负样本的决策边界，需要据此拟合一个假设函数，对应分类任务。无监督学习：数据没有附带任何标签，主要分为聚类、降维、关联规则等方面，对应聚类任务。",
+    an:"从“是否有标签”“目标”“任务类型”三方面对比。", tip:"不要把强化学习归入无监督学习。" },
+  // ★★ 2-10
+  { id:"c2q22", type:"choice", diff:"基础", kp:["c2k10"], q:"使用训练好的决策树进行分类时，叶子节点的类别由什么决定？", opts:["根节点的类别","路径上第一个内部节点的类别","叶子节点中样本数最多的类别","随机选择"], a:"C",
+    an:"PPT 第33页：叶子节点中哪个类别的样本多，就把叶子节点归为该类别（取样本占比最高的类别）。", tip:"每个叶子节点对应一条规则，所有规则组成分类器。" },
+  { id:"c2q23", type:"fill", diff:"提高", kp:["c2k10"], q:"决策树由节点和有向边组成，节点分为________、________和叶子节点。", a:["根节点，内部节点","根节点、内部节点","根节点 内部节点"],
+    an:"PPT 第32页：决策树的节点分为根节点、内部节点、叶子节点。", tip:"从根节点开始测试特征，到叶子节点得到分类结果。" },
+  // ★★★ 2-11
+  { id:"c2q24", type:"choice", diff:"基础", kp:["c2k11"], q:"ID3、C4.5、CART 三种决策树算法分别以什么为准则选择分支特征？", opts:["信息增益、基尼指数、信息增益比","信息增益、信息增益比、基尼指数","基尼指数、信息增益、信息增益比","信息增益比、信息增益、基尼指数"], a:"B",
+    an:"PPT 第34、37页：ID3 以信息增益为准则；C4.5 以信息增益比为准则；CART 使用基尼指数。", tip:"按 ID3→C4.5→CART 顺序记“增益→增益比→基尼”。" },
+  { id:"c2q25", type:"choice", diff:"提高", kp:["c2k11"], q:"决策树构建的三个步骤依次是：", opts:["决策树生成 → 特征变量选择 → 剪枝","特征变量选择 → 决策树生成 → 剪枝","剪枝 → 特征变量选择 → 决策树生成","特征变量选择 → 剪枝 → 决策树生成"], a:"B",
+    an:"PPT 第34页：①特征变量选择；②决策树的生成；③决策树的剪枝。", tip:"剪枝一定在树生成之后。" },
+  { id:"c2q26", type:"short", diff:"提高", kp:["c2k11"], q:"简述决策树生成的过程，并说明什么时候停止分裂。",
+    a:"从根节点开始，按照最优特征递归划分数据，形成树形结构：计算最优特征与最优切分点，分裂为子节点，再判断是否满足停止条件；当数据纯度达到一定标准或样本量不足时停止。",
+    an:"PPT 第34页与第37页流程图。", tip:"停止条件有两个：纯度达标或样本量不足。" },
+  // ★★★ 2-12
+  { id:"c2q27", type:"choice", diff:"基础", kp:["c2k12"], q:"信息增益的定义是：", opts:["知道某个特征前的熵与知道某个特征之后的熵之差","知道某个特征后的熵与知道前的熵之差","该特征的固有熵","样本的纯度"], a:"A",
+    an:"PPT 第35页：信息增益表示知道某个特征之后使得不确定性减少的程度，即知道某个特征前的熵与知道之后的熵之差。", tip:"一定是“前减后”，所以增益为正表示不确定性减少。" },
+  { id:"c2q28", type:"calc", diff:"提高", kp:["c2k12"], q:"PPT 第35页的例子中，按“天气”特征划分前数据集的熵为 1，划分后熵为 0。求该次划分的信息增益，并说明其含义。",
+    a:"信息增益 = 划分前的熵 − 划分后的熵 = 1 − 0 = 1。含义：按天气划分后不确定性完全消除（划分后每个分支内样本完全纯净）。",
+    an:"信息增益是熵的减少量，这里是 1 − 0 = 1，达到最大。", tip:"用“前减后”计算，不要写反。" },
+  { id:"c2q29", type:"judge", diff:"提高", kp:["c2k12"], q:"在特征选择时，信息增益通常越小越好，而基尼系数通常越大越好。", a:"错误",
+    an:"PPT 第36页：信息增益、信息增益比通常越大越好；基尼系数通常越小越好（基尼系数越小，样本纯度越高）。题干把方向说反了。", tip:"增益越大越好，基尼越小越好。" },
+  { id:"c2q30", type:"short", diff:"综合", kp:["c2k12","c2k11"], q:"为什么 C4.5 算法要改用信息增益比而不是信息增益？",
+    a:"因为信息增益会偏向选择取值较多的特征；信息增益比是信息增益与该特征的固有熵的比值，可以解决这一偏向问题（PPT 第35页）。所以 C4.5 以信息增益比为准则选择分支变量，整体上与 ID3 相似，只是准则不同（PPT 第37页）。",
+    an:"答出“信息增益偏向取值多的特征”与“信息增益比 = 信息增益 / 固有熵”两点即可。", tip:"注意：熵与基尼系数的计算公式 PPT 未给出，考试若要求计算请以教材公式为准。" },
+  // ★★ 2-13
+  { id:"c2q31", type:"choice", diff:"提高", kp:["c2k13"], q:"决策树剪枝的基本思想是：", opts:["直接删掉所有内部节点，只保留根节点","先生成一系列候选剪枝子树，再用验证集评估，挑选效果最好的","在训练集上选择拟合度最高的子树","随机剪去一些分支"], a:"B",
+    an:"PPT 第39页：先挑选出一系列候选的剪枝后子树，然后用真实数据（非训练数据）验证，从中挑选出预测效果最好的子树。", tip:"评估用的是验证集，不是训练集。" },
+  { id:"c2q32", type:"judge", diff:"基础", kp:["c2k13"], q:"完全生长的决策树可能出现过拟合，即高度拟合训练集但在测试集中表现不佳。", a:"正确",
+    an:"PPT 第34页：完全生长成的树可能过拟合，需要适当剪枝以获得较好的泛化效果。", tip:"过拟合的定义就是训练集好、测试集差。" },
+  // ★ 2-14
+  { id:"c2q33", type:"short", diff:"基础", kp:["c2k14"], q:"简述决策树模型的优缺点。",
+    a:"优点：解释性好，树形结构类似人类决策过程，决策路径清晰，能直观展示特征与结果的关系。缺点：准确性一般，树过深容易过拟合、泛化能力差，需要剪枝；存在维度灾难，特征数量很多时性能可能受影响，训练更复杂、需要更多计算资源。",
+    an:"PPT 第40页三点：解释性好、准确性一般、维度灾难。", tip:"维度灾难针对的是特征数量多。" },
+  // ★★ 2-15
+  { id:"c2q34", type:"choice", diff:"基础", kp:["c2k15"], q:"聚类结果划分出的每个子集称为：", opts:["簇（cluster）","样例（example）","假设（hypothesis）","节点（node）"], a:"A",
+    an:"PPT 第42页：聚类试图将样本集划分为若干不相交的子集，每个子集称为簇。", tip:"聚类属于无监督学习，揭示数据的内在性质与规律。" },
+  { id:"c2q35", type:"choice", diff:"提高", kp:["c2k15"], q:"关于聚类有效性指标，下列说法正确的是：", opts:["外部指标无需真实标签","内部指标评估聚类结果与真实标签的一致性","内部指标通过衡量簇的紧密度和分离度来评估质量，无需真实标签","聚类指标不能作为优化目标"], a:"C",
+    an:"PPT 第43页：外部指标评估与真实标签的一致性；内部指标衡量紧密度与分离度，无需真实标签；有效性指标既可评估模型好坏，也可作为优化目标。", tip:"外部要标签，内部不要标签。" },
+  // ★★ 2-16
+  { id:"c2q36", type:"choice", diff:"提高", kp:["c2k16"], q:"适用于离散网格数据（如棋盘、街区路径）的距离度量是：", opts:["欧几里得距离","曼哈顿距离","余弦相似度距离","杰卡德距离"], a:"B",
+    an:"PPT 第44页：曼哈顿距离适用于离散网格数据；欧几里得距离适用于数值型数据；余弦相似度距离适用于文本、推荐系统等高维数据。", tip:"棋盘上“横竖走”是曼哈顿距离。" },
+  { id:"c2q37", type:"fill", diff:"提高", kp:["c2k16"], q:"用于衡量两个二进制向量或字符串之间差异的离散距离度量是________距离；用于确定两个样本集之间相似性的是________距离。", a:["汉明，杰卡德","汉明 杰卡德","汉明、杰卡德"],
+    an:"PPT 第45页：汉明距离衡量两个二进制向量或字符串之间的差异；杰卡德距离用于确定两个样本集之间的相似性。", tip:"两空分别填“汉明”和“杰卡德”。" },
+  // ★ 2-17
+  { id:"c2q38", type:"choice", diff:"基础", kp:["c2k17"], q:"下列聚类算法中，基于密度进行聚类的是：", opts:["K-Means","DBSCAN","层次聚类","高斯混合模型"], a:"B",
+    an:"PPT 第46页：基于密度的聚类是 DBSCAN；K-Means 基于中心点划分；层次聚类基于树状结构；高斯混合模型基于概率模型。", tip:"四类算法与四种思想的对应要记牢。" },
+  // ★ 2-18
+  { id:"c2q39", type:"short", diff:"基础", kp:["c2k18"], q:"列举三个 PPT 中提到的聚类在生活中的应用，并说明其聚类依据。",
+    a:"（1）图像分割：按颜色、亮度等特征对像素点聚类，如医疗影像中区分正常组织与病灶；（2）推荐系统/用户细分：根据浏览商品的习惯和职业对客户分类并推荐产品；（3）商业选址/城市规划：根据用户位置信息对人群行为模式聚类，方便规划城市交通。",
+    an:"PPT 第41页三个例子，写出应用与依据即可。", tip:"三者都是无监督聚类的应用。" }
+];
+
+/* ================= 第三章 深度神经网络 ================= */
+KP.ch3 = {
+  title: "第三章 深度神经网络及其应用",
+  intro: "本章是“连接主义”的深入：从单个神经元（输入、权重、激活函数、偏置）出发，讲到单层感知机、多层网络与 BP 反向传播，再解释为什么需要“深度”；第二节逐一介绍经典网络模型——卷积神经网络（CNN）、循环神经网络（RNN）、注意力与自注意力、Transformer、生成对抗网络（GAN）；最后介绍深度学习框架、应用场景、面临的挑战与未来趋势。本章公式与模型最多，是全课程分值最重的一章。",
+  links: "承接第一章的 M-P 神经元、感知机、XOR 问题和反向传播历史；CNN 是第四章计算机视觉的核心方法；深度网络 + Q-learning 得到第五章的 Deep Q Network（DQN）；Transformer 演化出的 GPT 等大模型又在第五章作为强化学习的应用（DeepSeek-R1）与第六章多智能体“大模型赋能”中再次出现。",
+  points: [
+    { id:"c3k1", name:"人工神经元：输入、权重、激活函数与偏置", level:3, slides:"PPT 第7—10页",
+      plain:"一个神经元做的事就是“打分”：把每个输入乘上它的重要程度（权重）再加起来，加上一个偏置，最后用激活函数决定输出多少。",
+      formal:"神经元是神经网络结构的基础单元，受生物神经元启发，主要作用是接收输入信号，并通过激活函数处理后输出。结构包括：输入 x₁…xₙ、权重 w₁…wₙ、偏置 θ、激活函数 f、输出 y。激活函数的作用：①引入非线性特性——如果没有激活函数，无论网络有多少层，其输出都只是输入的线性组合，无法解决复杂的非线性问题；②控制输出范围。",
+      formula:"<span class='frm'>y = f( Σ<sub>i=1</sub><sup>n</sup> x<sub>i</sub>w<sub>i</sub> + θ )</span><br>x<sub>i</sub>：第 i 个输入；w<sub>i</sub>：对应输入的权重（权值）；θ：偏置（阈值）；f：激活函数；n：输入个数。适用条件：单个神经元（M-P 神经元）的通用计算式。",
+      example:"PPT 第6页“人类怎么判断是苹果”：对尺寸、颜色、形状、是否动物、是否水果、酸甜六个方面分别打分（x₁…x₆）并加权（w₁…w₆），得分越高越像苹果。",
+      pitfalls:["偏置 θ 在求和符号外面，不要写进 Σ 里面。","没有激活函数时多层网络等价于线性组合，这是“必须有激活函数”的原因。"],
+      link:"单层感知机（c3k2）中的输出层就是 M-P 神经元；第三章的反向传播就是调整这些 w 和 θ。" },
+    { id:"c3k2", name:"单层感知机：结构、学习过程与局限", level:3, slides:"PPT 第11—13页",
+      plain:"感知机只有输入层和输出层两层，输出层是 M-P 神经元。它的学习很简单：算出预测值，看误差多大，然后按误差把权重调一点。",
+      formal:"单层感知机只有两层：输入层接收外界输入信号后传递给输出层，输出层是 M-P 神经元。特点：线性分类器；只有一层权值，没有隐藏层；激活函数简单。感知机收敛定理（罗森布拉特证明）：给定一个线性可分的数据集，感知机将在有限次迭代之后收敛；只要最优权值存在，学习规则就一定会使网络收敛到该权值上。局限性：无法处理非线性关系、线性不可分问题（如异或）、学习能力不够。",
+      formula:"<span class='frm'>y<sub>p</sub> = f( Σ<sub>i=1</sub><sup>n</sup> x<sub>i</sub> w<sub>pi</sub> + θ<sub>p</sub> )</span>　（第 p 个输出神经元）<br>学习过程：步骤 1 初始化参数；步骤 2 遍历训练样本，对每个样本 (X, y<sub>true</sub>)：<br><span class='frm'>z = Σ<sub>i=1</sub><sup>n</sup> w<sub>i</sub>x<sub>i</sub> + b，　y<sub>pred</sub> = Step(z)</span><br><span class='frm'>E = y<sub>true</sub> − y<sub>pred</sub></span><br><span class='frm'>w<sub>i</sub> ← w<sub>i</sub> + α·E·x<sub>i</sub> (i = 1,2,…,n)，　b ← b + α·E</span><br>α：学习率（如 α=0.1）；E：误差；b：偏置；Step 为阶跃激活函数。",
+      example:"用异或（XOR）说明局限：XOR 的四个点无法用一条直线分开，单层感知机永远学不会，所以需要多层网络。",
+      pitfalls:["权重更新量与误差 E、学习率 α 和对应输入 x<sub>i</sub> 都成正比；输入为 0 的权重不更新。","收敛定理的前提是“线性可分”，线性不可分时不保证收敛。","感知机收敛定理的适用条件不要漏写“线性可分”。"],
+      link:"第一章讲的 1969 年 Minsky 和 Papert 指出的局限正是这里；解决办法是 c3k3 的多层网络。" },
+    { id:"c3k3", name:"多层人工神经网络：宽度与深度", level:2, slides:"PPT 第14页",
+      plain:"把很多神经元叠成多层，中间夹着隐藏层，就形成了多层感知机；网络“有多宽”看神经元最多的一层，“有多深”看隐藏层加输出层的层数。",
+      formal:"多层人工神经网络又称多层感知机，由输入层、输出层和多个隐层组成，至少包含一个隐藏层。在包含神经元个数最多的一层，神经元的个数称为神经网络的宽度；除输入层外其他层的层数称为神经网络的深度，即等于隐藏层个数加 1（输出层）。分为全连接神经网络和部分连接神经网络；分为前馈神经网络（BP、CNN）与反馈神经网络（Hopfield、RNN）。",
+      example:"一个有 2 个隐藏层（分别含 5 个和 3 个神经元）、输出层含 2 个神经元的网络：深度 = 2 + 1 = 3，宽度 = 5。",
+      pitfalls:["深度不包含输入层：深度 = 隐藏层数 + 1。","宽度取的是神经元个数最多的那一层。"],
+      link:"“深度”学习中“深度”一词即由此而来（c3k9）。" },
+    { id:"c3k4", name:"BP（反向传播）神经网络", level:3, slides:"PPT 第15—17页",
+      plain:"BP 分两步：先从输入往输出算出预测值（正向传播），看预测和真实差多少；再把误差从输出层往回一层层传回去（反向传播），用梯度下降调整每个权重。",
+      formal:"BP（Back-Propagation）人工神经网络基于反向传播算法，解决了多层神经网络的训练问题，确定了隐藏层权值误差收敛方法。正向传播：由输入层向隐藏层传播信息，加权求和后通过激活函数（Sigmoid）非线性化，得到第一隐藏层输出，再由隐藏层向输出层传播，得到预测值并计算预测误差。反向传播：从输出层向隐藏层反向更新学习参数；核心目的是利用梯度下降法更新网络参数，使损失函数达到极小值。",
+      formula:"<span class='frm'>∂E/∂w　（误差对权值的梯度，即误差对权值的敏感度）</span>　η 为学习率<br>链式法则：通过链式法则将输出端的误差一层层反推，计算出每个神经元对误差的“贡献”，从而修正权重。<br><span class='note'>权值更新的完整公式与 Sigmoid 函数表达式 PPT 未详细写出，建议查阅教材。</span>",
+      example:"PPT 流程：初始化权值、阈值 → 第一隐藏层输出 → 输出层输出 → 计算预测误差 → 误差 < 10⁻⁶ → 输出层权值更新 → 第一层权值更新。",
+      pitfalls:["信息传递方向是输入→输出，误差传递方向是输出→输入，方向相反。","BP 的缺点（PPT 第17页）：有监督学习需要大量带标签数据；参数量大、收敛速度慢；梯度下降容易陷入局部极值；隐藏层层数和神经元个数无理论指导。","“误差 < 10⁻⁶”是 PPT 流程图中的停止条件。"],
+      link:"BP 算法在第一章作为 1980 年代连接主义复兴的关键事件出现；BP 属于前馈神经网络。" },
+    { id:"c3k5", name:"卷积神经网络（CNN）与卷积运算", level:3, slides:"PPT 第38—51页（共 14 页）",
+      plain:"同一只猫在图片的不同位置，传统网络会认不出来。卷积用一个小窗口（卷积核）在图上滑动做乘加，把局部特征提取出来，这样不管目标在哪里都能被检测到。",
+      formal:"卷积神经网络（Convolutional Neural Networks，CNN）是一种多层神经网络，每层由多个二维平面组成，每个平面由多个独立神经元组成。为什么用卷积：在传统神经网络中，同一形状的图像位置不同时很可能识别不出来。特征提取层（卷积层，C 层）：大部分特征提取依赖卷积运算；利用卷积算子对图像进行滤波，可以得到显著的边缘特征。彩色图像的卷积是三维的。经典 CNN 网络：LeNet-5、AlexNet、VGG、GoogleNet、ResNet、DenseNet。",
+      formula:"卷积运算：卷积核覆盖区域对应元素相乘再相加，得到输出特征图的一个元素；卷积核按步长滑动，重复该过程。<br><span class='note'>输出尺寸、步长、填充的计算公式 PPT 未给出，建议查阅教材。</span>",
+      example:"PPT 第44—48页用 2×2 卷积核 [1 0; 0 1] 在 4×4 输入上演示卷积第 1 步：左上角 [1 0; 2 4] 与核对应相乘相加得 1×1 + 4×1 = 5。",
+      pitfalls:["卷积是“对应相乘再求和”，不是拼接或相减。","卷积核的大小 2×2 与输入大小 4×4 不同，输出尺寸由滑动范围决定。","CNN 关注局部特征，RNN 关注序列顺序依赖（PPT 第53页）。"],
+      link:"CNN 是第四章图像分类、目标检测模型（AlexNet、ResNet 等）的基础。" },
+    { id:"c3k6", name:"注意力机制与自注意力（Q、K、V）", level:3, slides:"PPT 第58—63页",
+      plain:"注意力就是“抓重点”：给重要的信息更大的权重。它像查资料：你带着问题（Query）去找标签（Key）匹配的信息，再取出内容（Value）。",
+      formal:"注意力：给不同词不同权重让模型动态选择关键信息，广泛用于理解与生成任务；注意力 = 加权选择信息。Query：我现在想找什么；Key：每条信息的索引或标签；Value：信息内容本身。Q、K 先匹配相关性，再转化为概率，最后加权提取对应内容 V，输出融合后的新表示。自注意力（Self-Attention）：Q/K/V 都来自同一句话，每个词都能参考其他词，不是按顺序传递而是直接“互看”，得到更懂上下文的表示。RNN 与自注意力都用于建模序列依赖，但 RNN 计算是串行的，长序列误差信号需层层传回；自注意力对所有位置的注意力矩阵可一次性并行计算，更容易捕捉远距离关系。",
+      formula:"<span class='frm'>Q = XW<sup>Q</sup>，K = XW<sup>K</sup>，V = XW<sup>V</sup>　（X 为输入序列，n × d<sub>model</sub>）</span><br>注意力流程：QK 匹配相关性 → 转化为概率 → 加权提取 V → 输出。",
+      example:"PPT 第58—59页婴儿纸尿裤广告的眼动热力图：婴儿正对镜头时视线集中在婴儿脸上，几乎不看文案；让婴儿侧头看向文案，观众视线顺着看过去，文案阅读率明显提高——相当于重新学习了一组更有效的权重。",
+      pitfalls:["Q 是“查询”，K 是“索引/标签”，V 是“内容”，三者不要对调。","自注意力与普通注意力的区别在于 Q、K、V 是否来自同一序列。"],
+      link:"自注意力是 Transformer 的核心组件（c3k7）。" },
+    { id:"c3k7", name:"Transformer 架构：缩放点积注意力、多头、位置编码、编码器与解码器", level:3, slides:"PPT 第65—75页（共 11 页）",
+      plain:"Transformer 就是把“注意力 + 前馈网络”重复堆叠 N 次。它不要循环结构，所有词可以并行计算；再加上位置信息告诉模型词的先后顺序。",
+      formal:"Transformer 架构 =（Attention + FFN）× N。Attention 负责交换信息（全局），FFN 负责加工信息（逐词），重复堆叠 N 次使表示更强，实现并行和全局依赖。缩放点积注意力（Scaled Dot-Product Attention）：QK 先匹配相关性，再转化为概率，最后加权提取 V。多头注意力：只有一个头只能在一个子空间学习一种注意模式；多头就像雇佣 8 个不同领域的专家同时读这句话，最后把意见汇总（拼接）。位置编码：Attention 只在乎两个词像不像，不考虑谁在前谁在后（“我打你”和“你打我”意思完全不同），所以要人为给每个词向量注入位置信息。编码器层：多头自注意力 + 前馈网络，每一块外面包残差连接 + 层归一化；输出 H 是“理解过”的表示。解码器层包含三种子层：Masked 多头自注意力、编码器-解码器注意力（交叉注意力，Q 来自解码器当前层，K/V 来自编码器输出 H）、前馈网络 FFN，各配 Add & LayerNorm。掩码自注意力只允许位置 i 关注自己和之前的位置（右上三角区域被遮挡），保证自回归生成。",
+      formula:"<span class='frm'>Attention(Q,K,V) = softmax( QK<sup>T</sup> / √d<sub>k</sub> ) V</span><br><span class='note'>PPT 以流程图形式给出：MatMul(Q,K) → Scale → Mask（可选）→ SoftMax → MatMul(·,V)，具体表达式建议查阅教材。</span>",
+      example:"编码器-解码器结构与自回归生成：编码器对源句子 X 编码得到上下文表示 H；解码器从起始符开始逐步预测下一个词 y₁ → y₂ → … → y_T，每一步只依赖已生成的前缀 y<sub>&lt;t</sub> 和 H。如英文翻译成中文。",
+      pitfalls:["编码器没有掩码（双向都能看），解码器的自注意力带掩码（只能看过去）。","交叉注意力中 Q 来自解码器，K/V 来自编码器输出 H。","位置编码是必须的，因为注意力本身不包含顺序信息。"],
+      link:"BERT 与 GPT 是 Transformer 的两种演化（c3k8）；Transformer 在第一章作为 2017 年的历史事件出现。" },
+    { id:"c3k8", name:"Transformer 的演化：BERT 与 GPT", level:3, slides:"PPT 第76—77页",
+      plain:"BERT 只用编码器，像一个“阅读理解高手”，适合理解；GPT 只用解码器，像一个“写作高手”，适合生成。",
+      formal:"BERT（Encoder-only，用于理解）：只保留 Transformer 编码器堆叠多层；训练方式为掩码语言模型（Masked LM），把句子中部分词掩码掉，让模型根据上下文恢复；利用双向自注意力（左右上下文都能看到），适合分类、匹配、问答等理解任务。GPT（Decoder-only，用于生成）：只保留解码器中的 Masked Self-Attention + FFN 按层堆叠；标准自回归语言模型，给定前缀预测下一个词；Masked Self-Attention 保证只能看过去，适合连贯文本生成、对话、代码生成，是现在常见 LLM 的核心。更多演化：视觉 + 语言（CLIP、Vision-Language Transformer）、多模态大模型、高效 Transformer 变体。",
+      example:"文本情感分类适合 BERT；写文章、对话、写代码适合 GPT。",
+      pitfalls:["BERT 是双向注意力，GPT 是单向（掩码）注意力，不要对调。","BERT 训练用掩码语言模型，GPT 训练用自回归语言模型。"],
+      link:"GPT 类大模型在第五章作为强化学习应用（DeepSeek-R1）再次出现。" },
+    { id:"c3k9", name:"为什么选择深度网络；深度学习与机器学习的关系", level:2, slides:"PPT 第21—24页",
+      plain:"传统方法要靠人手工设计特征，费时费力；深度学习让网络自己从数据里学出特征。",
+      formal:"传统流程：通过传感器获取数据，经过预处理、特征提取、特征选择，再到推理、预测或识别；特征提取与选择的好坏对最终算法起关键作用，但特征由手工选取，费时费力，需要专业知识。深度学习的出现为该问题提出了方案。深度神经网络的定义：隐藏层（中间层）多达百层。深度学习是现代人工智能的主流技术，是神经网络的特例。传统机器学习适用于任务较简单、数据量较小且特征较明显的场景（如二分类、SVM 适用于小样本分类和回归）；深度学习适用于复杂、高维度的任务，如图像识别、自然语言处理和语音识别。",
+      example:"包含关系：人工智能 ⊃ 机器学习 ⊃ 神经网络 ⊃ 深度学习（PPT 第24页嵌套图）。",
+      pitfalls:["深度学习是神经网络的特例，不要写成神经网络是深度学习的特例。"] },
+    { id:"c3k10", name:"循环神经网络（RNN）", level:2, slides:"PPT 第53—56页",
+      plain:"RNN 有“记忆”：它处理第 t 个词时，会同时看当前的输入和上一步记住的东西，所以适合处理有先后顺序的序列，比如句子。",
+      formal:"循环神经网络是一类处理序列数据的人工神经网络；卷积神经网络关注局部特征，循环神经网络关注序列数据中的顺序依赖关系。优点：具有记忆性、参数共享并且图灵完备，在对序列的非线性特征进行学习时具有优势。场景：自然语言处理（语音识别、语言建模、机器翻译），也被用于各类时间序列预报。",
+      formula:"<span class='frm'>s<sub>t</sub> = g<sub>1</sub>(U x<sub>t</sub> + W s<sub>t−1</sub> + b<sub>a</sub>)，　s<sub>0</sub> = 0，　o<sub>t</sub> = g<sub>2</sub>(V s<sub>t</sub> + b<sub>y</sub>)</span><br>x<sub>t</sub>：t 时刻输入；s<sub>t</sub>：t 时刻隐层状态，由上一时刻隐层状态 s<sub>t−1</sub> 和当前输入 x<sub>t</sub> 共同决定；o<sub>t</sub>：t 时刻输出；U、W、V：权重矩阵；b<sub>a</sub>、b<sub>y</sub>：偏置；g₁、g₂：激活函数。",
+      example:"PPT 第55页机器翻译“我喜欢机器猫 → I like robotic cats”。第56页图像描述：图片经 CNN 提取视觉特征（底层信息：边缘、纹理；语义特征：猫、嘴巴、水），再送入 RNN 记忆前一个词并预测下一个词：“猫咪” → “喝” → “水”。",
+      pitfalls:["s₀ = 0，即初始时刻没有记忆。","CNN + RNN 组合用于看图说话：CNN 提特征，RNN 生成文字。"],
+      link:"RNN 与自注意力的对比见 c3k6；RNN 属于反馈神经网络（c3k3）。" },
+    { id:"c3k11", name:"生成式对抗网络（GAN）", level:2, slides:"PPT 第79—84页",
+      plain:"GAN 是“造假者”和“鉴定师”的博弈：生成器把随机噪声变成假数据骗过判别器，判别器努力分辨真假，两者交替训练，造假水平越来越高。",
+      formal:"生成式对抗网络（Generative Adversarial Networks，GAN）由 Goodfellow 于 2014 年首次提出，主要为了生成新的数据。生成器 G：输入随机噪声 z，目标是制造出“以假乱真”的数据，欺骗判别器。判别器 D：输入真实数据 x 或生成数据 G(z)，输出一个 0～1 的概率值（1 代表它是真的，0 代表它是假的）。训练流程：①采样真实数据 x；②生成器将噪声生成为假数据 G(z)；③判别器对真伪数据打分；④交替训练 G 和 D。",
+      formula:"<span class='frm'>生成器 G 的目标：Minimize log(1 − D(G(z)))</span><br><span class='frm'>判别器 D 的目标：Maximize log D(x) + log(1 − D(G(z)))</span>　（判真为真的概率 + 判假为假的概率）",
+      example:"PPT 第80页 this-person-does-not-exist：GAN 生成的人脸图像并非真实存在的人。第84页：人工智能绘画斩获头奖。",
+      pitfalls:["生成器想让判别器把假判成真（最小化被判假的概率），判别器想分得清（最大化两项），目标相反。","D 的输出越接近 1 表示越可能是真的，越接近 0 表示越可能是假的。"],
+      link:"第一章提到 2017 年英伟达推出渐进式 GAN 并引发 AI 伦理讨论。" },
+    { id:"c3k12", name:"深度学习的发展历程", level:1, slides:"PPT 第25—33页",
+      plain:"从 1940 年代证明神经网络能算任何逻辑函数，到 2006 年 Hinton 提出深度学习，2012 年之后深度学习席卷学界与工业界。",
+      formal:"20 世纪 40 年代，McCulloch 和 Pitts 从原理上证明人工神经网络可以计算任何算术和逻辑函数；20 世纪 50 年代 Rosenblatt 提出感知机网络和联想学习规则；20 世纪 80 年代训练多层感知器的反向传播算法出现；Hinton 于 2006 年设计出深度信念网络并提出深度学习的概念；2012 年 Google 吴恩达团队实现猫脸识别的无监督学习；2013 年深度学习被 MIT 科技评论评为十大突破性技术之一；2016 年 AlphaGo 4:1 战胜李世石；2017 年 AlphaGo 2.0 3:0 战胜柯洁，谷歌发布 Transformer；2019 年 Hinton、Yann LeCun、Bengio 获图灵奖；2022 年 OpenAI 发布 ChatGPT；2024 年诺贝尔物理学奖授予 Hopfield 和 Hinton。",
+      pitfalls:["深度学习概念由 Hinton 于 2006 年提出；Transformer 于 2017 年发布。"] },
+    { id:"c3k13", name:"其他人工神经网络结构：Hopfield 与 RBF", level:1, slides:"PPT 第18页",
+      plain:"Hopfield 网络像一张记忆网，用来“联想记忆”；RBF 是一种向前传播的三层网络。",
+      formal:"Hopfield 神经网络是一种单层互相全连接的反馈型神经网络、循环神经网络，用于联想记忆。RBF 径向基神经网络，属于前向三层神经网络。",
+      pitfalls:["Hopfield 属于反馈（循环）网络，RBF 属于前向网络。"] },
+    { id:"c3k14", name:"深度学习常用开发框架", level:1, slides:"PPT 第86页",
+      plain:"写深度学习程序常用的“工具箱”有 TensorFlow、PyTorch 等。",
+      formal:"PPT 表格：caffe（C++，性能好、易调试）；Theano（Python，调试较困难）；DL4J（JAVA，闭源代码）；Lasagne（Python，完整度有待提升）；MXNet（Python/C++/R，支持多种编程语言）；Cognitive Toolkit（Python/C++，支持横纵推移）；TensorFlow（Python，易用、灵活、高效、额外功能）；Pytorch（Python，简洁、高效）。",
+      pitfalls:["PyTorch 的特点是“简洁、高效”，TensorFlow 是“易用、灵活、高效、额外功能”。"] },
+    { id:"c3k15", name:"深度学习应用场景、挑战与未来趋势", level:1, slides:"PPT 第89—94页",
+      plain:"深度学习已经用于搜索、无人驾驶、医疗、推荐；但它需要大量数据、昂贵算力，而且是“黑箱”，泛化能力也有限。",
+      formal:"应用场景：图片搜索、无人驾驶、AI 服装 3D 打印、医疗图像分析与诊断、AI 生成视频图像、引流推荐。挑战：①数据依赖性——需要大量标记数据，医学、地理等领域获取数据昂贵复杂；②计算成本——需要高端 GPU 等昂贵硬件；③可解释性——“黑箱”模型，决策过程缺乏透明性；④泛化能力——容易受数据分布变化影响。未来趋势：数据效率和少样本学习（迁移学习、元学习）、可解释性和透明度增强、能效和硬件优化（如 TPU）、跨学科融合。",
+      pitfalls:["四大挑战与四大趋势要分开记，不要混淆。"],
+      link:"第四章计算机视觉的“局限性与未来发展”（数据依赖、泛化能力、计算资源、解释性）与这里的挑战相呼应。" }
+  ]
+};
+
+QS.ch3 = [
+  // ★★★ 3-1
+  { id:"c3q1", type:"fill", diff:"基础", kp:["c3k1"], q:"人工神经元的输出公式为 y = f( ______ )，其中 θ 称为________。", a:["Σx_i w_i + θ，偏置（阈值）","Σxiwi+θ，偏置","Σ x_i w_i + θ，偏置","Σxw+θ，阈值"],
+    an:"PPT 第10页：y = f(Σ x_i w_i + θ)，θ 为偏置（阈值）。", tip:"θ 在求和之外，不要写成 Σ(x_i w_i + θ)。" },
+  { id:"c3q2", type:"choice", diff:"提高", kp:["c3k1"], q:"激活函数在神经网络中的作用是：", opts:["加快矩阵乘法的速度","引入非线性特性并控制输出范围","减少参数数量","代替损失函数"], a:"B",
+    an:"PPT 第9页：激活函数用于引入非线性特性（否则无论多少层输出都只是输入的线性组合）并控制输出范围。", tip:"“没有激活函数多层网络等价于单层线性变换”是常考判断。" },
+  { id:"c3q3", type:"calc", diff:"提高", kp:["c3k1"], q:"某神经元有两个输入 x₁=2，x₂=−1，权重 w₁=0.5，w₂=1.5，偏置 θ=−0.5。求加权和 z；若激活函数为 Sigmoid，输出 y 的取值范围是什么？",
+    a:"z = x₁w₁ + x₂w₂ + θ = 2×0.5 + (−1)×1.5 + (−0.5) = 1 − 1.5 − 0.5 = −1。y = f(z) = Sigmoid(−1)；Sigmoid 的输出范围是 (0,1)，具体表达式 PPT 未详细写出，建议查阅教材。",
+    an:"按 y = f(Σx_i w_i + θ) 先求加权和，再代入激活函数。", tip:"偏置要最后加上，注意负号。" },
+  // ★★★ 3-2
+  { id:"c3q4", type:"choice", diff:"基础", kp:["c3k2"], q:"单层感知机的特点不包括：", opts:["线性分类器","只有一层权值，没有隐藏层","激活函数简单","可以解决异或等线性不可分问题"], a:"D",
+    an:"PPT 第11、13页：单层感知机是线性分类器、只有一层权值、激活函数简单；它的局限正是无法处理异或等线性不可分问题。", tip:"XOR 是单层感知机的经典反例。" },
+  { id:"c3q5", type:"calc", diff:"提高", kp:["c3k2"], q:"单层感知机输入 x=(1, 2)，初始权重 w=(0.2, −0.3)，偏置 b=0.1，学习率 α=0.1，该样本真实标记 y_true=1。按 PPT 的学习规则：①计算 z 与预测值 y_pred（Step 函数按 z>0 输出 1、否则输出 0）；②计算误差 E；③更新后的 w 和 b。",
+    a:"① z = 1×0.2 + 2×(−0.3) + 0.1 = −0.3，y_pred = 0。② E = y_true − y_pred = 1 − 0 = 1。③ w₁ = 0.2 + 0.1×1×1 = 0.3；w₂ = −0.3 + 0.1×1×2 = −0.1；b = 0.1 + 0.1×1 = 0.2。更新后 z = 0.3 − 0.2 + 0.2 = 0.3 > 0，预测变为 1，分类正确。",
+    an:"严格套用三条公式：z = Σw_i x_i + b，E = y_true − y_pred，w_i ← w_i + α·E·x_i，b ← b + α·E。", tip:"更新量与 x_i 成正比，所以 w₂ 的变化是 w₁ 的两倍。" },
+  { id:"c3q6", type:"short", diff:"提高", kp:["c3k2"], q:"写出感知机收敛定理，并说明其适用条件。",
+    a:"给定一个线性可分的数据集，感知机将在有限次迭代之后收敛；只要最优权值存在，学习规则就一定会使网络收敛到该权值上。适用条件：数据集线性可分。",
+    an:"PPT 第11页原文。", tip:"条件“线性可分”是得分点。" },
+  // ★★ 3-3
+  { id:"c3q7", type:"choice", diff:"提高", kp:["c3k3"], q:"某多层感知机有 3 个隐藏层（神经元数分别为 4、6、2），输出层有 3 个神经元，输入层有 5 个神经元。该网络的深度和宽度分别是：", opts:["深度 3，宽度 5","深度 4，宽度 6","深度 4，宽度 5","深度 3，宽度 6"], a:"B",
+    an:"PPT 第14页：宽度 = 神经元最多的那一层的个数 = 6；深度 = 除输入层外的层数 = 隐藏层 3 + 输出层 1 = 4。", tip:"深度不含输入层，宽度看最多神经元的一层。" },
+  // ★★★ 3-4
+  { id:"c3q8", type:"choice", diff:"基础", kp:["c3k4"], q:"BP 神经网络中反向传播的核心目的是：", opts:["把信息从输入层传到输出层","利用梯度下降法更新网络参数，使损失函数达到极小值","增大学习率","随机初始化权值"], a:"B",
+    an:"PPT 第16页：反向传播的核心目的是利用梯度下降法更新网络参数，使损失函数达到极小值。", tip:"正向传播传信息，反向传播传误差。" },
+  { id:"c3q9", type:"judge", diff:"提高", kp:["c3k4"], q:"BP 学习算法是无监督学习，不需要带标签的训练数据。", a:"错误",
+    an:"PPT 第17页：BP 学习算法是有监督学习，需要大量带标签的训练数据。", tip:"BP 的四大缺点之一就是“有监督、需要大量带标签数据”。" },
+  { id:"c3q10", type:"short", diff:"提高", kp:["c3k4"], q:"简述 BP 神经网络的训练流程，并列举其三个主要缺点。",
+    a:"流程：初始化权值、阈值 → 正向传播（输入层→隐藏层→输出层，加权求和并通过 Sigmoid 激活）→ 计算预测误差 → 若误差不满足停止条件（PPT 流程为误差 < 10⁻⁶）则反向传播，通过链式法则计算 ∂E/∂w，用梯度下降更新输出层和隐藏层的权值、阈值 → 重复直到误差满足要求。缺点：①有监督学习，需要大量带标签数据；②参数量大、收敛速度慢、学习效率低；③梯度下降容易陷入局部极值，找不到全局最优；④隐藏层层数和神经元个数无理论指导，网络存在冗余。",
+    an:"流程答出“正向传播算误差、反向传播更新权值”两点；缺点答出三个即可。", tip:"误差传递方向与信息传递方向相反。" },
+  // ★★★ 3-5
+  { id:"c3q11", type:"choice", diff:"基础", kp:["c3k5"], q:"在图像识别中使用卷积神经网络而不是传统神经网络的主要原因是：", opts:["卷积神经网络的参数更少且计算更简单","同一形状在图像中位置不同时，传统神经网络很可能识别不出来，卷积能提取局部特征","卷积神经网络不需要训练","卷积神经网络只能处理灰度图"], a:"B",
+    an:"PPT 第40页：在传统神经网络中，要识别位置不同的同一形状时很可能识别不出来，这是使用卷积的原因。", tip:"“位置变化导致识别不出”是引出卷积的关键动机。" },
+  { id:"c3q12", type:"calc", diff:"提高", kp:["c3k5"], q:"输入矩阵如下，卷积核为 [1 0; 0 1]，步长为 1，无填充。求卷积后的输出特征图（写出完整的 3×3 结果）。\n输入：第一行 1 0 1 3；第二行 2 4 4 8；第三行 30 0 1 5；第四行 0 2 2 4。",
+    a:"输出为 3×3：\n5 4 9\n2 5 9\n32 2 5\n计算方法：每个位置取“左上 ×1 + 右下 ×1”。例如左上角：1×1 + 4×1 = 5；第二行第一列：2×1 + 0×1 = 2；第三行第一列：30×1 + 2×1 = 32。",
+    an:"该核只取对角线元素（左上 + 右下），依次滑动 9 个位置即可。", tip:"对应位置相乘再相加；不要误把四个元素全加起来。" },
+  { id:"c3q13", type:"calc", diff:"综合", kp:["c3k5"], q:"仍用上题的 4×4 输入矩阵，若把卷积核改为 [1 1; 0 0]，求输出特征图，并说明这个卷积核在提取什么。",
+    a:"输出为 3×3：\n1 1 4\n6 8 12\n30 1 6\n计算：每个位置只取窗口的上两格之和（左上 + 右上），例如 1+0=1，0+1=1，1+3=4。该卷积核只对窗口上边缘的像素响应，可理解为在提取水平方向的边缘特征（PPT 第42页：利用卷积算子对图像进行滤波，可以得到显著的边缘特征）。",
+    an:"不同卷积核提取不同特征；输出尺寸仍为 3×3。", tip:"卷积核的每个权重要与窗口对应位置的元素相乘。" },
+  // ★★★ 3-6
+  { id:"c3q14", type:"choice", diff:"基础", kp:["c3k6"], q:"在注意力机制中，“每条信息的索引或标签”指的是：", opts:["Query","Key","Value","Mask"], a:"B",
+    an:"PPT 第61页：Query 是我现在想找什么；Key 是每条信息的索引或标签；Value 是信息内容本身。", tip:"Q 问、K 标签、V 内容。" },
+  { id:"c3q15", type:"choice", diff:"提高", kp:["c3k6"], q:"自注意力（Self-Attention）与普通注意力的主要区别是：", opts:["自注意力不需要 softmax","自注意力的 Q、K、V 都来自同一句话","自注意力只能用于图像","自注意力不能并行计算"], a:"B",
+    an:"PPT 第62页：自注意力中 Q/K/V 都来自同一句话，每个词可以直接“互看”。PPT 第63页：自注意力对所有位置可一次性并行计算。", tip:"“同源”是自注意力的关键词。" },
+  { id:"c3q16", type:"short", diff:"提高", kp:["c3k6"], q:"与 RNN 相比，自注意力在建模序列依赖时有什么优势？",
+    a:"RNN 的计算是串行的，长序列上误差信号需要层层传回，适合中短序列，对很长的依赖关系建模较困难。自注意力在同一层对所有位置的注意力矩阵可以一次性并行计算；长距离依赖不需要逐步传递，更容易捕捉句子中远距离的关系。",
+    an:"PPT 第63页：并行计算 + 长距离依赖更容易捕捉。", tip:"两点优势都要答到。" },
+  // ★★★ 3-7
+  { id:"c3q17", type:"choice", diff:"基础", kp:["c3k7"], q:"PPT 中把 Transformer 架构概括为：", opts:["（Attention + FFN）× N","（CNN + RNN）× N","（Sigmoid + 阈值）× N","（Q + K + V）× N"], a:"A",
+    an:"PPT 第66页：Transformer 架构 =（Attention + FFN）× N，Attention 交换信息（全局），FFN 加工信息（逐词）。", tip:"Attention 负责“交流”，FFN 负责“加工”。" },
+  { id:"c3q18", type:"choice", diff:"提高", kp:["c3k7"], q:"Transformer 中需要加入位置编码（Positional Encoding）的原因是：", opts:["注意力机制只在乎两个词像不像，不考虑谁在前谁在后","位置编码可以减少参数量","位置编码用来代替前馈网络","位置编码用来加速矩阵乘法"], a:"A",
+    an:"PPT 第69页：Attention 只在乎两个词像不像，完全不考虑谁在前谁在后，但“我打你”和“你打我”意思完全不同，所以必须人为注入位置信息。", tip:"注意力本身对顺序不敏感。" },
+  { id:"c3q19", type:"choice", diff:"提高", kp:["c3k7"], q:"在 Transformer 解码器的交叉注意力（Encoder–Decoder Attention）中，Query、Key、Value 分别来自：", opts:["Q、K、V 都来自解码器","Q 来自解码器当前层的表示，K/V 来自编码器输出 H","Q 来自编码器，K/V 来自解码器","Q、K、V 都来自编码器"], a:"B",
+    an:"PPT 第74页：交叉注意力与自注意力的区别是 Q、K、Value 来源不同——Key/Value 来自编码器输出 H，Query 来自解码器当前层的表示。", tip:"与编码器自注意力（Q、K、V 同源）区分。" },
+  { id:"c3q20", type:"judge", diff:"提高", kp:["c3k7"], q:"解码器中的掩码自注意力（Masked Self-Attention）只允许某个位置关注自己和之前的位置，以保证自回归生成。", a:"正确",
+    an:"PPT 第73页：只允许位置 i 关注自己和之前的位置，右上三角区域未来的词被遮挡，保证预测第 t 个词时只能利用已生成的前缀和编码器输出。", tip:"掩码是“遮挡未来”，不是遮挡过去。" },
+  // ★★★ 3-8
+  { id:"c3q21", type:"choice", diff:"基础", kp:["c3k8"], q:"关于 BERT 与 GPT，下列说法正确的是：", opts:["BERT 是 Decoder-only 结构，用于生成","GPT 是 Encoder-only 结构，用于理解","BERT 采用掩码语言模型和双向自注意力，适合理解任务；GPT 采用自回归语言模型，适合生成任务","BERT 和 GPT 都只能看到过去的词"], a:"C",
+    an:"PPT 第76页：BERT 是 Encoder-only，用掩码语言模型，双向自注意力，适合理解；GPT 是 Decoder-only，自回归语言模型，Masked Self-Attention 只能看过去，适合生成。", tip:"BERT 理解、GPT 生成，结构分别是 Encoder-only 与 Decoder-only。" },
+  { id:"c3q22", type:"short", diff:"提高", kp:["c3k8"], q:"从结构、训练方式、特点三方面比较 BERT 和 GPT。",
+    a:"BERT：结构为只保留 Transformer 编码器并堆叠多层；训练方式为掩码语言模型（Masked LM），把部分词掩码掉让模型根据上下文恢复；特点为双向自注意力，适合分类、匹配、问答等理解任务。GPT：结构为只保留解码器中的 Masked Self-Attention + FFN 并按层堆叠；训练方式为自回归语言模型，给定前缀预测下一个词；特点为只能看过去，适合文本生成、对话、代码生成，是常见 LLM 的核心。",
+    an:"按三方面逐项对照作答。", tip:"训练方式不要对调：BERT 是掩码恢复，GPT 是预测下一个词。" },
+  // ★★ 3-9
+  { id:"c3q23", type:"choice", diff:"基础", kp:["c3k9"], q:"按照 PPT，下列关系正确的是：", opts:["深度学习是人工智能的子集，机器学习是深度学习的子集","人工智能 ⊃ 机器学习 ⊃ 神经网络 ⊃ 深度学习","神经网络是深度学习的特例","机器学习只适用于图像识别等复杂任务"], a:"B",
+    an:"PPT 第24页嵌套图：人工智能包含机器学习，机器学习包含神经网络，深度学习是神经网络的特例。", tip:"深度学习是神经网络的特例，不是反过来。" },
+  { id:"c3q24", type:"short", diff:"提高", kp:["c3k9"], q:"为什么传统方法的特征工程促使了深度学习的出现？",
+    a:"传统流程中特征提取与特征选择的好坏对最终算法起关键作用，但特征由手工选取，费时费力，需要专业知识；深度学习让网络自动从数据中学习特征，为这一问题提出了解决方案（PPT 第21页）。",
+    an:"要点：手工特征费时费力、需要专业知识 → 深度学习自动学习特征。", tip:"“手工选取特征”是关键词。" },
+  // ★★ 3-10
+  { id:"c3q25", type:"fill", diff:"提高", kp:["c3k10"], q:"RNN 在 t 时刻的隐层状态 s_t 由________和________共同决定。", a:["上一时刻的隐层状态 s_{t-1}，当前时刻的输入 x_t","上一时刻的隐层输出，当前时刻的输入","上一时刻的隐层状态，当前输入","上一时刻隐层状态 s_t-1，当前时刻输入 x_t"],
+    an:"PPT 第55页：每一时刻的隐层状态 s_t 由上一时刻的隐层输出 s_{t−1} 和当前时刻的输入 x_t 共同决定。", tip:"初始状态 s₀ = 0。" },
+  { id:"c3q26", type:"choice", diff:"基础", kp:["c3k10"], q:"下列关于 CNN 与 RNN 的说法，正确的是：", opts:["CNN 关注局部特征，RNN 关注序列数据中的顺序依赖关系","CNN 关注顺序依赖，RNN 关注局部特征","两者都只能处理文本","RNN 不具有记忆性"], a:"A",
+    an:"PPT 第53页：卷积神经网络关注局部特征，循环神经网络关注序列数据中顺序依赖关系；RNN 具有记忆性、参数共享、图灵完备。", tip:"图像用 CNN，序列用 RNN。" },
+  // ★★ 3-11
+  { id:"c3q27", type:"choice", diff:"基础", kp:["c3k11"], q:"GAN 中判别器 D 的输出是：", opts:["一张生成的图像","一个 0～1 的概率值（1 代表真，0 代表假）","一个类别标签","一个长度为 n 的向量"], a:"B",
+    an:"PPT 第82页：判别器 D 输入真实数据 x 或生成数据 G(z)，输出一个 0～1 的概率值（1 代表它是真的，0 代表它是假的）。", tip:"D 的输入既有真数据也有假数据。" },
+  { id:"c3q28", type:"short", diff:"提高", kp:["c3k11"], q:"写出 GAN 的训练流程四个步骤，并说明生成器和判别器的目标有何不同。",
+    a:"流程：①采样真实数据 x；②生成器将噪声生成为假数据 G(z)；③判别器对真伪数据打分；④交替训练 G 和 D。目标：生成器 G 的目标是制造以假乱真的数据欺骗判别器（Minimize log(1 − D(G(z)))）；判别器 D 的目标是希望分得清（Maximize log D(x) + log(1 − D(G(z)))），两者相互对抗。",
+    an:"PPT 第82页。G 希望 D 把假判成真，D 希望判真为真、判假为假。", tip:"一个 Minimize，一个 Maximize，方向不要写反。" },
+  // ★ 3-12
+  { id:"c3q29", type:"choice", diff:"基础", kp:["c3k12"], q:"提出深度学习概念、并于 2006 年设计出深度信念网络的学者是：", opts:["Yann LeCun","Geoffrey Hinton","Yoshua Bengio","吴恩达"], a:"B",
+    an:"PPT 第26页：Hinton 于 2006 年设计出深度信念网络并革命性地提出深度学习的概念。", tip:"吴恩达团队对应 2012 年的猫脸识别。" },
+  // ★ 3-13
+  { id:"c3q30", type:"judge", diff:"基础", kp:["c3k13"], q:"Hopfield 神经网络是一种单层互相全连接的反馈型神经网络，用于联想记忆。", a:"正确",
+    an:"PPT 第18页原文；RBF 径向基神经网络属于前向三层神经网络。", tip:"Hopfield 是反馈网络，RBF 是前向网络。" },
+  // ★ 3-14
+  { id:"c3q31", type:"choice", diff:"基础", kp:["c3k14"], q:"按 PPT 表格，PyTorch 框架使用________语言，特点是________。", opts:["C++，性能好、易调试","Python，简洁、高效","JAVA，闭源代码","Python，调试较困难"], a:"B",
+    an:"PPT 第86页：Pytorch（Python，简洁、高效）；TensorFlow（Python，易用、灵活、高效、额外功能）；caffe（C++，性能好、易调试）。", tip:"PyTorch 与 TensorFlow 的特点区分记忆。" },
+  // ★ 3-15
+  { id:"c3q32", type:"short", diff:"基础", kp:["c3k15"], q:"列举深度学习发展中面临的四个主要挑战。",
+    a:"①数据依赖性：需要大量标记数据，某些领域获取数据昂贵复杂；②计算成本：需要高端 GPU 等昂贵硬件资源；③可解释性：常被批评为“黑箱”模型，决策过程缺乏透明性；④泛化能力：泛化到新环境的能力有限，容易受数据分布变化影响。",
+    an:"PPT 第92页四条。", tip:"与第四章计算机视觉的局限性（数据依赖、泛化能力、计算资源等）一起记。" },
+  { id:"c3q33", type:"choice", diff:"综合", kp:["c3k15","c3k1"], q:"深度学习模型常被批评为“黑箱”，其决策过程缺乏透明性。下列说法与 PPT 一致的是：", opts:["黑箱问题指的是模型训练速度慢","黑箱问题即缺乏可解释性，在医疗诊断、司法等需要严格审核的领域尤为重要","黑箱问题可以通过减少层数完全消除","黑箱问题是 RNN 特有的问题"], a:"B",
+    an:"PPT 第92页：深度学习模型常被批评为“黑箱”模型，即决策过程缺乏透明性和可解释性，在需要严格审核和验证的领域（如医疗诊断和司法）尤为重要。", tip:"黑箱 = 可解释性差。" }
+  // 补充：3-3 / 3-8
+  ,{ id:"c3q34", type:"judge", diff:"基础", kp:["c3k3"], q:"多层人工神经网络又称多层感知机，由输入层、输出层和多个隐层组成，至少包含一个隐藏层。", a:"正确",
+    an:"PPT 第14页原文；多层感知机至少包含一个隐藏层，这使它能处理单层感知机无法处理的非线性问题。", tip:"深度 = 隐藏层数 + 1，不含输入层。" }
+  ,{ id:"c3q35", type:"judge", diff:"提高", kp:["c3k8"], q:"GPT 采用掩码语言模型（Masked LM）把部分词掩码掉让模型根据上下文恢复，因此能看到双向上下文。", a:"错误",
+    an:"掩码语言模型与双向自注意力是 BERT 的训练方式（PPT 第76页）；GPT 采用标准自回归语言模型，给定前缀预测下一个词，Masked Self-Attention 只能看过去。", tip:"BERT 掩码恢复 + 双向；GPT 预测下一个词 + 单向。" }
+];
+
+/* ================= 第四章 计算机视觉 ================= */
+KP.ch4 = {
+  title: "第四章 计算机视觉",
+  intro: "本章讲如何让机器“看”：先给出计算机视觉的定义与图像在计算机中的表示（RGB 三通道矩阵、灰度图、二值图），再说明 CV 通过分析像素数值关系区分物体，以及与人类视觉的差异；随后梳理发展历程（1966 年诞生 → 机器学习时代 → 2012 年深度学习革命），重点区分图像分类、目标检测、图像分割等研究内容，最后介绍应用、局限性与未来方向。",
+  links: "本章是第三章 CNN 的直接应用：AlexNet、ResNet 在两章都出现；图像分类属于第二章的监督学习分类任务；医学影像、肿瘤分割对应第二章聚类的图像分割例子；本章的局限性（数据依赖、泛化能力、计算资源、可解释性）与第三章的“深度学习挑战”完全呼应。",
+  points: [
+    { id:"c4k1", name:"计算机视觉的定义与图像表示", level:3, slides:"PPT 第3—6页",
+      plain:"计算机视觉就是让电脑“看懂”图片。电脑里的彩色图其实是三个数字矩阵（红、绿、蓝各一个），灰度图是一个矩阵，二值图只有 0 和 1。",
+      formal:"计算机视觉（Computer Vision，CV）是人工智能的一个领域，使计算机或机器获得、处理、理解和解释图像、视频等视觉信息，赋予机器“看”的智能，属于智能感知范畴，解决机器如何“看”的问题。在计算机中，彩色图像用三个二维矩阵表示，分别代表红色通道、绿色通道和蓝色通道，称为 RGB 图像；每个通道矩阵都是二维矩阵，每个元素代表图像中相应位置的像素值。灰度图用单个二维矩阵表示像素的灰度值；二值图（黑白图）的像素只有 0 和 1 两种取值。",
+      example:"一张 1920×1080 的彩色照片在计算机中是三个 1920×1080 的矩阵，共 3 个通道。",
+      pitfalls:["彩色 RGB 图像是三个二维矩阵，不是一个三维矩阵的三层“图片”；灰度图只有一个矩阵。","定义中的关键词是“获得、处理、理解和解释”。"] },
+    { id:"c4k2", name:"研究内容：图像分类、目标检测与识别、分割的区别", level:3, slides:"PPT 第15—19页",
+      plain:"分类回答“这张图是什么”，检测回答“图里有什么、在哪里”，分割回答“每个像素属于什么”。",
+      formal:"图像分类：CV 领域的基础内容，解决一张图像“是什么”的问题，目标是将输入图像分配给预定义类别中的一个或多个类别；用于物体识别、场景分类、表情识别（网络搜索、看图识花）。目标检测与识别：解决“有哪些类”的问题，首先检测图像某块区域是否存在目标（形状、位置），然后判断分类；用于监控人脸识别、目标跟踪、超市自动购物、故障检测。目标检测与分割：不仅识别图像中的物体，更关乎精确定位和分割这些物体；分割分为对象内容（语义）分割和实体分割；用于医学影像分析（肿瘤分割）、自动驾驶（道路和行人分割）。<table class='tbl'><tr><th>任务</th><th>目标</th><th>方法</th></tr><tr><td>图像分类</td><td>识别主要物体类别，输出一个类别标签（如“猫”）</td><td>AlexNet、VGGNet、GoogLeNet、ResNet、EfficientNet 等</td></tr><tr><td>目标检测</td><td>识别类别并定位，输出多个边界框及类别标签（如“猫：[x1,y1,x2,y2]”）</td><td>R-CNN 系列、YOLO、SSD 等</td></tr><tr><td>图像分割</td><td>对每个像素分类，输出像素级类别标签（猫/狗/背景）</td><td>FCN、U-Net、DeepLab 系列；Mask R-CNN、YOLACT、SOLO、PANet 等</td></tr></table>语义分割：给出像素级别的类别标签（如“猫”或“狗”），但不区分同一类别的多个实例。实体分割：像素级别的类别标签，并为每个实例分配唯一标识（如“猫1”“猫2”）。",
+      example:"照片中有两只猫：语义分割把两只猫的像素都标为“猫”；实体分割分别标为“猫1”“猫2”。",
+      pitfalls:["分类输出一个标签，检测输出边界框 + 标签，分割输出像素级标签。","语义分割不区分同类实例，实体（实例）分割区分。"],
+      why:"PPT 用 5 页并用表格专门对比，是本章最可能出选择题与简答题的内容。",
+      link:"图像分类的方法（AlexNet、ResNet）即第三章的 CNN。" },
+    { id:"c4k3", name:"计算机视觉的工作原理：三个阶段", level:2, slides:"PPT 第7—9页",
+      plain:"机器看图是靠比较像素数值之间的关系来区分物体，分三步：先把轮廓、纹理、颜色等特征分出来，再套用物体的抽象模型，最后根据景物结构知识去描述和理解。",
+      formal:"计算机视觉通过分析像素数值之间的关系来区分不同的物体，从而实现分类、分割等任务。分为三个阶段：①特征提取和区域分割——基于轮廓、纹理、颜色等；②建模与模式表达——基于各种物体抽象化模型；③描述和理解——基于景物的结构知识。与人类视觉的差异体现在工作原理、信息处理方式、适应性灵活性三方面（人类很容易识别猫、狗）。",
+      example:"PPT 第8页：进一步提取轮廓，识别出“狗”和“猫”。",
+      pitfalls:["三个阶段的顺序：特征提取与区域分割 → 建模与模式表达 → 描述和理解。","PPT 对人类视觉与计算机视觉差异的具体内容未详细展开，建议查阅教材。"] },
+    { id:"c4k4", name:"计算机视觉的发展历程", level:2, slides:"PPT 第10—13页",
+      plain:"1966 年计算机视觉在 MIT 正式诞生；2001 年 AdaBoost 实现实时人脸检测；2012 年 AlexNet 开启深度学习时代；2015 年 ResNet 横扫 ImageNet。",
+      formal:"早期阶段（数字图像与尝试）：20 世纪 50 年代第一个计算机图像扫描技术成功开发；1963 年实现二维图像转换为三维；1966 年 MIT 人工智能实验室成立计算机视觉学科，标志 CV 成为可研究的学科；1974 年开发出第一个强大的光学字符识别系统。中期阶段（机器学习时代）：关注数字图像的图像处理方法、特征提取和分类器设计；2001 年 Paul Viola 和 Michael Jones 在 CVPR 提出 AdaBoost 算法实现实时人脸检测，5 年后富士胶片将其用于智能照相机，第一个人脸识别应用诞生。近期阶段（深度学习革命时代，21 世纪至今）：2010 年李飞飞团队的 ImageNet 数据集诞生；这促成了 2012 年 AlexNet 架构的形成，成为 CV 领域最大的突破之一；2015 年孙剑等四人小组提出 ResNet，在 ImageNet 竞赛中获得冠军。直到 2012 年，以深度学习为核心的 CV 时代正式开启。",
+      example:"PPT 第12页：AlexNet 论文“ImageNet classification with deep convolutional neural networks”被引用 14 万余次。",
+      pitfalls:["1966 年是学科诞生年，2012 年是深度学习 CV 时代开启年。","AlexNet（2012）在前，ResNet（2015）在后，不要混淆。"] },
+    { id:"c4k5", name:"其他研究内容：人体行为分析与三维计算机视觉", level:2, slides:"PPT 第20—22页",
+      plain:"除了识别物体，CV 还能分析人的姿态和动作，以及从二维图片重建出三维场景。",
+      formal:"人体行为分析：对人体的识别、检测、分割、姿态估计和动作识别等多方面任务；利用双目视觉、单目或深度相机进行姿态估计、动作识别；用于运动分析、安全监控、医疗健康、娱乐、虚拟现实。三维计算机视觉：从一组二维图像中重建三维场景、实体建模、动态三维建模等；利用双目视觉、单目或深度相机进行三维重建；用于虚拟现实（VR）、增强现实（AR）、3D 建模、机器人导航。三维表示形式：体素、网格、三维点云、八叉树稀疏点云、局部特征描述；重建方式：多视角三维成像、双目重建、单图像重建、透视投影、精确绘图。",
+      example:"VR 头显中的虚拟场景、机器人导航所需的三维地图都属于三维计算机视觉。",
+      pitfalls:["人体行为分析的核心词是“姿态估计、动作识别”；三维视觉的核心词是“重建”。"] },
+    { id:"c4k6", name:"计算机视觉的应用", level:1, slides:"PPT 第23—25页",
+      plain:"工业机器人控制、自主导航、视频监控、医学图像、人脸识别等都是 CV 的应用。",
+      formal:"控制过程（工业机器人）；导航（自主汽车或移动机器人）；检测事件（视频监控和人数统计）；组织信息（图像和图像序列的索引数据库）；造型对象或环境（医学图像分析系统或地形模型）；相互作用（人机交互输入）；自动检测（制造业）；自动汽车驾驶；生物识别技术（人脸识别）。PPT 第25页展示多视觉传感融合的地下信号拒止环境下机器人自主导航、建图。",
+      pitfalls:["人脸识别属于生物识别技术应用。"] },
+    { id:"c4k7", name:"计算机视觉的局限性与未来发展", level:1, slides:"PPT 第26—27页",
+      plain:"CV 目前还面临数据依赖、泛化差、算力贵、实时性差、易被对抗攻击和不可解释等问题；未来方向是小样本学习、可解释性、轻量化、跨模态等。",
+      formal:"局限性：数据依赖、泛化能力、计算资源、实时性能、对抗攻击、解释性。未来发展：无监督学习和半监督学习、小样本学习和元学习、强化学习在计算机视觉中的应用、可解释性和透明度、算法偏见和公平性、轻量化和高效的模型、跨模态学习、增强现实和虚拟现实。",
+      pitfalls:["“局限性六条”与“未来发展八条”要分开记；强化学习属于未来发展方向，不是局限性。"],
+      link:"“强化学习在计算机视觉中的应用”连接第五章；与第三章 c3k15 的挑战与趋势对照记忆。" }
+  ]
+};
+
+QS.ch4 = [
+  // ★★★ 4-1
+  { id:"c4q1", type:"choice", diff:"基础", kp:["c4k1"], q:"在计算机中，一张彩色 RGB 图像用几个二维矩阵表示？", opts:["1 个","2 个","3 个","4 个"], a:"C",
+    an:"PPT 第4页：彩色图像用三个二维矩阵表示，分别代表红色通道、绿色通道和蓝色通道。", tip:"灰度图只用一个矩阵。" },
+  { id:"c4q2", type:"term", diff:"基础", kp:["c4k1"], q:"名词解释：计算机视觉。",
+    a:"计算机视觉（Computer Vision，CV）是人工智能的一个领域，使计算机或机器获得、处理、理解和解释图像、视频等视觉信息，赋予机器“看”的智能，属于智能感知范畴，解决机器如何“看”的问题。",
+    an:"要点：人工智能领域；获得、处理、理解、解释视觉信息；赋予机器“看”的智能。", tip:"不要写成“生成图像”，那是 GAN 的内容。" },
+  { id:"c4q3", type:"judge", diff:"提高", kp:["c4k1"], q:"图像通道矩阵中的每个元素代表图像中相应位置的像素值。", a:"正确",
+    an:"PPT 第4页：每个通道矩阵都是二维矩阵，每个元素代表图像中相应位置的像素值。", tip:"矩阵元素与像素一一对应。" },
+  // ★★★ 4-2
+  { id:"c4q4", type:"choice", diff:"基础", kp:["c4k2"], q:"“识别图像中的物体类别并定位其位置，输出多个边界框及其对应的类别标签”描述的任务是：", opts:["图像分类","目标检测","语义分割","图像生成"], a:"B",
+    an:"PPT 第19页表格：目标检测输出多个边界框及其对应的类别标签（如“猫：[x1, y1, x2, y2]”）。", tip:"有“边界框 / 位置”就是检测。" },
+  { id:"c4q5", type:"choice", diff:"提高", kp:["c4k2"], q:"语义分割与实体分割的区别是：", opts:["语义分割为每个实例分配唯一标识，实体分割不区分","语义分割给出像素级类别标签但不区分同一类别的多个实例，实体分割为每个实例分配唯一标识","两者没有区别","语义分割只输出一个类别标签"], a:"B",
+    an:"PPT 第18页表格：语义分割给出像素级别的类别标签但不区分同一类别的多个实例；实体分割给出像素级类别标签并为每个实例分配唯一标识（如“猫1”“猫2”）。", tip:"实体分割 = 语义 + 区分实例。" },
+  { id:"c4q6", type:"short", diff:"提高", kp:["c4k2"], q:"比较图像分类、目标检测、图像分割三个任务的目标，并各写出一种代表方法。",
+    a:"图像分类：识别图像中的主要物体类别，输出一个类别标签，方法如 AlexNet、VGGNet、ResNet。目标检测：识别物体类别并定位，输出多个边界框及类别标签，方法如 R-CNN 系列、YOLO、SSD。图像分割：对每个像素分类，输出像素级类别标签，方法如 FCN、U-Net、DeepLab 系列、Mask R-CNN。",
+    an:"PPT 第19页表格，从“输出是什么”区分三者。", tip:"分类→标签，检测→框 + 标签，分割→像素标签。" },
+  // ★★ 4-3
+  { id:"c4q7", type:"choice", diff:"基础", kp:["c4k3"], q:"计算机视觉工作原理的三个阶段依次是：", opts:["描述和理解 → 特征提取和区域分割 → 建模与模式表达","特征提取和区域分割 → 建模与模式表达 → 描述和理解","建模与模式表达 → 特征提取和区域分割 → 描述和理解","特征提取和区域分割 → 描述和理解 → 建模与模式表达"], a:"B",
+    an:"PPT 第7页：分为特征提取和区域分割（基于轮廓、纹理、颜色）、建模与模式表达（基于物体抽象化模型）、描述和理解（基于景物的结构知识）三个阶段。", tip:"先分出区域，再套模型，最后理解。" },
+  { id:"c4q8", type:"fill", diff:"提高", kp:["c4k3"], q:"计算机视觉通过分析________之间的关系来区分不同的物体，从而实现分类、分割等任务。", a:["像素数值","像素值","像素"],
+    an:"PPT 第7页原文。", tip:"计算机看到的是数字，不是画面。" },
+  // ★★ 4-4
+  { id:"c4q9", type:"choice", diff:"基础", kp:["c4k4"], q:"计算机视觉作为一门学科正式诞生于：", opts:["1950 年代，第一个图像扫描技术","1963 年，二维图像转三维","1966 年，MIT 人工智能实验室成立计算机视觉学科","2012 年，AlexNet 提出"], a:"C",
+    an:"PPT 第10页：计算机视觉真正的诞生时间是 1966 年，MIT 人工智能实验室成立了计算机视觉学科。", tip:"2012 年是深度学习 CV 时代的开启。" },
+  { id:"c4q10", type:"choice", diff:"提高", kp:["c4k4"], q:"下列事件与时间对应错误的是：", opts:["2001 年——AdaBoost 算法实现实时人脸检测","2010 年——ImageNet 数据集诞生","2012 年——AlexNet 架构形成","2015 年——第一个光学字符识别系统开发"], a:"D",
+    an:"PPT 第10页：1974 年开发出第一个强大的光学字符识别系统；2015 年是孙剑等提出 ResNet 并获 ImageNet 冠军。", tip:"OCR 在早期阶段（1974），ResNet 在近期阶段（2015）。" },
+  // ★★ 4-5
+  { id:"c4q11", type:"choice", diff:"基础", kp:["c4k5"], q:"对人体进行识别、检测、分割、姿态估计和动作识别的任务属于：", opts:["三维计算机视觉","人体行为分析","图像分类","目标检测"], a:"B",
+    an:"PPT 第20页：人体行为分析包括对人体的识别、检测、分割、姿态估计和动作识别等多方面任务。", tip:"“姿态、动作”是人体行为分析的关键词。" },
+  { id:"c4q12", type:"short", diff:"提高", kp:["c4k5"], q:"什么是三维计算机视觉？举出两种三维表示形式和一种应用。",
+    a:"三维计算机视觉是从一组二维图像中重建三维场景、实体建模、动态三维建模的过程，利用双目视觉、单目或深度相机进行三维重建。三维表示形式有体素、网格、三维点云、八叉树稀疏点云、局部特征描述。应用于虚拟现实（VR）、增强现实（AR）、3D 建模、机器人导航等。",
+    an:"PPT 第21—22页，答出定义、两种表示、一种应用即可。", tip:"三维视觉的核心是“重建”。" },
+  // ★ 4-6
+  { id:"c4q13", type:"choice", diff:"基础", kp:["c4k6"], q:"下列应用中，属于“生物识别技术”的计算机视觉应用是：", opts:["工业机器人控制","人脸识别","视频监控人数统计","地形建模"], a:"B",
+    an:"PPT 第23页：生物识别技术，例如人脸识别。", tip:"人脸识别既是目标检测应用，也是生物识别应用。" },
+  // ★ 4-7
+  { id:"c4q14", type:"short", diff:"基础", kp:["c4k7"], q:"列举计算机视觉的四个局限性。",
+    a:"数据依赖、泛化能力、计算资源、实时性能、对抗攻击、解释性（任答四个）。",
+    an:"PPT 第26页列出六条。", tip:"与第三章深度学习的挑战（数据依赖性、计算成本、可解释性、泛化能力）高度重合，可一起记。" }
+];
+
+/* ================= 第五章 强化学习 ================= */
+KP.ch5 = {
+  title: "第五章 强化学习",
+  intro: "本章讲“行为主义”的核心方法——强化学习：它与监督、无监督学习的区别（只有奖励信号、反馈延迟、动作影响后续数据），智能体的组成要素（Agent、Environment、State、Action、Reward、Policy、Value、Model），强化学习的各种分类方式，以及最重要的数学基础——马尔可夫决策过程（MDP）、回报与折扣因子、状态/动作价值函数和最优策略；最后介绍在游戏、围棋、大模型训练和机器人中的应用。",
+  links: "强化学习是第一章三大流派中“行为主义”的核心技术；本章开头直接对比了第二章的监督/无监督学习；“深度 Q 网络（DQN）”= 第三章的深度神经网络 + 本章的 Q-learning；MDP（S, A, P, R, γ）在第六章作为动态环境规划模型再次出现；AlphaGo 在第一章、第三章与本章均被提及。",
+  points: [
+    { id:"c5k1", name:"强化学习的定义与特点（与监督/无监督学习的区别）", level:3, slides:"PPT 第5—11页",
+      plain:"强化学习就像训练小狗：做对了给零食，做错了没有，它自己摸索出怎样做收益最大。没有标准答案，只有奖励，而且奖励可能要过一会儿才来。",
+      formal:"强化学习：通过反馈来学习“做什么才能使数值化的收益信号最大化”，是机器通过与环境交互来实现目标的一种计算方法。核心思想：智能体（AI）通过与环境交互（反复试验）并接收奖励（负面或正面）作为执行动作的反馈来从环境中学习。强化学习不同于其他机器学习算法之处：①没有监督数据，只有奖励（reward）信号；②奖励信号不一定是实时的，可能存在延迟；③智能体当前的动作（Action）影响后续接收到的数据。强化学习特点：试错学习、延迟反馈、具有时间序列性质、当前的行为影响后续接收到的数据。奖励假设：所有任务的目标都可以被描述成最大化期望的累计奖励。有监督学习：利用一组已知类别的训练样本调整分类器参数；无监督学习：从无标注数据中学习隐含的结构或模式。",
+      example:"PPT 第9页游戏场景：按右键得到一枚硬币是 +1 奖励，碰到敌人得到 −1 惩罚；通过反复试验，智能体理解了要获得金币但要避开路障。",
+      pitfalls:["强化学习没有“监督数据/标签”，只有奖励信号；奖励可能延迟。","“当前动作影响后续接收到的数据”是强化学习独有的特点，监督学习的训练数据是给定的。","强化学习既不是监督学习也不是无监督学习，三者并列。"],
+      why:"PPT 用 7 页讲解定义、特点并多处标注，是简答题与选择题的基础考点。",
+      link:"第一章行为主义“通过试错和奖惩学习”的正式定义。" },
+    { id:"c5k2", name:"强化学习的组成要素（八要素）", level:3, slides:"PPT 第11—13、33—34页",
+      plain:"一场强化学习里有：学习者（智能体）、它所在的世界（环境）、它看到的局面（状态）、它能做的事（动作）、做完后的得分（奖励）、怎么选动作（策略）、某个局面值多少分（价值）、对世界的预测（模型）。",
+      formal:"强化学习系统一般包括的要素：智能体（Agent）、环境（Environment）、状态（State）、行为（Action）、奖励（Reward）、策略（Policy）、价值（Value）、模型（Model）。智能体：强化学习训练的主体，即学习者、决策者，目标是最大化其收到的总收益。环境：除智能体以外的其他部分，主要由状态集合构成。状态：描述环境的一个数据，状态集是环境中所有可能的状态。行为：智能体做出的一个动作，行为集是可执行的所有行为。奖励：智能体做出行为后获得的反馈信号。策略：智能体选择行为时的思考过程。价值：价值函数是对未来奖励的预测，对长期奖励的衡量。模型：对环境的模拟，包括 Model-Based 和 Model-Free 两种方法。交互过程示例：S₀ → A₀ → R₁, S₁ → …",
+      example:"平台游戏：智能体接收状态 S₀（游戏第一帧）→ 采取行动 A₀（向右移动）→ 环境转换到新状态 S₁ → 环境给出奖励 R₁。",
+      pitfalls:["价值是对未来奖励的预测（长期），奖励是即时反馈（短期）。","策略是“怎么选动作”，价值是“这个状态/动作有多好”。"],
+      why:"PPT 用表格整页列出八要素并逐条解释（第34页），是名词解释和填空题的直接来源。",
+      link:"第六章多智能体系统中的 Agent 概念（自治性、反应性等）在本章 c5k7 展开。" },
+    { id:"c5k3", name:"马尔可夫性质与马尔可夫决策过程（MDP）", level:3, slides:"PPT 第50—55页",
+      plain:"“未来只看现在，不管过去。”一旦知道了当前状态，历史就不重要了。在此基础上加上动作、奖励和折扣因子，就是强化学习的数学框架 MDP。",
+      formal:"马尔可夫性质：未来只与现在有关，与过去无关；给定当前时刻的状态，将来与历史无关；给定当前状态后，未来状态与过去状态是条件独立的，当前状态涵盖了历史中的所有相关信息。马尔可夫过程（MP）：只有状态和转移概率，无交互、无选择，纯随机跳转（例：天气预报）。马尔可夫决策过程（MDP）：在马尔可夫过程基础上增加了动作（A）、奖励（R）和折扣因子，是强化学习的理论基础之一，是强化学习问题在数学上的理想化形式，假设环境完全可观测。几乎所有的强化学习问题都可以在数学上表示为 MDP。",
+      formula:"<span class='frm'>MDP =（S, A, P, R, γ）</span><br>S：有限状态集；A：有限动作集；P：状态转移概率 P(s′|s, a)，从状态 s 执行动作 a 后转移到 s′ 的概率；R：回报（奖励）函数；γ：折扣因子（用来计算累积回报）。",
+      example:"MP：天气预报，晴天→雨天概率 30%，你只能干看着；MDP：超级马里奥，状态“遇到怪物”，动作“跳/攻击/逃跑”，奖励“打死怪物 +10 分，被撞 −1 条命”，你能决策。",
+      pitfalls:["马尔可夫过程（MP）没有动作和奖励，MDP 才有。","MDP 假设环境完全可观测；部分可观测时是第六章的 POMDP。","转移概率只依赖当前状态和当前动作，与过去无关。"],
+      why:"PPT 明确写出“MDP 是强化学习的数学基础”，并用 6 页讲解。",
+      link:"第六章第22页回顾 MDP 并给出四要素 S、A、P、R，在此基础上扩展出 POMDP。" },
+    { id:"c5k4", name:"回报（Return）与折扣因子 γ", level:3, slides:"PPT 第58—59页",
+      plain:"回报是把一路走来的奖励加起来得到的总分；折扣因子让远处的奖励“打折”，越远的奖励越不值钱。",
+      formal:"回报（return）通过环境提供的即时奖励（Reward）加总产生，与价值函数无关。强化学习着眼于最大化累积奖励，即回报。折扣因子的意义：①数学上可获得良好的数学性质，如确保一些算法的收敛性；②避免马尔可夫过程中的循环导致的无限奖励；③未来的奖励具有不确定性，通过折扣因子降低远期奖励的权重；④动物和人类更倾向于即时奖励，γ 越小，策略越倾向于快速获取当前高奖励；⑤当前收入比未来收入具有更强的购买力。",
+      formula:"<span class='frm'>G<sub>t</sub> = R<sub>t+1</sub> + γR<sub>t+2</sub> + γ²R<sub>t+3</sub> + …</span>　（γ 为折扣因子，0 ≤ γ ≤ 1）<br><span class='note'>PPT 该页公式以图片形式给出，此处按 PPT 第64页状态价值函数展开式中的 R<sub>t+1</sub> + γR<sub>t+2</sub> + γ²R<sub>t+3</sub> + … 整理。</span>",
+      example:"迷宫走到出口才得分，中间的每一步都没有奖励——折扣因子使远处的最终奖励仍然能影响当前的决策，但权重随距离衰减。",
+      pitfalls:["回报由实际奖励加总得到，与价值函数无关；价值是期望/预测。","γ 越小越看重眼前，γ 越接近 1 越看重长远。"] },
+    { id:"c5k5", name:"价值函数：状态价值函数 V 与动作价值函数 Q", level:3, slides:"PPT 第60—65页",
+      plain:"价值函数是“长期收益计算器”。V 函数给“位置”打分（站在这里以后大概能赚多少），Q 函数给“动作”打分（在这里做这个动作以后大概能赚多少）。它们都能拆成“立即到手的奖励 + 下一步的折扣价值”。",
+      formal:"价值函数像一个“未来收益计算器”，评估某个动作或状态的长期价值，把未来的可能性都考虑进去算出综合评分；return 是试错完了才得到的，价值函数可以大概指明方向，减少试错成本。状态价值函数（V 函数）：类似“位置评分”，从某状态出发按当前策略行动能获得的总奖励，关注当前位置的整体潜力。动作价值函数（Q 函数）：类似“动作评分”，评估在某状态选择某动作的未来总收益。状态价值函数可被拆分为即时奖励与后续状态的折扣价值；动作价值函数可通过同样方式分解。",
+      formula:"<span class='frm'>v<sub>π</sub>(s) = E<sub>π</sub>[R<sub>t+1</sub> + γR<sub>t+2</sub> + γ²R<sub>t+3</sub> + … | S<sub>t</sub> = s] = E<sub>π</sub>[R<sub>t+1</sub> + γ v<sub>π</sub>(S<sub>t+1</sub>) | S<sub>t</sub> = s]</span><br><span class='frm'>q<sub>π</sub>(s, a) = E<sub>π</sub>[R<sub>t+1</sub> + γ q<sub>π</sub>(S<sub>t+1</sub>, A<sub>t+1</sub>) | S<sub>t</sub> = s, A<sub>t</sub> = a]</span>　（按 PPT 第65页“同样方式进行分解”整理）<br>π：策略；E<sub>π</sub>[·]：按策略 π 行动的期望；S<sub>t</sub>：t 时刻状态；R<sub>t+1</sub>：即时奖励；γ：折扣因子。",
+      example:"迷宫中某个房间的 V 值高，说明从这里出发更容易走出去且总奖励多；站在岔路口时，Q 函数分别评估“向左走”“向右走”的未来总收益。类比：状态价值函数评估职业方向的整体前景，动作价值函数比较“读研”和“直接工作”哪个长期收益更高。",
+      pitfalls:["V 只看状态，Q 同时看状态和动作。","价值是期望（平均分），回报是一次实际试错的总分。","分解式中第二项要乘折扣因子 γ。"],
+      why:"PPT 用 6 页讲解并配公式图，是计算题与简答题的核心。",
+      link:"Q 函数是 Q-learning（c5k11）与 DQN 的基础。" },
+    { id:"c5k6", name:"最优价值函数与最优策略", level:3, slides:"PPT 第66—67页",
+      plain:"把每个状态下最好的那个价值算出来，就得到最优价值函数；照着它选动作，就是最优策略。就像先用高考分数填志愿。",
+      formal:"最优策略是所有状态综合决策的结果，最优策略须基于最优价值函数生成；如果有多个最优策略，则它们具有相同的最优状态价值函数和动作价值函数。最优价值函数 V* 和 Q* 不是预先存在的，而是通过不断试错（如 Q-learning）或动态规划（如值迭代）计算出来的；最优策略是它们的“应用结果”。",
+      formula:"<span class='frm'>V*(s) = max<sub>a</sub> Q*(s, a)，　π*(s) = argmax<sub>a</sub> Q*(s, a)</span><br><span class='note'>PPT 该页公式以图片形式给出，此处按其文字说明（最优策略基于最优价值函数生成）整理，具体写法建议查阅教材。</span>",
+      example:"先算好高考分数（最优价值函数），再据此填志愿（最优策略）。",
+      pitfalls:["最优价值函数是“先算出来”的，最优策略是“应用结果”，顺序不能反。","可能存在多个最优策略，但它们的最优价值函数相同。"] },
+    { id:"c5k7", name:"智能体（Agent）的属性与环境", level:2, slides:"PPT 第14—23、31—32页",
+      plain:"智能体是能自己拿主意、感知环境、有目标、会和别的智能体打交道的个体；环境则可能是变化的、只能看到一部分的、很复杂的。",
+      formal:"Agent 是处在某个环境中，能够灵活、自主地行动以实现其目标的个体（Jennings, 1998）。基本属性：自治性（对行为及自我状态进行控制）、反应性（可感知环境并根据环境变化作出反应）、目标主动性（基于既定目标主动发起行为）、社会交互性（通过群体合作与协调实现设计目标）。特征：智能性（使用推理、学习等技术分析解释信息和知识的能力）、代理能力（感知外界消息并自动作出反应）。环境的特点：动态性、部分可观测性、复杂性。环境分类：离散/连续环境、确定性/随机环境、单智能体/多智能体环境、完全可观测/部分可观测环境、偶发/非偶发环境。环境状态 S 是环境的内部状态，通常对智能体不可见。",
+      example:"完全可观测：地图游戏；部分可观测：打麻将、扑克，只能看到自己的手牌。",
+      pitfalls:["Agent 四属性（自治性、反应性、目标主动性、社会交互性）与两特征（智能性、代理能力）要分开记。","环境分类中“完全可观测”与“部分可观测”的区别：能否直接观察到全部环境状态。"],
+      link:"第六章多智能体系统建立在 Agent 的“社会交互性”之上。" },
+    { id:"c5k8", name:"策略（Policy）：确定性策略与随机性策略", level:2, slides:"PPT 第26、56—57页",
+      plain:"策略就是“看到什么情况做什么”的规则表。规则固定叫确定性策略，带概率的叫随机性策略。",
+      formal:"策略（policy）：从状态空间到动作空间的映射，根据不同的环境状态决定不同动作。确定性策略：固定规则，如“看到红灯就停车”，在《冒险岛》中可以取得不错的表现。随机性策略：带概率的选择，如“有 70% 概率选 A 行动，30% 选 B 行动”，在石头剪刀布中更适合使用。策略的具体形式：表格策略（通过固定的表格查找下一步动作）、参数化策略（通过设置一组可变参数动态调整规则选取动作）。",
+      example:"石头剪刀布：如果用确定性策略会被对手摸清规律，所以用随机性策略更好。",
+      pitfalls:["策略是“状态 → 动作”的映射，不要写成“状态 → 奖励”。"] },
+    { id:"c5k9", name:"强化学习的算法分类：有/无模型、基于值、基于策略、Actor-Critic", level:2, slides:"PPT 第37—43页",
+      plain:"按“是否理解环境”分为有模型和无模型；无模型里又分“学分数再选动作”（基于值）和“直接学动作”（基于策略），两者结合就是 Actor-Critic。",
+      formal:"根据是否依赖模型分为基于模型的强化学习（Model-Based）和无模型的强化学习（Model-Free）。无模型方法分为：基于策略优化（直接学习一个策略函数，“在什么状态下选择什么动作”）；基于 Q-Learning（先学习一个价值函数，评估“在状态 s 下选择动作 a 能获得的长期奖励”）。基于模型方法分为：环境模型未知需要学习环境模型；环境模型已知可直接使用。基于值函数（Value Based）：输入状态，输出值函数大小，选择值函数最大的动作，直接学习值函数、间接学习策略。基于策略（Policy Based）：直接输出下个动作的概率。行动者-评论家（Actor-Critic，AC）：结合基于值和基于策略的优势，既能直接输出策略，又能通过价值函数实时评价当前策略的好坏，包括两个神经网络。Model-Based 是学习和理解环境，用一个模型模拟环境，通过模拟环境得到反馈；Model-Free 不去理解环境，环境给出什么信息就是什么信息。",
+      example:"PPT 第43页类比：无模型学习像“不看菜谱直接调味、靠尝味道调整”；有模型学习像“先研究菜谱计算火候和比例”。适用：无模型——自动驾驶、游戏 AI；有模型——棋类游戏（AlphaGo）、机器人路径规划。",
+      pitfalls:["基于值函数是“间接”学习策略，基于策略是直接输出动作概率。","Q-learning、SARSA、DQN 是无模型方法；基于动态规划、模型预测的方法属于有模型方法。"] },
+    { id:"c5k10", name:"按更新方式与经验收集方式分类（回合/单步更新、在线/离线）", level:2, slides:"PPT 第44—47页",
+      plain:"更新方式：一局打完再总结叫回合更新，每走一步就调整叫单步更新。经验收集：必须亲自下场学的叫在线，可以看别人经验学的叫离线。",
+      formal:"回合更新（蒙特卡洛方法，Monte-Carlo update）：等到打完这一局才对经历进行总结学习新策略；优点是全局视角，缺点是效率低、不适用于无明确回合的连续任务；典型算法有基础版 Policy Gradients、Monte-Carlo Learning。单步更新（时序差分方法，Temporal-Difference update）：每一步都在更新，一边游戏一边学习；优点是实时性强、样本利用率高，缺点是依赖短期反馈可能忽略长期收益；典型算法有 Q-learning、Sarsa、DQN、改进版 Policy Gradients。在线强化学习（On-Policy）：智能体必须与环境互动，边选取动作边学习（Sarsa、PPO、A3C）；离线强化学习（Off-Policy）：可亲自交互也可通过别人的经验学习，经验可以共享（Q-learning、DQN）。在线学习稳定性高但探索成本大；离线学习数据利用率高但可能因经验偏差学偏。",
+      example:"单步更新像骑自行车时车头一歪马上调整；回合更新像下完一整盘棋后再复盘。在线学习像边做饭边尝味道，离线学习像看菜谱学做饭。",
+      pitfalls:["Q-learning、DQN 既是单步更新也是离线（Off-Policy）；Sarsa 是在线（On-Policy）。","回合更新 = 蒙特卡洛，单步更新 = 时序差分。"] },
+    { id:"c5k11", name:"Q-learning 与 Deep Q Network（DQN）", level:2, slides:"PPT 第7—8页",
+      plain:"Q-learning 用一张“账本”记下每个状态下每个动作值多少分；状态太多记不住时，就用神经网络代替账本，这就是深度强化学习。",
+      formal:"Q-learning：机器维护一个“行为账本”（Q 表），记录每个环境状态下做某个动作能获得的预期奖励；优点是简单直接，适合小场景；缺点是环境太复杂（如围棋有 10¹⁷⁰ 种可能局面）时 Q 表大到记不住，不适合复杂任务。深度强化学习（DRL）：当环境太复杂时，用神经网络代替账本，直接由状态输出动作的概率，每下完一盘棋根据输赢反向调整神经网络参数。1989 年 Chris Watkins 提出 Q-learning 模型，是时间差分与最优控制的结合，但对状态过多无法有效解决；2013 年 DeepMind 提出基于深度学习的强化学习模型 Deep Q Network；2015 年发表改进版本。",
+      example:"机器学走迷宫：第一次在 A 点向右走撞墙（−10），就在 Q 表记下“A 点向右 = −10”，下次优先选得分高的动作。",
+      pitfalls:["Q-learning 是无模型、单步更新、离线（Off-Policy）方法，三个分类维度要能同时对应。","AlphaGo 的神经网络根据棋盘分布直接输出落子概率，属于用神经网络代替 Q 表。"],
+      link:"DQN = 第三章的深度神经网络 + 本章 Q-learning。" },
+    { id:"c5k12", name:"强化学习的来源与发展历史", level:1, slides:"PPT 第6—7页",
+      plain:"强化学习来源于心理学中的动物试错学习和最优控制的优化理论；1989 年 Q-learning，2013 年 DQN，2015 年改进版。",
+      formal:"强化学习的来源与两个领域密切相关：心理学中的动物试错学习和最优控制的优化理论。1989 年 Chris Watkins 提出 Q-learning；2013 年 DeepMind 提出基于深度学习的强化学习模型 Deep Q Network；2015 年发表改进版本，强化学习进入大众视野。",
+      pitfalls:["Q-learning 是 1989 年，DQN 是 2013 年（改进版 2015 年）。"] },
+    { id:"c5k13", name:"强化学习与规划的区别", level:1, slides:"PPT 第49页",
+      plain:"规划是已知游戏规则、在脑子里推演；强化学习是规则未知，必须亲自去玩、看结果。",
+      formal:"强化学习：游戏内在运行机制未知，直接与游戏交互，操作摇杆观测到画面及分数。规划：游戏内在运行机制已知，如果在状态 s 采取动作 a，接下来的状态与分数全部可知，在大脑里找到最优策略（无需与环境交互）。",
+      pitfalls:["“是否需要与环境交互”“机制是否已知”是两者的核心区别。"],
+      link:"第六章智能规划即在环境模型已知时进行决策，与强化学习形成互补。" },
+    { id:"c5k14", name:"强化学习的应用", level:1, slides:"PPT 第69—76页",
+      plain:"强化学习可以打游戏、下围棋、训练大模型、训练机器人。",
+      formal:"游戏：DeepMind 的 Deep Q-network agent（DQN）结合 Q-learning 与深度神经网络解决 Atari 57 套件问题，一些游戏达到人类水平；AlphaStar 学会《星际争霸 II》，2019 年发表于《自然》。围棋：AlphaGo 利用强化学习与深度学习训练，2017 年 5 月在乌镇 3:0 战胜柯洁。大模型训练：DeepSeek-R1-Zero 完全通过强化学习训练，没有使用监督学习作为预训练步骤；DeepSeek-R1 在其基础上引入冷启动数据。机器人：在模拟环境中训练机械臂抓取、训练人形机器人站立与行走（宇树 Unitree B2）。",
+      example:"DeepSeek-R1-Zero 是“纯强化学习”训练的模型，说明强化学习可用于提升大模型推理能力。",
+      pitfalls:["DeepSeek-R1-Zero 没有监督预训练，DeepSeek-R1 引入了冷启动数据。"],
+      link:"AlphaGo 在第一章、第三章作为历史事件出现；DeepSeek 在第一章作为中国 AI 成果出现。" }
+  ]
+};
+
+QS.ch5 = [
+  // ★★★ 5-1
+  { id:"c5q1", type:"choice", diff:"基础", kp:["c5k1"], q:"下列不属于强化学习区别于其他机器学习算法特点的是：", opts:["没有监督数据，只有奖励信号","奖励信号不一定是实时的，可能存在延迟","智能体当前的动作影响后续接收到的数据","训练集带有类别标签，用于拟合决策边界"], a:"D",
+    an:"PPT 第5页列出强化学习的三个特点：无监督数据只有奖励、奖励可能延迟、动作影响后续数据。D 是监督学习的特点。", tip:"“带标签、决策边界”是监督学习的描述。" },
+  { id:"c5q2", type:"short", diff:"提高", kp:["c5k1"], q:"简述强化学习的核心思想及其四个特点。",
+    a:"核心思想：智能体（AI）通过与环境交互（反复试验）并接收奖励（负面或正面）作为执行动作的反馈来从环境中学习。特点：①试错学习，整个过程没有任何指导，基于环境反馈调整行为；②延迟反馈，有时要等整个训练结束才得到反馈，培养“大局观”；③具有时间序列性质，训练过程随时间变化，状态与反馈不停变化；④当前的行为影响后续接收到的数据。",
+    an:"PPT 第9—10页。", tip:"四点特点都要答到，不能只写“试错”。" },
+  { id:"c5q3", type:"term", diff:"基础", kp:["c5k1"], q:"名词解释：奖励假设（Reward Hypothesis）。",
+    a:"所有任务的目标都可以被描述成最大化期望的累计奖励，即最大化未来累积奖励的期望。强化学习主要基于奖励假设。",
+    an:"PPT 第5、29—30页。", tip:"关键词“期望的累计奖励”。" },
+  // ★★★ 5-2
+  { id:"c5q4", type:"choice", diff:"基础", kp:["c5k2"], q:"“对未来奖励的一个预测，对长期奖励的衡量”描述的强化学习要素是：", opts:["奖励（Reward）","价值（Value）","策略（Policy）","模型（Model）"], a:"B",
+    an:"PPT 第34页表格：价值函数是对未来奖励的一个预测，对长期奖励的衡量；奖励是做出行为后获得的反馈信号。", tip:"奖励是即时反馈，价值是长期预测。" },
+  { id:"c5q5", type:"fill", diff:"提高", kp:["c5k2"], q:"强化学习系统一般包括的要素有：智能体、环境、状态、行为、奖励、________、价值以及________。", a:["策略，模型","策略 模型","策略、模型"],
+    an:"PPT 第34页八要素：Agent、Environment、State、Action、Reward、Policy、Value、Model。", tip:"两空分别填“策略”和“模型”。" },
+  { id:"c5q6", type:"choice", diff:"提高", kp:["c5k2"], q:"按照 PPT 的智能体玩游戏示例，正确的交互顺序是：", opts:["R₁ → S₀ → A₀ → S₁","S₀ → A₀ → R₁, S₁","A₀ → S₀ → S₁ → R₁","S₁ → R₁ → A₀ → S₀"], a:"B",
+    an:"PPT 第13页：智能体从环境接收状态 S₀ → 基于状态采取行动 A₀ → 环境转换到新状态 S₁ → 环境给出奖励 R₁。", tip:"先有状态，再动作，然后得到新状态和奖励。" },
+  // ★★★ 5-3
+  { id:"c5q7", type:"choice", diff:"基础", kp:["c5k3"], q:"马尔可夫性质的含义是：", opts:["未来与现在和过去都有关","未来只与现在有关，与过去无关","过去决定未来，与现在无关","状态转移与历史状态有关"], a:"B",
+    an:"PPT 第50页：马尔可夫性质——未来只与现在有关，与过去无关；给定当前状态，将来与历史无关。", tip:"“当前状态已包含未来决策所需的所有信息”。" },
+  { id:"c5q8", type:"choice", diff:"提高", kp:["c5k3"], q:"马尔可夫决策过程（MDP）与马尔可夫过程（MP）相比，新增的要素是：", opts:["状态和转移概率","动作、奖励和折扣因子","观测集合和信念状态","策略和价值"], a:"B",
+    an:"PPT 第52页：马尔可夫决策过程在马尔可夫过程基础上增加了动作（A）、奖励（R）和折扣因子。C 是第六章 POMDP 新增的要素。", tip:"MP → +A,R,γ → MDP → +观测、信念 → POMDP。" },
+  { id:"c5q9", type:"term", diff:"提高", kp:["c5k3"], q:"名词解释：马尔可夫决策过程（MDP）。",
+    a:"马尔可夫决策过程是强化学习的数学基础，具有马尔可夫性，在马尔可夫过程基础上增加了动作（A）、奖励（R）和折扣因子，定义为（S, A, P, R, γ）：S 为有限状态集，A 为有限动作集，P 为状态转移概率，R 为回报函数，γ 为折扣因子。MDP 假设环境完全可观测，几乎所有强化学习问题都可以表示为 MDP。",
+    an:"五元组 + “强化学习的数学基础” + 完全可观测假设。", tip:"五元组中每个字母的含义要能说出。" },
+  // ★★★ 5-4
+  { id:"c5q10", type:"choice", diff:"基础", kp:["c5k4"], q:"下列不属于折扣因子意义的是：", opts:["确保一些算法的收敛性","避免马尔可夫过程中的循环导致的无限奖励","使远期奖励的权重降低，反映未来的不确定性","使智能体完全忽略即时奖励"], a:"D",
+    an:"PPT 第59页列出折扣因子的五点意义；γ 越小，策略越倾向于快速获取当前高奖励，即更看重即时奖励，而非忽略。", tip:"折扣因子降低的是“远期”奖励的权重。" },
+  { id:"c5q11", type:"calc", diff:"提高", kp:["c5k4"], q:"某智能体从 t 时刻出发，依次获得奖励 R_{t+1}=1，R_{t+2}=0，R_{t+3}=2，折扣因子 γ=0.5。求回报 G_t。",
+    a:"G_t = R_{t+1} + γR_{t+2} + γ²R_{t+3} = 1 + 0.5×0 + 0.25×2 = 1.5。",
+    an:"按 G_t = R_{t+1} + γR_{t+2} + γ²R_{t+3} + … 逐项乘折扣再相加。", tip:"第 k 个未来奖励的折扣是 γ^(k−1)，第 3 个奖励乘的是 γ²。" },
+  { id:"c5q12", type:"judge", diff:"提高", kp:["c5k4"], q:"折扣因子 γ 越小，策略越倾向于快速获取当前的高奖励。", a:"正确",
+    an:"PPT 第59页：动物和人类更倾向于即时奖励，γ 越小，策略越倾向于快速获取当前高奖励。", tip:"γ 小 → 看重眼前；γ 接近 1 → 看重长远。" },
+  // ★★★ 5-5
+  { id:"c5q13", type:"choice", diff:"基础", kp:["c5k5"], q:"在迷宫中，分别评估“向左走”“向右走”未来总收益的函数是：", opts:["状态价值函数 V","动作价值函数 Q","回报 G","策略 π"], a:"B",
+    an:"PPT 第61页：动作价值函数（Q 函数）是“动作评分”，评估在某状态下选择某动作的未来总收益；状态价值函数 V 是“位置评分”。", tip:"Q 多看一个动作维度。" },
+  { id:"c5q14", type:"short", diff:"提高", kp:["c5k5"], q:"说明回报（return）与价值函数的区别。",
+    a:"回报是通过环境提供的即时奖励加总产生的，与价值函数无关，是试错之后才实际得到的总奖励；价值函数是对未来奖励的预测（长期收益计算器），把未来的可能性都考虑进去算出综合评分，可以大概指明方向，减少试错成本。",
+    an:"PPT 第58、60页：回报是实际加总，价值是期望/预测。", tip:"一个“事后实际得到”，一个“事前预测”。" },
+  { id:"c5q15", type:"calc", diff:"综合", kp:["c5k5","c5k4"], q:"在策略 π 下，状态 s 执行动作后获得即时奖励 R=2，下一状态的价值 v_π(s′)=4，折扣因子 γ=0.5。按 PPT 的分解式求 E[R_{t+1} + γ v_π(S_{t+1}) | S_t = s]。",
+    a:"= R + γ·v_π(s′) = 2 + 0.5×4 = 4。",
+    an:"PPT 第64页：状态价值函数可拆分为即时奖励与后续状态的折扣价值 v_π(s) = E[R_{t+1} + γ v_π(S_{t+1})|S_t=s]。", tip:"下一状态价值要乘折扣因子 γ。" },
+  // ★★★ 5-6
+  { id:"c5q16", type:"choice", diff:"基础", kp:["c5k6"], q:"关于最优价值函数与最优策略的关系，下列说法正确的是：", opts:["最优策略须基于最优价值函数生成","最优价值函数是预先存在的","最优价值函数是由最优策略生成的","只能存在一个最优策略"], a:"A",
+    an:"PPT 第66—67页：最优策略须基于最优价值函数生成；V* 和 Q* 不是预先存在的，而是通过不断试错（Q-learning）或动态规划（值迭代）计算出来的，最优策略是它们的应用结果；多个最优策略可具有相同的最优价值函数。", tip:"先有价值函数，再有策略。" },
+  { id:"c5q17", type:"short", diff:"提高", kp:["c5k6"], q:"简述最优价值函数是如何得到的，以及最优策略与它的关系。",
+    a:"最优价值函数 V* 和 Q* 不是预先存在的，而是通过不断试错（如 Q-learning）或动态规划（如值迭代）计算出来的。最优策略是它们的应用结果：最优策略是所有状态综合决策的结果，须基于最优价值函数生成；可能存在多个最优策略，它们具有相同的最优状态价值函数和动作价值函数。",
+    an:"PPT 第66—67页，类比“用算好的高考分数填志愿”。", tip:"不要把最优策略说成是“预先设定”的。" },
+  { id:"c5q18", type:"judge", diff:"提高", kp:["c5k6"], q:"如果存在多个最优策略，它们一定具有不同的最优状态价值函数。", a:"错误",
+    an:"PPT 第66页：如果有多个最优策略，它们具有相同的最优状态价值函数和动作价值函数。", tip:"最优策略可以不唯一，但最优价值函数唯一。" },
+  // ★★ 5-7
+  { id:"c5q19", type:"choice", diff:"基础", kp:["c5k7"], q:"下列不属于 Agent 基本属性的是：", opts:["自治性","反应性","目标主动性","可微性"], a:"D",
+    an:"PPT 第17页：Agent 的基本属性为自治性、反应性、目标主动性、社会交互性。", tip:"另有“特征”：智能性、代理能力。" },
+  { id:"c5q20", type:"choice", diff:"提高", kp:["c5k7"], q:"“打麻将、扑克牌时只能观测到自己的手牌”说明强化学习的环境属于：", opts:["完全可观测环境","部分可观测环境","确定性环境","离散环境"], a:"B",
+    an:"PPT 第32页：部分可观测环境下智能体只能观察到部分环境状态，如打麻将、扑克牌只能看到自己的手牌。", tip:"对应第六章的 POMDP。" },
+  // ★★ 5-8
+  { id:"c5q21", type:"choice", diff:"基础", kp:["c5k8"], q:"“有 70% 概率选 A 行动，30% 选 B 行动”属于：", opts:["确定性策略","随机性策略","表格策略","最优策略"], a:"B",
+    an:"PPT 第26页：随机性策略是带概率的选择；确定性策略是固定规则（如“看到红灯就停车”）。", tip:"石头剪刀布适合随机性策略，《冒险岛》适合确定性策略。" },
+  { id:"c5q22", type:"fill", diff:"提高", kp:["c5k8"], q:"策略（policy）是从________空间到________空间的映射。", a:["状态，动作","状态 动作","状态、动作"],
+    an:"PPT 第26页：策略是从状态空间到动作空间的映射。", tip:"状态 → 动作。" },
+  // ★★ 5-9
+  { id:"c5q23", type:"choice", diff:"提高", kp:["c5k9"], q:"“输入是状态，输出是值函数的大小，然后选择值函数最大的动作”描述的方法是：", opts:["基于策略（Policy Based）","基于值函数（Value Based）","基于模型（Model-Based）","Actor-Critic"], a:"B",
+    an:"PPT 第38页：基于值函数的方法直接学习到的是值函数，间接学习策略；基于策略的方法直接输出动作概率。", tip:"值函数方法：先学分数，再选最高分动作。" },
+  { id:"c5q24", type:"short", diff:"提高", kp:["c5k9"], q:"比较有模型强化学习（Model-Based）与无模型强化学习（Model-Free）。",
+    a:"有模型：智能体在学习过程中能够对环境进行建模，学习环境的动态转移函数，能预测未来状态和奖励，需要进行“学习环境模型”和“基于模型进行决策”两个过程，包括基于动态规划、模型预测、梯度下降的方法；样本效率高，适合确定性强的场景（棋类、机器人路径规划），但建模困难、模型误差可能误导决策。无模型：不需要对环境建模，直接与环境交互学习决策策略，只需“基于当前状态和奖励进行决策”一个过程，常见算法有 Q-learning、SARSA、DQN；灵活应对未知环境，但需要大量数据训练、学习速度慢。",
+    an:"PPT 第41—43页。从“是否建模”“过程数”“代表算法”“优缺点”作答。", tip:"Q-learning、SARSA、DQN 都是无模型方法。" },
+  // ★★ 5-10
+  { id:"c5q25", type:"choice", diff:"基础", kp:["c5k10"], q:"“每一步动作执行后立刻调整策略，无需等待任务结束”的更新方式是：", opts:["回合更新（蒙特卡洛方法）","单步更新（时序差分方法）","在线学习","离线学习"], a:"B",
+    an:"PPT 第44—45页：单步更新即时间差分方法，典型算法有 Q-learning、Sarsa、DQN；回合更新即蒙特卡洛方法，要等一局结束才总结。", tip:"回合 = 蒙特卡洛；单步 = 时序差分。" },
+  { id:"c5q26", type:"choice", diff:"提高", kp:["c5k10"], q:"下列算法中属于离线（Off-Policy）强化学习的是：", opts:["Sarsa","PPO","A3C","Q-learning"], a:"D",
+    an:"PPT 第47页：在线学习（On-Policy）例子有 Sarsa、PPO、A3C；离线学习（Off-Policy）例子有 Q-learning、DQN。", tip:"离线学习可利用他人经验或历史数据。" },
+  // ★★ 5-11
+  { id:"c5q27", type:"choice", diff:"基础", kp:["c5k11"], q:"Q-learning 在状态过多（如围棋）时失效的原因是：", opts:["神经网络参数太少","Q 表会大到记不住","奖励不能延迟","没有策略"], a:"B",
+    an:"PPT 第8页：环境太复杂时 Q 表会大到记不住，所以不适合复杂任务，需要用神经网络代替账本（DQN）。", tip:"DQN 用神经网络逼近 Q 函数。" },
+  { id:"c5q28", type:"short", diff:"提高", kp:["c5k11"], q:"简述 Q-learning 与 Deep Q Network（DQN）的思路差异。",
+    a:"Q-learning 维护一个“行为账本”（Q 表），记录每个状态下每个动作的预期奖励，简单直接，适合小场景，但状态过多时无法处理。DQN 用神经网络代替账本，由状态直接输出动作的概率，训练后根据结果反向调整网络参数，适合复杂任务。1989 年 Watkins 提出 Q-learning，2013 年 DeepMind 提出 DQN，2015 年发表改进版。",
+    an:"PPT 第7—8页：账本 vs 神经网络。", tip:"两者结合点：DQN = Q-learning + 深度神经网络。" },
+  // ★ 5-12
+  { id:"c5q29", type:"choice", diff:"基础", kp:["c5k12"], q:"按照 PPT，强化学习的来源与哪两个领域密切相关？", opts:["物理学与化学","心理学中的动物试错学习和最优控制的优化理论","统计学与语言学","几何学与光学"], a:"B",
+    an:"PPT 第6页：强化学习的来源与心理学中的动物试错学习和最优控制的优化理论密切相关。", tip:"狗的强化学习训练过程即动物试错的例子。" },
+  // ★ 5-13
+  { id:"c5q30", type:"judge", diff:"基础", kp:["c5k13"], q:"规划需要与环境不断交互试错才能找到最优策略，而强化学习在机制已知时无需交互。", a:"错误",
+    an:"PPT 第49页：强化学习是机制未知、直接与游戏交互；规划是机制已知、在大脑里找到最优策略，无需与环境交互。题干说反了。", tip:"“未知→试错，已知→推演”。" },
+  // ★ 5-14
+  { id:"c5q31", type:"short", diff:"基础", kp:["c5k14"], q:"列举强化学习的三类应用并各举一例。",
+    a:"游戏：DQN 解决 Atari 57 套件问题、AlphaStar 玩《星际争霸 II》；围棋：AlphaGo 3:0 战胜柯洁；大模型训练：DeepSeek-R1-Zero 完全通过强化学习训练；机器人：在模拟环境中训练机械臂抓取、人形机器人站立与行走（任答三类）。",
+    an:"PPT 第69—76页四类应用。", tip:"DeepSeek-R1-Zero 没有使用监督学习作为预训练步骤。" }
+];
+
+/* ================= 第六章 智能规划 ================= */
+KP.ch6 = {
+  title: "第六章 智能规划",
+  intro: "本章把前五章的技术“用起来”：先定义智能规划（在不确定、动态的环境中为智能体生成行动序列）并梳理其发展历程与方法演变（规则系统 → 启发式搜索如 A* → 强化学习与博弈论）；再讲动态环境下的规划模型 MDP 与 POMDP；接着介绍多智能体系统（概念、特点、结构、分类、任务划分、通信、研究方向）与基于博弈论的决策（囚徒困境、占优策略、纳什均衡）；最后以智能驾驶作为综合应用实例，展示感知、规划、控制中用到的 CV、强化学习、多智能体协同等技术。",
+  links: "本章是全课程的综合：A* 属于第一章符号主义的规则/搜索方法；MDP/POMDP 建立在第五章 MDP（S, A, P, R, γ）之上；多智能体决策使用第五章的强化学习（AlphaGo、AlphaStar）与第三章的深度网络；智能驾驶的感知用第四章计算机视觉（CNN、SLAM），决策用第五章的 DQN，协同用本章的博弈论。",
+  points: [
+    { id:"c6k1", name:"智能规划的概念：确定性 AI 与不确定性 AI", level:3, slides:"PPT 第5、12页",
+      plain:"智能规划就是“想好一步步怎么做才能达到目标”。如果一切都能预测，用确定性规则就够；现实中环境会变、信息不全，就要用概率、模糊逻辑等方法处理不确定性。",
+      formal:"确定性 AI：在已知信息和完全可预测的环境下运作的 AI 系统，行为完全由输入决定，每步结果都是预期且确定的，不受外部环境随机性影响。不确定性 AI：处理不完全、模糊或不确定信息的 AI 系统，面对传感器噪声、环境动态变化、部分可观察等常见问题，使用概率模型、模糊逻辑、贝叶斯推理等技术处理不确定性并做出推理和决策。智能规划是不确定性人工智能的一部分，旨在设计和生成一系列行动或决策，帮助智能体在一个不确定、动态变化的环境中实现预定目标。智能规划（Intelligent Planning）：智能体通过分析目标、环境和约束条件，制定出最优行为序列的方法，核心问题是在动态、不确定的环境中如何让智能体做出合理的决策。三类应用：路径规划、战术制定、资源调度。",
+      example:"路径规划（机器人导航、无人机物流、自动驾驶，避开障碍、优化时间和能量）；战术制定（体育模拟、军事、多人在线游戏，实时调整站位与协作）；资源调度（生产线优化、智能交通、电力分配）。",
+      pitfalls:["智能规划属于“不确定性人工智能”的一部分，不是确定性 AI。","路径规划、战术制定、资源调度的定义不要混淆：路径规划针对“从起点到目标点的最优路径”。"],
+      why:"是本章的定义性知识点，PPT 用两页给出概念并贯穿全章。",
+      link:"确定性 AI 对应符号主义的规则方法；不确定性 AI 对应第五章的强化学习与本章的 MDP/POMDP。" },
+    { id:"c6k2", name:"传统逻辑规划与 A* 算法", level:3, slides:"PPT 第16—18页",
+      plain:"在确定的地图上找路，可以像 Dijkstra 那样四处均匀扩展，但太慢；A* 多了一个“离终点大概还有多远”的估计，优先朝有希望的方向扩展，又快又能保证最短。",
+      formal:"传统逻辑规划是一种基于确定性和完全可观测环境的规划方法：通过描述状态（State）、动作（Action）和目标（Goal），利用逻辑推理生成从初始状态到目标状态的解决路径；假设环境不会变化且所有状态和动作完全可知。早期迷宫问题采用广度优先搜索、Dijkstra 等遍历算法求解。向各个方向扩展边界在目标多时有效，但只需找通向单一目标的路径时时间成本过高。启发式函数（heuristic function）用于评估当前状态与目标位置之间的距离，引导搜索更快到达终点；但仅依赖启发式函数可能无法保证路径最优性，形成速度与正确性的矛盾。A* 算法是一种启发式搜索算法，结合了广度优先搜索和深度优先搜索的优点，用于在图或网格中找到从起点到目标点的最优路径。",
+      formula:"<span class='frm'>f(x) = g(x) + h(x)</span><br>f(x)：从起点到目标点的估计总代价；g(x)：从起点到当前节点 n 的实际代价；h(x)：从当前节点 n 到目标点的启发式估计代价。<br>A* 继承 Dijkstra 的思想，总是拓展 f(x) 最小的节点，保证一旦搜索到终点必然是最短路径；同时 f(x) 考虑了离终点的预估距离，减少扩展没有希望的节点。",
+      example:"迷宫寻路：Dijkstra 每次扩展“当前最短”的节点，四平八稳但盲；只用启发式函数会朝终点猛冲，遇到障碍可能走错；A* 用 g+h 兼顾两者。",
+      pitfalls:["g 是“已走的实际代价”，h 是“还要走的估计代价”，不要对调。","只有 h 会失去最优性保证；只有 g 就是 Dijkstra。","适用条件：确定、完全可观测的环境。"],
+      why:"PPT 用整页给出公式并逐符号解释，是本章唯一带公式的算法，极可能考计算或简答。",
+      link:"A* 是第一章符号主义“规则 + 搜索”思路的典型代表。" },
+    { id:"c6k3", name:"动态环境规划：MDP 与 POMDP 的对比", level:3, slides:"PPT 第21—27页",
+      plain:"MDP 是“能看全地图时做决策”；POMDP 是“只能看到一部分、还可能看错时做决策”，所以要靠“信念”（我觉得老虎在哪）来决策，并根据新观察不断修正信念。",
+      formal:"动态环境规划：在环境状态随时间变化的情况下规划最优路径或决策；可能包含移动障碍物、不确定的目标位置，规划者可能无法完全获知所有状态信息。MDP 是一种数学模型，用于在完全可观测的动态环境中进行最优决策，由状态集合 S、动作集合 A、状态转移概率 P(s′|s,a)、奖励函数 R(s,a) 四个基本要素定义；状态转移仅依赖当前状态和当前动作，与过去无关。POMDP 是 MDP 的扩展，用于部分可观测环境的决策，引入观测集合 O、观测模型 P(o|s′,a)（执行动作 a 到达 s′ 时观测到 o 的概率）、信念状态（Belief State）b(s)——由于状态无法直接观测，用概率分布表示对真实状态的估计，通过贝叶斯更新公式动态更新。对比：<table class='tbl'><tr><th>特性</th><th>MDP（完全可观测）</th><th>POMDP（部分可观测）</th></tr><tr><td>环境状态</td><td>完全可观测，能明确获知当前状态</td><td>部分可观测，仅能通过观测数据推断真实状态</td></tr><tr><td>决策依据</td><td>基于当前状态直接制定动作选择策略</td><td>基于信念状态（状态的概率分布）进行决策</td></tr><tr><td>适用场景</td><td>交通网络、固定地图等</td><td>无人机避障、语音识别等不完全信息场景</td></tr><tr><td>求解方法</td><td>值迭代、策略迭代、Q-learning 等</td><td>精确求解（动态规划）、近似方法（MCTS、深度强化学习）更常用</td></tr><tr><td>应用示例</td><td>仓库机器人、推荐系统、完全观测的自动驾驶</td><td>无人机导航、医疗诊断、部分观测的自动驾驶</td></tr></table>",
+      formula:"<span class='frm'>马尔可夫性：P(s<sub>t+1</sub> | s<sub>t</sub>, a<sub>t</sub>, s<sub>t−1</sub>, a<sub>t−1</sub>, …) = P(s<sub>t+1</sub> | s<sub>t</sub>, a<sub>t</sub>)</span><br>“The future is independent of the past given the present”。<br><span class='note'>贝叶斯更新公式的具体形式 PPT 未详细写出，建议查阅教材。</span>",
+      example:"老虎问题：两扇门后分别是宝藏和老虎，决策者只能“倾听”获取带噪声的线索（听到“好像在左”）；动作有听一下/推左门/推右门；听的时候老虎串门概率为 0；推错门撞虎罚得惨，推对门拿宝小赚；开局信念“左右各一半”，每听一次就按耳朵的可靠程度把信念更新一笔。",
+      pitfalls:["MDP 四要素是 S、A、P、R（本章）；第五章的 MDP 写成五元组 (S, A, P, R, γ)，多了折扣因子。","POMDP 的决策依据是信念状态，而不是直接观测。","信念状态通过贝叶斯更新动态修正。"],
+      why:"PPT 用 7 页讲解并以表格逐项对比，是本章的核心理论考点。",
+      link:"MDP 的五元组定义在第五章 c5k3；部分可观测环境对应第五章 c5k7 的环境分类。" },
+    { id:"c6k4", name:"多智能体系统（MAS）的概念、特点与分类", level:3, slides:"PPT 第29—32、38—41页",
+      plain:"一个 Agent 能力有限，就像一个人离不开社会；把很多能感知、能通信、能计算、能决策的智能体放在一起协作，就是多智能体系统。",
+      formal:"单个 Agent 对问题的解决能力有限，很难完成动态分布、网络和异构情况下的大型复杂问题。多智能体系统（MAS，Multi-Agent System）：一组具有感知、相互通讯、计算、控制与决策能力的智能体组成的系统。三个典型特点：分布式协作（信息本地化、决策自主化，不能事事等总指挥）、开放兼容（成员多样化、系统可扩展）、动态适应（任务在变、关系在变）。结构特征：等级层次结构、联盟结构、纯分布式结构；网络层次特性：小世界特性、无标度特性。分类：<table class='tbl'><tr><th>分类依据</th><th>类型</th><th>说明</th></tr><tr><td>智能体类型</td><td>同质 / 异质</td><td>同质：结构、功能、行为模式相同（同型号机器人巡逻）；异质：类型、能力不同，承担不同角色（交通系统中的传感器、交警、管理智能体）</td></tr><tr><td>体系结构</td><td>集中式 / 分布式 / 混合式</td><td>集中式有中央控制智能体统一指挥；分布式无中央节点、平等通信协商，灵活性和容错性高；混合式兼有局部集中与全局分布</td></tr><tr><td>任务类型</td><td>协作型 / 竞争型 / 混合型</td><td>协作型共同完成目标；竞争型各自最大化自身利益；混合型既有合作也有竞争</td></tr></table>",
+      example:"异构例子：城市交通管理系统中，传感器智能体负责流量监测，交警智能体负责指挥交通，管理智能体负责信息处理和决策。混合式例子：大型企业各车间内部集中管理，车间之间分布式协调。",
+      pitfalls:["三种分类依据（智能体类型、体系结构、任务类型）不要混在一起答。","分布式系统无中央控制节点；集中式有中央控制智能体。"],
+      why:"PPT 用 4 页分类讲解，并以表格和图示呈现，是简答题的常见来源。",
+      link:"Agent 的“社会交互性”在第五章 c5k7 引出；分布式协作中常用第五章的强化学习。" },
+    { id:"c6k5", name:"博弈论：三要素、囚徒困境、占优策略与纳什均衡", level:3, slides:"PPT 第49—55页",
+      plain:"博弈论研究“你选什么我也选什么，最后各得多少”。囚徒困境说明：各自只顾自己反而两人都更糟；纳什均衡就是“谁单方面改变策略都不会更好”的稳定状态。",
+      formal:"博弈论的基础三要素：参与者（至少 2 个）、策略集（一组如何执行具体行为的备选项）、收益（每个策略都会使参与人得到一个收益，受其他参与者策略影响，同一策略不同参与人收益可能不同）。严格占优策略（strictly dominant strategy）：对于一个参与人，如果存在一个策略，无论对方如何决策，该策略都是最佳选择，则该策略为此参与人的严格占优策略。囚徒困境：两个疑犯的严格占优策略都是 D（不合作），不论对方选择什么，选择 D 被判坐牢时间都更短。纳什均衡：两个参与人选择的策略组为 (S, T)，如果 S 为 T 的最佳应对，且 T 同时为 S 的最佳应对，则称策略组 (S, T) 为纳什均衡；在纳什均衡状态，任意一方均没有动机改变策略；两人同时改变可能更好，但单方面改变不会得到额外好处。从最佳应对关系分析：双方均有占优策略→均采用占优策略（囚徒困境）；单方有占优策略→一方采用占优策略，另一方采用最佳应对策略（厂商产品策略制定）；双方均无占优策略→寻找纳什均衡。",
+      formula:"囚徒困境收益表（PPT 第51页，单位：年，格式为“自己, 对方”）：<table class='tbl'><tr><th></th><th>对方 C（合作）</th><th>对方 D（不合作）</th></tr><tr><th>自己 C</th><td>−1, −1</td><td>−10, 0</td></tr><tr><th>自己 D</th><td>0, −10</td><td>−5, −5</td></tr></table>分析：若对方选 C，我选 C 得 −1、选 D 得 0，D 更好；若对方选 D，我选 C 得 −10、选 D 得 −5，D 更好。所以 D 是严格占优策略，（D, D）是纳什均衡。",
+      example:"PPT 第53页课堂博弈：每人选 a 或 b，两人一组。选 a：对方也选 a 则成绩不变，对方选 b 则自己 −1、对方 +3；选 b：对方选 a 则自己 +3、对方 −1，对方也选 b 则两人均 +1。",
+      pitfalls:["占优策略是“无论对方怎么选都最优”，纳什均衡是“互为最佳应对”，两者定义不同。","囚徒困境中（C, C）双方收益（−1, −1）其实比（D, D）的（−5, −5）更好，但它不是纳什均衡，因为任何一方都可以单方面改成 D 获得更好结果。","收益同时受自己和对方策略的影响。"],
+      why:"PPT 用 7 页讲解，含课堂互动博弈与案例，是本章最可能出计算分析题的部分。",
+      link:"智能驾驶“单车智能到多智能体协同”把问题变为智能体间的博弈（c6k10）。" },
+    { id:"c6k6", name:"智能规划方法的发展与常用方法对比", level:2, slides:"PPT 第13—15页",
+      plain:"规划方法从“写死规则”到“启发式搜索”，再到“强化学习和博弈论”，越来越能应对复杂多变的环境。",
+      formal:"发展：传统方法（规则系统和行为树等明确逻辑的算法，适用于静态简单场景）→ 中间过渡（引入启发式思维，如 A* 算法优化计算效率）→ 现代方法（强化学习与博弈论成为主流，智能体具备自主学习与协作能力）→ 未来方向（多智能体协作与深度学习融合）。方法对比：<table class='tbl'><tr><th>方法</th><th>优点</th><th>局限性</th><th>应用场景</th></tr><tr><td>基于规则系统</td><td>明确性（逻辑清晰）、高效性（简单环境表现好）</td><td>扩展性差、动态适应性低</td><td>医疗诊断（早期专家系统）、早期游戏 AI（贪吃蛇）</td></tr><tr><td>基于行为树</td><td>可维护性（易扩展修改）、结构化强</td><td>动态性有限</td><td>现代游戏 AI（FIFA 球员行为）</td></tr><tr><td>基于启发式搜索算法</td><td>效率高，适用于静态路径规划</td><td>动态环境性能下降，需频繁重新计算</td><td>机器人路径规划、迷宫问题</td></tr><tr><td>基于博弈论</td><td>理论扎实，适合多智能体间决策</td><td>计算复杂度高，实际部署难度大</td><td>交通调度、智能拍卖系统</td></tr><tr><td>基于强化学习</td><td>适应性强，能应对复杂动态环境</td><td>训练成本高，需要大量计算资源</td><td>自动驾驶、无人机导航</td></tr></table>",
+      example:"FIFA 游戏中球员行为用行为树；贪吃蛇用规则系统。",
+      pitfalls:["规则系统的局限是“扩展性差、动态适应性低”，行为树的局限是“动态性有限”，不要对调。"] },
+    { id:"c6k7", name:"遗传算法与蚁群算法", level:2, slides:"PPT 第19—20页",
+      plain:"遗传算法像选种育种：同时养一批方案，留好的、重新组合、偶尔变异；蚁群算法像蚂蚁留气味：走过的短路上“路标”更浓，后来者更愿意走。",
+      formal:"遗传算法中心思想：当选择太多时，让一群方案在多轮比较中逐渐变好；同时准备多种方案，保留表现好的，重新组合并加入少量变化。步骤：①准备一批不同方案；②挑出表现较好的方案；③组合优点，偶尔做小调整；④重复多轮直到结果满意。特点：多方案并行、避免过早定型、逐轮改善。应用：课程安排、配送路线、方案搭配。蚁群算法中心思想：让探索者留下“路标”，用群体经验逐渐找出更好的路径。步骤：①分头尝试不同道路；②走过后留下“气味记号”；③后来者更愿意走明显的路；④旧记号渐淡，继续发现新路线。特点：群体协作、强化好路径、持续探索。应用：物流配送、机器人巡检、网络路线、任务分配。",
+      example:"A* 重点寻找一条好路径；遗传算法同时比较、改进一群候选方案；蚁群算法让探索者共享路径经验。",
+      pitfalls:["遗传算法类比“选种育种”，蚁群算法类比“气味记号/路标”，不要混淆。"] },
+    { id:"c6k8", name:"多智能体任务划分与通信方式", level:2, slides:"PPT 第41—44页",
+      plain:"多个智能体的关系有三种：完全合作（目标一致）、完全竞争（你赢我输）、既合作又竞争。它们之间靠通信共享信息，可以广播、可以点名、也可以只跟邻居说。",
+      formal:"完全任务合作：所有智能体目标一致，通过协作最大化全局收益，强调团队协作和信息共享；典型应用：机器人群体协作、无人机编队、智能物流系统。完全竞争任务：智能体之间存在对立目标，呈竞争博弈关系，收益此消彼长，强调博弈关系和策略优化；典型应用：游戏 AI（围棋、Dota 2 AI）、自动驾驶竞赛。混合关系任务：既存在合作也存在竞争，任务复杂度较高，需在协作中兼顾个体利益；典型应用：智能交通系统（车辆既要避免碰撞又要快速通过）、经济市场模拟。通信是智能体之间协作的关键，用于共享信息、分配任务和协调行为；按通信范围和方式分为三类：广播通信（适合需要全局信息的场景）、针对性通信（适用于中等规模合作任务）、仅与邻居通信（大规模系统中实现协作的高效解决方案）。",
+      example:"无人机蜂群分布式协同完成侦查、包围和打击；无人机表演中数千架无人机实时共享位置和速度信息保持队形；AlphaStar 在星际争霸 II 中与其他智能体对抗。",
+      pitfalls:["智能交通系统属于混合关系任务，不是纯合作或纯竞争。","广播适合全局信息，邻居通信适合大规模系统。"] },
+    { id:"c6k9", name:"多智能体系统的结构与小世界网络", level:2, slides:"PPT 第32—37页",
+      plain:"小世界网络就是“六度分隔”：大家主要和身边人来往，但只要少数几条远距离的“捷径”，任何两个人之间就能通过很少的中间人联系上。",
+      formal:"多智能体系统的结构特征：等级层次结构、联盟结构、纯分布式结构；网络层次特性：小世界特性、无标度特性。小世界网络（Small-World Networks）：节点之间平均路径长度较短，大多数节点局部连接较多，同时存在少量长距离连接（“捷径”），信息传播速度快。小世界现象：Stanley Milgram 实验（1967 年），信件只能转发给熟人，约三分之一的信件经过平均六次转发到达目标，即六度分隔理论（Six Degrees of Separation）。WS 小世界模型（Watts & Strogatz, 1998）：建立含 N 个节点的最近邻耦合网络（每个节点与左右相邻的 K/2 个邻居连接，K 为偶数），再以概率 p 随机重连每条边。NW 小世界模型（Newman & Watts, 1999）：同样建立规则图，再以概率 p 随机在任意一对节点间增加边。注意：任意两节点间只能有一条边，且节点不允许与自身相连。小世界网络特点：平均路径长度很短；聚类系数较高；少量长程连接（捷径）在保持高聚类的同时显著降低平均路径长度。",
+      example:"把 MAS 中智能体之间的交互关系建模为网络：节点是智能体，边是通信或交互链路。",
+      pitfalls:["WS 模型是“随机化重连”，NW 模型是“随机化加边”。","Milgram 实验是 1967 年；WS 1998、NW 1999。","小世界的两大特征：平均路径短 + 聚类系数高。"] },
+    { id:"c6k10", name:"智能驾驶：工作系统与 AI 技术应用", level:2, slides:"PPT 第67—72页",
+      plain:"智能驾驶 = 传感器当“感官”感知环境，芯片和算法当“大脑”决策规划，控制系统当“身体”执行驾驶。",
+      formal:"智能驾驶指车辆通过集成先进的传感器、控制器和执行器等技术，实现部分或全部驾驶任务的自动化；技术包括自适应巡航控制（ACC）、车道保持辅助（LKA）、自动紧急制动（AEB）等。注意：自动驾驶 ≠ 无人驾驶。工作系统：传感器负责环境感知（感官），数据传送给芯片和算法进行决策与规划（大脑），控制系统执行命令、控制驱动车辆（身体躯干）。AI 技术应用：智能感知——深度学习算法（如 CNN）处理图像和点云数据识别分类物体，SLAM（Simultaneous Localization And Mapping）结合传感器用于车辆状态和定位；常见传感器有摄像头、超声波雷达、激光雷达、毫米波雷达、GPS、红外热成像传感器。智能规划——结合强化学习和深度 Q 网络（DQN）等算法做出最优驾驶决策（变道、超车、避障）。人机交互——语音识别和自然语言实现自然对话，提供导航、车况、紧急提醒。动力控制——PID 控制器和模糊控制等传统方法仍广泛使用，结合神经网络和遗传算法可进一步优化。从单车智能到多智能体协同：把交通环境视为多智能体系统，与周围车辆、行人实时互动与博弈，问题由“我该怎么走”转变为“我们该怎么一起走”；核心技术包括协同感知（V2V 共享盲区信息）、协同决策与规划（无信号灯路口协商通行、高速公路协同汇入）、协同控制（编队行驶减少风阻）。",
+      example:"实例：特斯拉 Autopilot（全局混合规划、多传感器融合 SLAM）、百度 Apollo（局部规划、激光点云 SLAM）、Waymo（视觉 SLAM）。",
+      pitfalls:["传感器负责“感知”，芯片和算法负责“决策与规划”，控制系统负责“执行”，三者角色不要对调。","智能驾驶不等于无人驾驶。"],
+      link:"综合第四章（CNN、SLAM 感知）、第五章（DQN 决策）与本章节的博弈论（多智能体协同）。" },
+    { id:"c6k11", name:"智能规划的发展历程与中外对比", level:1, slides:"PPT 第6—8页",
+      plain:"智能规划从早期的确定性规划，到引入概率模型、强化学习自适应规划，再到多智能体协同与可解释规划。",
+      formal:"早期确定性规划（1950s—1980s）：关注确定性环境，利用明确规则和模型生成行动序列；局限是假设环境无不确定性。不确定性引入与概率模型（1980s—2000s）：引入概率论和统计学方法；局限是很多不确定性因素仍未充分处理。强化学习与自适应规划（2000s—2010s）：向自适应、动态决策系统转变，智能体通过与环境交互学习最优策略；局限是需要大量训练数据、探索与利用的平衡。多智能体系统与协同规划（2010s 至今）：涉及多个智能体之间的协作和冲突管理。当前趋势（2020s 至今）：集成不确定性与解释性规划，深度学习与传统规划方法结合。对比：西方侧重理论驱动与算法创新、跨学科结合、开源共享（特斯拉自动驾驶、AlphaGo）；中国侧重工程化与应用场景驱动、政府推动与产业化、与大数据结合（百度 Apollo、京东无人仓库）。",
+      pitfalls:["五个阶段的时间顺序与特点要对应：确定性 → 概率模型 → 强化学习 → 多智能体 → 可解释集成。"] },
+    { id:"c6k12", name:"多智能体系统的研究方向", level:1, slides:"PPT 第45—48、56—57页",
+      plain:"多智能体研究有四个热门方向：多智能体学习（强化学习）、深度强化学习、分布式问题求解与规划、大模型赋能。",
+      formal:"多智能体学习：将机器学习引入多智能体系统，设计算法创建动态环境下的自适应智能体，强化学习是广泛研究的技术；方向包括交通管控、分布式监测、电子市场、机器人营救、机器人比赛、智能电网。深度强化学习：DQN 最初应用于 Atari 2600 的 2D 游戏，改进后平均得分提高 300%；AlphaGo 结合深度神经网络和 MCTS 击败围棋世界冠军；应用包括机器人控制、计算机视觉、自然语言处理、机器学习参数优化、博弈论。分布式问题求解：多个智能体共同解决一个问题，通常是合作性的，常用分布式约束推理模型（DCSP、DCOP）。分布式规划：研究处理多智能体系统不确定性的规范方法。大模型赋能：结合大模型的规划和推理能力，通过多个智能体协作解决复杂问题或模拟复杂环境；方向包括复杂问题解决、模拟现实世界环境、增强协调与合作、提高适应性和自主性、推进跨学科研究。",
+      pitfalls:["AlphaGo 结合的是深度神经网络和 MCTS（蒙特卡洛树搜索）。"] },
+    { id:"c6k13", name:"智能驾驶的国内热点、现存挑战与未来", level:1, slides:"PPT 第73—75页",
+      plain:"国内华为、小鹏、百度 Apollo、小米等都在推进智能驾驶；挑战来自技术、法律和基础设施三方面。",
+      formal:"热点技术：华为（5G 与 AI 融合智驾）、小鹏（深度学习智驾方案）、特斯拉（FSD 全自动驾驶硬件与 Autopilot 软件协同）、百度 Apollo（高精地图与实时数据融合，如萝卜快跑）、Google Waymo（L4 级自动驾驶）、小米（变焦 BEV 技术）。挑战：技术挑战——传感器精确度不够、数据量庞大算法要求极高、系统稳定性需保证、软硬件成本过高；法律和伦理挑战——责任归属、隐私保护；基础设施（环境）制约——道路未规范化，需要路端、通信端协同发展。",
+      pitfalls:["挑战分三类：技术、法律与伦理、基础设施。"],
+      link:"未来蓝图中“车路协同”与第六章多智能体协同规划思想一致。" }
+  ]
+};
+
+QS.ch6 = [
+  // ★★★ 6-1
+  { id:"c6q1", type:"choice", diff:"基础", kp:["c6k1"], q:"智能规划属于下列哪一类人工智能的一部分？", opts:["确定性人工智能","不确定性人工智能","强人工智能","符号主义"], a:"B",
+    an:"PPT 第5页：智能规划是不确定性人工智能的一部分，旨在设计和生成一系列行动或决策，帮助智能体在不确定、动态变化的环境中实现预定目标。", tip:"智能规划处理的是不确定、动态变化的环境。" },
+  { id:"c6q2", type:"choice", diff:"提高", kp:["c6k1"], q:"“智能体根据环境和目标，规划从起点到目标点的最优路径”描述的智能规划应用是：", opts:["战术制定","资源调度","路径规划","任务划分"], a:"C",
+    an:"PPT 第10页：路径规划是根据环境和目标规划从起点到目标点的最优路径，用于机器人导航、无人机物流、自动驾驶；战术制定是团队协作中动态调整策略；资源调度是资源有限时优化分配。", tip:"三类应用：路径规划（找路）、战术制定（配合）、资源调度（分配）。" },
+  { id:"c6q3", type:"term", diff:"基础", kp:["c6k1"], q:"名词解释：智能规划。",
+    a:"智能规划（Intelligent Planning）是指智能体通过分析目标、环境和约束条件，制定出最优行为序列的一种方法，其核心问题是在动态、不确定的环境中，如何让智能体做出合理的决策。智能规划是不确定性人工智能的一部分。",
+    an:"要点：分析目标、环境和约束条件；最优行为序列；动态不确定环境下的决策。", tip:"不要遗漏“约束条件”。" },
+  // ★★★ 6-2
+  { id:"c6q4", type:"choice", diff:"基础", kp:["c6k2"], q:"A* 算法的评价函数 f(x) = g(x) + h(x) 中，g(x) 和 h(x) 分别表示：", opts:["当前节点到目标点的估计代价；起点到当前节点的实际代价","起点到当前节点的实际代价；当前节点到目标点的启发式估计代价","起点到目标点的总代价；当前节点到目标点的实际代价","已扩展节点数；未扩展节点数"], a:"B",
+    an:"PPT 第18页：f(x) 是从起点到目标点的估计总代价；g(x) 是从起点到当前节点 n 的实际代价；h(x) 是从当前节点 n 到目标点的启发式估计代价。", tip:"g = 已走（实际），h = 未走（估计）。" },
+  { id:"c6q5", type:"calc", diff:"提高", kp:["c6k2"], q:"在网格地图中，起点 S 到三个候选节点 A、B、C 的实际代价 g 分别为 2、4、1，它们到目标 G 的启发式估计 h 分别为 6、1、3。按 A* 算法，下一步应扩展哪个节点？写出各节点的 f 值。",
+    a:"f(A) = 2 + 6 = 8；f(B) = 4 + 1 = 5；f(C) = 1 + 3 = 4。A* 总是拓展 f(x) 最小的节点，所以下一步扩展节点 C。",
+    an:"A* 继承 Dijkstra 的思想，总是拓展 f(x) 最小的节点，这样保证搜索到终点时必然是最短路径。", tip:"不是 g 最小也不是 h 最小，而是两者之和最小。" },
+  { id:"c6q6", type:"short", diff:"提高", kp:["c6k2"], q:"为什么单独使用启发式函数搜索可能无法保证路径最优？A* 算法如何解决这一矛盾？",
+    a:"广度优先搜索和 Dijkstra 向各方向扩展边界，在只需寻找单一目标时时间成本过高；启发式函数可以引导搜索优先朝目标推进、更快到达终点，但在存在障碍物时仅依赖启发式的优先级可能无法找到正确路径，形成速度与正确性的矛盾。A* 用 f(x) = g(x) + h(x)，一方面继承 Dijkstra 总是拓展 f(x) 最小节点的思想，保证搜索到终点时必然是最短路径；另一方面计算中考虑离终点的预估距离，减少或避免扩展没有希望的节点。",
+    an:"PPT 第17—18页。答出“速度与正确性的矛盾”和“g + h 兼顾两者”。", tip:"关键词：继承 Dijkstra + 引入启发式。" },
+  // ★★★ 6-3
+  { id:"c6q7", type:"choice", diff:"基础", kp:["c6k3"], q:"POMDP 相比 MDP 新引入的要素是：", opts:["状态集合和动作集合","状态转移概率和奖励函数","观测集合、观测模型和信念状态","折扣因子和价值函数"], a:"C",
+    an:"PPT 第24页：POMDP 引入观测集合 O、观测模型 P(o|s′,a) 和信念状态 b(s)，用于处理部分可观测环境中的不确定性。", tip:"MDP 完全可观测，POMDP 部分可观测。" },
+  { id:"c6q8", type:"choice", diff:"提高", kp:["c6k3"], q:"在 POMDP 中，决策者制定决策的依据是：", opts:["当前真实状态","信念状态（状态的概率分布）","上一时刻的动作","固定的规则表"], a:"B",
+    an:"PPT 第27页对比表：MDP 基于当前状态直接制定策略，POMDP 基于信念状态（状态的概率分布）进行决策。", tip:"信念状态通过贝叶斯更新动态修正。" },
+  { id:"c6q9", type:"short", diff:"综合", kp:["c6k3","c5k3"], q:"结合“老虎问题”，说明 MDP 与 POMDP 的区别，并指出 POMDP 复杂性体现在哪里。",
+    a:"MDP 假设环境完全可观测，智能体可直接感知真实状态并据此决策。老虎问题中决策者无法直接观测老虎的位置，只能通过“倾听”获得带噪声的部分线索（如听到“好像在左”），属于部分可观测环境，需要用 POMDP 建模：用信念状态（对老虎在哪扇门后的概率估计，开局左右各半）表示对真实状态的估计，每听一次就按耳朵的可靠程度用贝叶斯更新修正信念，再据此决策（听/推左门/推右门）。因此 POMDP 的复杂性体现在信念状态的动态更新以及对不确定性的处理上。",
+    an:"PPT 第25页：POMDP 的特点是在信息不完全、观测带噪声的情况下进行推断和决策；复杂性体现在信念状态动态更新与不确定性处理。", tip:"答题要点：完全可观测 vs 部分可观测、信念状态、贝叶斯更新。" },
+  // ★★★ 6-4
+  { id:"c6q10", type:"choice", diff:"基础", kp:["c6k4"], q:"多智能体系统的三个典型特点是：", opts:["集中控制、统一指挥、静态稳定","分布式协作、开放兼容、动态适应","同质、集中、竞争","感知、计算、通信"], a:"B",
+    an:"PPT 第31页：分布式协作（信息本地化、决策自主化）、开放兼容（成员多样化、系统可扩展）、动态适应（任务在变、关系在变）。", tip:"“感知、计算、通信、控制”是单个智能体的能力，不是 MAS 的特点。" },
+  { id:"c6q11", type:"choice", diff:"提高", kp:["c6k4"], q:"“不存在中央控制节点，智能体之间通过平等的通信和协商来协作，具有较高的灵活性和容错性”描述的是：", opts:["集中式多智能体系统","分布式多智能体系统","混合式多智能体系统","同质多智能体系统"], a:"B",
+    an:"PPT 第39页：分布式多智能体系统无中央控制节点，智能体平等通信协商（如分布式传感器网络）；集中式有中央控制智能体；混合式兼有两者的特点。", tip:"按“体系结构”分为集中式、分布式、混合式。" },
+  { id:"c6q12", type:"short", diff:"提高", kp:["c6k4"], q:"简述多智能体系统的定义，并写出三种分类方式及每种的类型。",
+    a:"多智能体系统（MAS）是一组具有感知、相互通讯、计算、控制与决策能力的智能体组成的系统。分类：①根据智能体类型：同质、异质多智能体系统；②根据体系结构：集中式、分布式、混合式多智能体系统；③根据任务类型：协作型、竞争型、混合型多智能体系统。",
+    an:"PPT 第30、38—40页。", tip:"三种分类依据与各自的类型要对应。" },
+  // ★★★ 6-5
+  { id:"c6q13", type:"choice", diff:"基础", kp:["c6k5"], q:"博弈论的基础三要素是：", opts:["状态、动作、奖励","参与者、策略集、收益","智能体、环境、状态","策略、价值、模型"], a:"B",
+    an:"PPT 第50页：参与者（至少 2 个）、策略集、收益。A 是强化学习要素，D 是智能体组成。", tip:"注意与强化学习要素区分。" },
+  { id:"c6q14", type:"calc", diff:"提高", kp:["c6k5"], q:"囚徒困境收益表如下（格式“自己, 对方”，单位：年）：（C, C）=（−1, −1），（C, D）=（−10, 0），（D, C）=（0, −10），（D, D）=（−5, −5）。①说明 D 为什么是每个参与人的严格占优策略；②找出纳什均衡；③（C, C）的结果比（D, D）更好，为什么它不是纳什均衡？",
+    a:"①若对方选 C，我选 C 得 −1，选 D 得 0，D 更好；若对方选 D，我选 C 得 −10，选 D 得 −5，D 更好。无论对方怎么选，选 D 坐牢时间都更短，所以 D 是严格占优策略。②双方都选 D，（D, D）互为最佳应对，是纳什均衡。③在（C, C）下，任何一方都可以单方面改为 D，把自己的收益从 −1 提高到 0，所以（C, C）不是纳什均衡，尽管双方总收益更高。",
+    an:"PPT 第51—54页。严格占优策略：无论对方如何决策都是最佳选择；纳什均衡：互为最佳应对，任意一方没有动机单方面改变策略。", tip:"（C, C）虽然总收益最高，但不稳定；这是囚徒困境的核心。" },
+  { id:"c6q15", type:"term", diff:"提高", kp:["c6k5"], q:"名词解释：纳什均衡。",
+    a:"两个参与人选择的策略组为 (S, T)，如果 S 为 T 的最佳应对，且 T 同时为 S 的最佳应对，则称策略组 (S, T) 为纳什均衡。在纳什均衡状态，任意一方均没有动机去改变策略；如果两人同时改变策略可能会更好，但单方面改变不会得到额外好处。",
+    an:"PPT 第54页。关键词：互为最佳应对、单方面改变无益。", tip:"与“严格占优策略”的定义区分开。" },
+  // ★★ 6-6
+  { id:"c6q16", type:"choice", diff:"基础", kp:["c6k6"], q:"下列规划方法与其局限的对应，错误的是：", opts:["基于规则系统——扩展性差，动态适应性低","基于行为树——动态性有限","基于启发式搜索算法——动态环境性能下降，需要频繁重新计算","基于强化学习——只能用于静态环境"], a:"D",
+    an:"PPT 第15页：基于强化学习的方法适应性强，能应对复杂动态环境，其局限是训练成本高、需要大量计算资源。", tip:"强化学习恰恰擅长复杂动态环境。" },
+  { id:"c6q17", type:"short", diff:"提高", kp:["c6k6"], q:"按 PPT 简述智能规划方法发展的四个阶段。",
+    a:"①传统方法：依赖规则系统和行为树等明确逻辑的算法，适用于静态和简单场景；②中间过渡：引入启发式思维，使用启发式搜索（如 A* 算法）优化计算效率；③现代方法：强化学习与博弈论成为主流，智能体具备自主学习与协作能力，能应对复杂动态环境；④未来方向：多智能体协作与深度学习融合，支持实时动态决策和大规模协作。",
+    an:"PPT 第13页。", tip:"顺序：规则 → 启发式 → 强化学习/博弈论 → 多智能体 + 深度学习。" },
+  // ★★ 6-7
+  { id:"c6q18", type:"choice", diff:"基础", kp:["c6k7"], q:"“准备一批不同方案→挑出表现较好的→组合优点并偶尔做小调整→重复多轮”描述的算法是：", opts:["A* 算法","蚁群算法","遗传算法","Q-learning"], a:"C",
+    an:"PPT 第19页遗传算法的四个步骤；蚁群算法的步骤是分头尝试→留下气味记号→后来者走明显的路→旧记号渐淡继续探索。", tip:"遗传 = 选种育种；蚁群 = 气味路标。" },
+  { id:"c6q19", type:"judge", diff:"提高", kp:["c6k7"], q:"蚁群算法中，旧的信息素记号会逐渐淡化，从而保证算法能持续探索新路线。", a:"正确",
+    an:"PPT 第20页：蚁群算法步骤④“旧记号渐淡，继续发现新路线”，特点包括持续探索。", tip:"强化好路径与持续探索并存。" },
+  // ★★ 6-8
+  { id:"c6q20", type:"choice", diff:"基础", kp:["c6k8"], q:"智能交通系统中车辆既要避免碰撞又要快速通过，这属于哪种多智能体任务？", opts:["完全任务合作","完全竞争任务","混合关系任务","单智能体任务"], a:"C",
+    an:"PPT 第41页：混合关系任务中智能体之间既存在合作也存在竞争，典型应用为智能交通系统、经济市场模拟。", tip:"合作 + 竞争并存 → 混合。" },
+  { id:"c6q21", type:"choice", diff:"提高", kp:["c6k8"], q:"在需要全局信息的场景中，多智能体之间适合采用的通信方式是：", opts:["仅与邻居通信","广播通信","针对性通信","不通信"], a:"B",
+    an:"PPT 第44页：广播通信适合需要全局信息的场景；针对性通信适用于中等规模合作任务；仅与邻居通信是大规模系统中实现协作的高效解决方案。", tip:"规模越大，通信范围越局部。" },
+  // ★★ 6-9
+  { id:"c6q22", type:"choice", diff:"基础", kp:["c6k9"], q:"小世界网络具有的典型特征不包括：", opts:["平均路径长度很短","聚类系数较高","少量长程连接（捷径）","所有节点之间完全连接"], a:"D",
+    an:"PPT 第37页：小世界网络平均路径长度很短、聚类系数较高、存在少量长程连接（捷径）。", tip:"六度分隔理论是小世界现象的体现。" },
+  { id:"c6q23", type:"choice", diff:"提高", kp:["c6k9"], q:"WS 小世界模型与 NW 小世界模型的区别在于：", opts:["WS 随机化加边，NW 随机化重连","WS 随机化重连，NW 随机化加边","WS 是规则图，NW 是随机图","两者没有区别"], a:"B",
+    an:"PPT 第35—36页：WS（Watts & Strogatz, 1998）以概率 p 随机重连每条边；NW（Newman & Watts, 1999）以概率 p 随机在任意一对节点间增加边。", tip:"WS 重连，NW 加边。" },
+  // ★★ 6-10
+  { id:"c6q24", type:"choice", diff:"基础", kp:["c6k10"], q:"在智能驾驶工作系统中，负责“环境感知”的部分是：", opts:["传感器","芯片和算法","控制系统","执行器"], a:"A",
+    an:"PPT 第68页：传感器负责环境感知（感官），芯片和算法负责决策与规划（大脑），控制系统执行命令、控制驱动车辆。", tip:"感官—大脑—身体三部分对应。" },
+  { id:"c6q25", type:"short", diff:"综合", kp:["c6k10","c4k2","c5k11"], q:"智能驾驶是全课程技术的综合应用。请说明智能驾驶在“感知”和“规划决策”两个环节分别用到了哪些课程中学习过的人工智能技术。",
+    a:"感知环节：使用深度学习算法（如卷积神经网络 CNN）处理图像和点云数据，识别和分类不同物体（第四章计算机视觉的目标检测、分割）；使用 SLAM（Simultaneous Localization And Mapping）结合传感器进行车辆状态估计与定位；传感器包括摄像头、超声波雷达、激光雷达、毫米波雷达、GPS、红外热成像传感器。规划决策环节：结合强化学习和深度 Q 网络（DQN）等算法，在复杂交通环境中做出变道、超车、避障等最优驾驶决策，并通过智能规划得出可行路径（第五章强化学习、第六章智能规划）。进一步地，把交通环境视为多智能体系统，与周围车辆行人博弈协同（协同感知、协同决策与规划、协同控制）。",
+    an:"PPT 第69—72页。按“感知 → 规划决策 → 多智能体协同”分层作答。", tip:"指出各技术所属章节（第四章 CNN/SLAM、第五章 DQN、第六章博弈与协同）。" },
+  // ★ 6-11
+  { id:"c6q26", type:"choice", diff:"基础", kp:["c6k11"], q:"智能规划发展的当前趋势是：", opts:["只使用确定性规则进行规划","集成不确定性与解释性规划，深度学习与传统规划方法结合","完全放弃概率模型","只研究单个智能体"], a:"B",
+    an:"PPT 第6页：当前智能规划正朝着集成不确定性与解释性规划发展，深度学习与传统规划方法的结合正在成为趋势。", tip:"强化学习与自适应规划的局限是“需要大量训练数据、探索与利用的平衡”。" },
+  // ★ 6-12
+  { id:"c6q27", type:"choice", diff:"基础", kp:["c6k12"], q:"PPT 中提到 AlphaGo 围棋算法结合了深度神经网络和：", opts:["A* 搜索","蒙特卡洛树搜索（MCTS）","遗传算法","蚁群算法"], a:"B",
+    an:"PPT 第46页：AlphaGo 围棋算法结合深度神经网络和 MCTS，成功击败了围棋世界冠军。", tip:"MCTS 在第27页也作为 POMDP 的近似求解方法出现。" },
+  // ★ 6-13
+  { id:"c6q28", type:"short", diff:"基础", kp:["c6k13"], q:"列举智能驾驶现存的三类挑战。",
+    a:"技术挑战：传感器精确度不够、数据量庞大算法要求极高、系统稳定性需保证、软硬件成本过高；法律和伦理挑战：事故责任归属、隐私保护；基础设施（环境）制约：道路未规范化，需要路端、通信端协同发展。",
+    an:"PPT 第74页三类挑战。", tip:"技术、法律伦理、基础设施三类。" }
+];
+
+/* ================= 期末模拟试卷 ================= */
+EXAM = {
+  title: "《人工智能导论》期末模拟试卷",
+  duration: 120, total: 100,
+  dist: [["第一章",13],["第二章",22],["第三章",22],["第四章",11],["第五章",21],["第六章",11]],
+  parts: [
+    { title: "一、选择题（每题 2 分，共 40 分）", qs: [
+      { id:"e01", type:"choice", score:2, kp:["c1k3"], q:"专家系统、If-Then 规则、国际象棋软件“深蓝”属于哪个流派的成果？", opts:["符号主义","连接主义","行为主义","进化主义"], a:"A", an:"符号主义通过操控符号和使用明确的规则实现智能，专家系统是其典型应用（PPT 第一章第14—16页）。", tip:"AlphaGo 才是行为主义。" },
+      { id:"e02", type:"choice", score:2, kp:["c1k5"], q:"1969 年明斯基和帕珀特指出单层感知器无法解决什么问题，导致连接主义研究陷入低谷？", opts:["与、或、非逻辑运算","线性不可分问题（如异或问题）","图像识别问题","语音识别问题"], a:"B", an:"PPT 第一章第32、34页：单层感知器无法解决线性不可分问题（如 XOR 问题）。", tip:"异或是经典反例。" },
+      { id:"e03", type:"choice", score:2, kp:["c1k1","c1k7"], q:"下列事件与时间对应正确的是：", opts:["1943 年——达特茅斯会议","1956 年——麦卡洛-皮茨神经元模型","1958 年——感知器模型","1969 年——反向传播算法提出"], a:"C", an:"1943 年 M-P 模型；1956 年达特茅斯会议；1958 年感知机；1969 年《感知器》一书指出 XOR 问题；反向传播在 1980 年代被重新发现并推广。", tip:"四个年份要与事件一一对应。" },
+      { id:"e04", type:"choice", score:2, kp:["c2k4"], q:"在猫狗分类数据集中，一只动物的“鼻子=较小、耳朵=直立、叫声=喵喵、类别=猫”构成一个：", opts:["特征向量","样例","假设空间","簇"], a:"B", an:"拥有标记（类别=猫）的样本称为样例；样例 = 样本 + 标记（PPT 第二章第18页）。", tip:"有标记 → 样例；无标记 → 样本。" },
+      { id:"e05", type:"choice", score:2, kp:["c2k5"], q:"下列关于训练集、验证集、测试集的说法，正确的是：", opts:["验证集用于最终评估模型的泛化能力","测试集用于调整网络层数等超参数","验证集是在训练集中划分出的一部分，用于调参","训练集通常占 10%—15%"], a:"C", an:"PPT 第二章第20、24—25页：验证集用于调参，是从训练集中划分出来的；测试集用于评估泛化能力；训练集通常占 70%—80%。", tip:"验证集调参，测试集评估。" },
+      { id:"e06", type:"choice", score:2, kp:["c2k11"], q:"以基尼指数为准则选择分支特征变量的决策树算法是：", opts:["ID3","C4.5","CART","K-Means"], a:"C", an:"PPT 第二章第37页：ID3 用信息增益，C4.5 用信息增益比，CART 用基尼指数。", tip:"按 ID3→C4.5→CART 记“增益→增益比→基尼”。" },
+      { id:"e07", type:"choice", score:2, kp:["c2k12"], q:"信息增益比是为了解决什么问题而提出的？", opts:["决策树过拟合","信息增益偏向选择取值较多的特征","基尼系数过大","训练数据太少"], a:"B", an:"PPT 第二章第35页：信息增益比是信息增益与该特征固有熵的比值，用于解决信息增益偏向选择取值较多的特征的问题。", tip:"取值多的特征天然容易获得更大的信息增益。" },
+      { id:"e08", type:"choice", score:2, kp:["c3k1"], q:"神经网络中必须引入激活函数的主要原因是：", opts:["减少参数数量","引入非线性特性，否则无论多少层输出都只是输入的线性组合","加快收敛速度","防止梯度消失"], a:"B", an:"PPT 第三章第9页：如果没有激活函数，无论神经网络有多少层，其输出都只是输入的线性组合，无法解决复杂的非线性问题。", tip:"激活函数的两个作用：引入非线性、控制输出范围。" },
+      { id:"e09", type:"choice", score:2, kp:["c3k5"], q:"PPT 中用 2×2 卷积核 [1 0; 0 1] 对输入左上角区域 [1 0; 2 4] 做卷积，结果是：", opts:["7","5","3","1"], a:"B", an:"对应元素相乘再相加：1×1 + 0×0 + 2×0 + 4×1 = 5。", tip:"只取对角线两个元素之和。" },
+      { id:"e10", type:"choice", score:2, kp:["c3k7"], q:"Transformer 需要位置编码是因为：", opts:["注意力机制不考虑词的先后顺序","位置编码能减少计算量","没有位置编码就无法进行矩阵乘法","位置编码用来替代残差连接"], a:"A", an:"PPT 第三章第69页：Attention 只在乎两个词像不像，完全不考虑谁在前谁在后，而“我打你”和“你打我”意思完全不同。", tip:"注意力本身对顺序不敏感。" },
+      { id:"e11", type:"choice", score:2, kp:["c3k8"], q:"只保留 Transformer 解码器中的 Masked Self-Attention + FFN，采用自回归语言模型“给定前缀预测下一个词”的模型是：", opts:["BERT","GPT","CNN","RNN"], a:"B", an:"PPT 第三章第76页：GPT 是 Decoder-only，用于生成；BERT 是 Encoder-only，用于理解。", tip:"BERT 理解，GPT 生成。" },
+      { id:"e12", type:"choice", score:2, kp:["c4k2"], q:"输出“多个边界框及其对应的类别标签”的计算机视觉任务是：", opts:["图像分类","目标检测","语义分割","图像生成"], a:"B", an:"PPT 第四章第19页表格：目标检测识别类别并定位位置，输出边界框 + 类别标签。", tip:"分类→标签，检测→框，分割→像素。" },
+      { id:"e13", type:"choice", score:2, kp:["c4k1"], q:"在计算机中，彩色图像用三个二维矩阵表示，分别代表：", opts:["长、宽、高","红色、绿色、蓝色通道","亮度、对比度、饱和度","灰度、边缘、纹理"], a:"B", an:"PPT 第四章第4页：彩色图像用三个二维矩阵表示，分别代表红色通道、绿色通道和蓝色通道，称为 RGB 图像。", tip:"RGB = 红绿蓝三个通道。" },
+      { id:"e14", type:"choice", score:2, kp:["c5k1"], q:"下列不属于强化学习区别于其他机器学习算法特点的是：", opts:["没有监督数据，只有奖励信号","奖励信号可能存在延迟","训练集带有类别标签","当前的动作影响后续接收到的数据"], a:"C", an:"PPT 第五章第5页：强化学习的三个特点是只有奖励信号、奖励可能延迟、动作影响后续数据；“带标签的训练集”是监督学习的特点。", tip:"强化学习没有标签。" },
+      { id:"e15", type:"choice", score:2, kp:["c5k3"], q:"马尔可夫决策过程 MDP 定义为（S, A, P, R, γ），其中 γ 表示：", opts:["状态集","动作集","状态转移概率","折扣因子"], a:"D", an:"PPT 第五章第52页：S 为有限状态集，A 为有限动作集，P 为状态转移概率，R 为回报函数，γ 为折扣因子（用来计算累积回报）。", tip:"五个字母的含义要能一一对应。" },
+      { id:"e16", type:"choice", score:2, kp:["c5k4"], q:"关于折扣因子 γ，下列说法正确的是：", opts:["γ 越小，策略越倾向于快速获取当前高奖励","γ 越大，策略越倾向于快速获取当前高奖励","γ 必须等于 1","折扣因子与收敛性无关"], a:"A", an:"PPT 第五章第59页：γ 越小，策略越倾向于快速获取当前高奖励；加入折扣后可获得良好的数学性质，如确保算法收敛性。", tip:"γ 小看重眼前，γ 大看重长远。" },
+      { id:"e17", type:"choice", score:2, kp:["c5k5"], q:"站在迷宫的岔路口，分别评估“向左走”“向右走”未来总收益的函数是：", opts:["状态价值函数 V","动作价值函数 Q","回报 G","奖励 R"], a:"B", an:"PPT 第五章第61页：动作价值函数（Q 函数）是“动作评分”，评估在某状态下选择某动作的未来总收益。", tip:"Q 比多看一个动作维度。" },
+      { id:"e18", type:"choice", score:2, kp:["c6k2"], q:"A* 算法的评价函数是：", opts:["f(x) = g(x) − h(x)","f(x) = g(x) + h(x)","f(x) = h(x)","f(x) = g(x) × h(x)"], a:"B", an:"PPT 第六章第18页：f(x) = g(x) + h(x)，g 为起点到当前节点的实际代价，h 为到目标点的启发式估计代价。", tip:"g + h。" },
+      { id:"e19", type:"choice", score:2, kp:["c6k3"], q:"在 POMDP 中，由于状态无法直接观测，智能体用于表示对真实状态估计的是：", opts:["价值函数","信念状态","策略","模型"], a:"B", an:"PPT 第六章第24页：POMDP 使用信念状态 b(s) 作为概率分布来表示对真实状态的估计，并通过贝叶斯更新动态更新。", tip:"POMDP = MDP + 观测集合 + 观测模型 + 信念状态。" },
+      { id:"e20", type:"choice", score:2, kp:["c6k4"], q:"多智能体系统的三个典型特点是：", opts:["集中控制、统一指挥、静态稳定","分布式协作、开放兼容、动态适应","同质、异质、混合","感知、通信、控制"], a:"B", an:"PPT 第六章第31页：分布式协作（信息本地化、决策自主化）、开放兼容（成员多样化、系统可扩展）、动态适应（任务在变、关系在变）。", tip:"“感知、通信、计算、控制”是智能体的能力。" }
+    ]},
+    { title: "二、判断题（每题 1 分，共 10 分）", qs: [
+      { id:"e21", type:"judge", score:1, kp:["c1k3"], q:"AlphaGo 击败柯洁是行为主义（强化学习）的成果。", a:"正确", an:"PPT 第一章第22、24页：行为主义以强化学习为核心方法，AlphaGo 是其成果。", tip:"深蓝是符号主义，无人驾驶是连接主义。" },
+      { id:"e22", type:"judge", score:1, kp:["c2k8"], q:"版本空间是与训练集一致的假设集合，是假设空间的子集。", a:"正确", an:"PPT 第二章第28页原文。", tip:"版本空间 ⊂ 假设空间。" },
+      { id:"e23", type:"judge", score:1, kp:["c2k13"], q:"决策树剪枝时，应该在训练集上评估候选子树并挑选拟合度最高的。", a:"错误", an:"PPT 第二章第39页：应用真实数据（非训练数据/验证集）评估一系列候选子树，挑选预测效果最好的。在训练集上评估会重新导致过拟合。", tip:"剪枝评估用验证集。" },
+      { id:"e24", type:"judge", score:1, kp:["c3k1"], q:"如果没有激活函数，无论神经网络有多少层，其输出都只是输入的线性组合。", a:"正确", an:"PPT 第三章第9页原文。", tip:"这是引入激活函数的原因。" },
+      { id:"e25", type:"judge", score:1, kp:["c3k7"], q:"在 Transformer 解码器的交叉注意力中，Query 来自编码器输出 H，Key/Value 来自解码器。", a:"错误", an:"PPT 第三章第74页：Key/Value 来自编码器输出 H，Query 来自解码器当前层的表示。题干说反了。", tip:"Q 来自解码器，K/V 来自编码器。" },
+      { id:"e26", type:"judge", score:1, kp:["c3k11"], q:"GAN 中判别器 D 的输出是一个 0～1 的概率值，1 代表它是真的，0 代表它是假的。", a:"正确", an:"PPT 第三章第82页原文。", tip:"生成器希望 D 把假判成真。" },
+      { id:"e27", type:"judge", score:1, kp:["c4k2"], q:"语义分割会为同一类别的每个实例分配唯一标识（如“猫1”“猫2”）。", a:"错误", an:"PPT 第四章第18页：为每个实例分配唯一标识的是实体分割；语义分割不区分同一类别的多个实例。", tip:"语义不区分实例，实体区分。" },
+      { id:"e28", type:"judge", score:1, kp:["c5k1"], q:"强化学习与监督学习一样，都依赖一组带类别标签的训练样本。", a:"错误", an:"PPT 第五章第5页：强化学习没有监督数据，只有奖励信号。", tip:"监督学习有标签，强化学习只有奖励。" },
+      { id:"e29", type:"judge", score:1, kp:["c5k10"], q:"Q-learning 是在线（On-Policy）强化学习算法。", a:"错误", an:"PPT 第五章第47页：Q-learning、DQN 属于离线（Off-Policy）学习；在线学习例子有 Sarsa、PPO、A3C。", tip:"Q-learning 可以利用他人经验，是离线学习。" },
+      { id:"e30", type:"judge", score:1, kp:["c6k10"], q:"智能驾驶就是无人驾驶，两者含义完全相同。", a:"错误", an:"PPT 第六章第67页明确：自动驾驶 ≠ 无人驾驶；智能驾驶是实现部分或全部驾驶任务的自动化。", tip:"记住 PPT 的“自动驾驶≠无人驾驶”。" }
+    ]},
+    { title: "三、填空题（每题 2 分，共 10 分）", qs: [
+      { id:"e31", type:"fill", score:2, kp:["c2k5"], q:"按照 PPT，数据集中训练集通常占 ______。", a:["70%-80%","70%—80%","70%-80","70%～80%","70%~80%","70%—80","70%~80"], an:"PPT 第二章第20页：训练集 70%—80%，验证集 10%—15%，测试集 10%—15%。", tip:"填写比例范围。" },
+      { id:"e32", type:"fill", score:2, kp:["c3k3"], q:"除输入层外其他层的层数称为神经网络的深度，即等于隐藏层个数加 ______。", a:["1","一"], an:"PPT 第三章第14页：深度 = 隐藏层个数 + 1（输出层）。", tip:"深度不含输入层。" },
+      { id:"e33", type:"fill", score:2, kp:["c3k10"], q:"RNN 中每一时刻的隐层状态 s_t 由上一时刻的隐层输出和 ______ 共同决定。", a:["当前时刻的输入","当前时刻的输入x_t","当前输入","当前时刻的输入x_t"], an:"PPT 第三章第55页。", tip:"两个来源：上一时刻的隐层状态 + 当前输入。" },
+      { id:"e34", type:"fill", score:2, kp:["c5k3"], q:"马尔可夫决策过程在马尔可夫过程的基础上增加了动作、奖励和 ______。", a:["折扣因子","折扣因子γ","折扣"], an:"PPT 第五章第52页。", tip:"MDP 五元组 (S, A, P, R, γ)。" },
+      { id:"e35", type:"fill", score:2, kp:["c6k9"], q:"WS 小世界模型通过随机化______构建，NW 小世界模型通过随机化加边构建。", a:["重连","重连边","边重连","随机重连"], an:"PPT 第六章第35—36页：WS 以概率 p 随机重连每条边；NW 以概率 p 随机加边。", tip:"WS 重连，NW 加边。" }
+    ]},
+    { title: "四、名词解释（每题 4 分，共 16 分）", qs: [
+      { id:"e36", type:"term", score:4, kp:["c5k3"], q:"马尔可夫性质", a:"未来只与现在有关，与过去无关；给定当前时刻的状态，将来与历史无关。当前状态涵盖了历史中的所有相关信息，一旦当前状态已知即可忽略其余历史状态信息。这一性质简化了状态转移的建模和分析，是许多强化学习算法的基础。", an:"答出“未来只与现在有关、与过去无关”得 2 分；说明“当前状态包含历史所有信息 / 条件独立”得 1 分；说明意义得 1 分。", tip:"不要与 MDP 的定义混淆。" },
+      { id:"e37", type:"term", score:4, kp:["c6k5"], q:"纳什均衡", a:"两个参与人选择的策略组为 (S, T)，如果 S 为 T 的最佳应对，且 T 同时为 S 的最佳应对，则称策略组 (S, T) 为纳什均衡。在纳什均衡状态，任意一方均没有动机去改变策略；单方面改变不会得到额外好处。", an:"写出“互为最佳应对”得 3 分；说明“任意一方没有动机单方面改变策略”得 1 分。", tip:"与严格占优策略区分。" },
+      { id:"e38", type:"term", score:4, kp:["c2k9"], q:"监督学习", a:"在一个典型的监督学习中，训练集有标签，目标是找到能够区分正样本和负样本的决策边界，需要据此拟合一个假设函数，对应分类任务。", an:"“训练集有标签”得 2 分；“找到区分正负样本的决策边界 / 拟合假设函数”得 2 分。", tip:"对比无监督学习：没有标签，分为聚类、降维、关联规则。" },
+      { id:"e39", type:"term", score:4, kp:["c3k6"], q:"自注意力（Self-Attention）", a:"自注意力中 Query、Key、Value 都来自同一句话，每个词都能参考其他词，不是按顺序传递而是直接“互看”，得到更懂上下文的表示。它对所有位置的注意力矩阵可以一次性并行计算，更容易捕捉远距离依赖。", an:"“Q/K/V 来自同一句话”得 2 分；“每个词直接互看、得到上下文表示”得 1 分；说明并行或长距离依赖优势得 1 分。", tip:"与一般注意力（Q 与 K/V 来源不同）的区别是“同源”。" }
+    ]},
+    { title: "五、简答题（每题 6 分，共 18 分）", qs: [
+      { id:"e40", type:"short", score:6, kp:["c1k3"], q:"简述人工智能三大流派的核心思路与核心技术，并各举一个代表性成果。", a:"符号主义：思路是智能行为可通过操控符号和使用明确规则实现；核心技术是规则和逻辑编程、专家系统；成果如国际象棋软件、医学诊断系统。连接主义：思路是模拟人脑结构，由大量简单计算单元相互连接实现智能；核心技术是神经网络、深度学习；成果如图像识别、语音识别、自动驾驶。行为主义：思路是关注智能体与环境的互动，通过试错和学习适应环境；核心技术是强化学习（奖励和惩罚机制）；成果如 AlphaGo、机器人导航。", an:"每个流派 2 分：思路 1 分 + 技术/成果 1 分。", tip:"不要把 AlphaGo 归为符号主义或连接主义。" },
+      { id:"e41", type:"short", score:6, kp:["c2k11","c2k13"], q:"简述决策树构建的三个步骤，并说明为什么需要对决策树进行剪枝。", a:"三个步骤：①特征变量选择——选择合适的变量直接决定最终预测效果；②决策树的生成——从根节点开始按最优特征递归划分数据，数据纯度达到一定标准或样本量不足时停止；③决策树的剪枝。剪枝原因：完全生长的树可能过拟合，即高度拟合训练集但测试集表现不佳；过度学习了训练数据中的个性化规则，导致真实数据环境下预测效果变差，需要适当剪枝以获得较好的泛化效果。", an:"三个步骤各 1 分（共 3 分）；答出“过拟合”及“训练集表现好但测试集表现差”得 2 分；说明剪枝获得泛化效果得 1 分。", tip:"三个步骤顺序不能乱。" },
+      { id:"e42", type:"short", score:6, kp:["c4k2"], q:"比较图像分类、目标检测、图像分割三个任务的输出，并说明语义分割与实体分割的区别。", a:"图像分类：输出一个类别标签（如“猫”），解决图像“是什么”的问题。目标检测：输出多个边界框及其对应的类别标签（如“猫：[x1,y1,x2,y2]”），先检测区域是否存在目标再分类。图像分割：对每个像素分类，输出像素级别的类别标签（如每个像素标记为“猫”“狗”或“背景”）。语义分割给出像素级类别标签但不区分同一类别的多个实例；实体分割给出像素级类别标签并为每个实例分配唯一标识（如“猫1”“猫2”）。", an:"三个任务的输出各 1 分（共 3 分）；语义分割与实体分割的区别 3 分（各说对一个要点得 1—2 分）。", tip:"分类→标签，检测→框 + 标签，分割→像素标签。" }
+    ]},
+    { title: "六、计算/综合题（共 6 分）", qs: [
+      { id:"e43", type:"calc", score:6, kp:["c3k5","c5k4"], q:"（1）（3 分）输入矩阵第一行为 1 0 1 3，第二行为 2 4 4 8，第三行为 30 0 1 5，第四行为 0 2 2 4。用 2×2 卷积核 [1 0; 0 1]、步长 1、无填充进行卷积，写出完整的输出特征图。（2）（3 分）某智能体依次获得奖励 R_{t+1}=2，R_{t+2}=1，R_{t+3}=4，折扣因子 γ=0.5，求回报 G_t。",
+        a:"（1）输出 3×3：5 4 9 / 2 5 9 / 32 2 5。（2）G_t = R_{t+1} + γR_{t+2} + γ²R_{t+3} = 2 + 0.5×1 + 0.25×4 = 2 + 0.5 + 1 = 3.5。",
+        an:"（1）每个位置取“左上 + 右下”之和，9 个数全对得 3 分，错 1—2 个扣 1 分，错 3 个及以上不得分。（2）公式写对得 1 分，第 2 项乘 γ 得 1 分，第 3 项乘 γ² 且结果正确得 1 分。", tip:"卷积是对应相乘再相加；回报中第 k 个奖励的折扣是 γ^(k−1)。" }
+    ]}
+  ]
+};
+
+/* ================= 25 天复习计划 ================= */
+PLAN = [
+  { day:1, date:"12月8日", content:"第一章 1.1—1.4 节：AI 定义与“由能入智”、强弱 AI、<b>三大流派（★★★）</b>、流派总结。先通读第一章卡片，把三大流派的“思路—技术—成果”表格背下来。", questions:"第一章第 1—8 题", hours:"2 小时" },
+  { day:2, date:"12月9日", content:"第一章 1.3 发展历程（★★★）与 1.4 研究领域、中国 AI 与未来方向。画一张时间轴：1943→1956→1958→1969→1980s→2006→2012→2017→2020s。", questions:"第一章第 9—19 题", hours:"2 小时" },
+  { day:3, date:"12月10日", content:"第二章 2.1—2.2：机器学习定义（T/P/E/A）、推理方式、发展时间线、<b>数据集概念（样本/特征/标记/样例）</b>。用猫狗表格复述每个术语。", questions:"第二章第 1—9 题", hours:"2.5 小时" },
+  { day:4, date:"12月11日", content:"第二章 2.2—2.5：<b>训练/验证/测试集划分</b>、模型与训练、评价指标、假设空间与版本空间、监督 vs 无监督。", questions:"第二章第 10—21 题", hours:"2.5 小时" },
+  { day:5, date:"12月12日", content:"第二章 3.2 决策树（一）：结构与分类过程、<b>构建三步骤与 ID3/C4.5/CART</b>。", questions:"第二章第 22—26 题", hours:"2.5 小时" },
+  { day:6, date:"12月13日", content:"第二章 3.2 决策树（二）：<b>信息增益/信息增益比/基尼系数</b>、剪枝、优缺点。做信息增益计算题。", questions:"第二章第 27—33 题", hours:"2.5 小时" },
+  { day:7, date:"12月14日", content:"第二章 3.3 聚类：簇、有效性指标、距离度量、聚类算法分类、应用。复习第一、二章错题本。", questions:"第二章第 34—39 题 + 错题重做", hours:"2.5 小时" },
+  { day:8, date:"12月15日", content:"第三章 1.1（一）：<b>人工神经元公式 y=f(Σxw+θ)</b>、激活函数作用、单层感知机结构与学习规则。手算一遍感知机更新题。", questions:"第三章第 1—6 题", hours:"3 小时" },
+  { day:9, date:"12月16日", content:"第三章 1.1（二）：多层网络（宽度/深度）、<b>BP 网络正向/反向传播</b>与链式法则、BP 缺点、Hopfield/RBF。", questions:"第三章第 7—10 题", hours:"3 小时" },
+  { day:10, date:"12月17日", content:"第三章 1.2—1.3 与 2.1：<b>卷积神经网络</b>——为什么用卷积、卷积计算步骤、经典 CNN。完成卷积计算题。", questions:"第三章第 11—13 题、第 23—24 题", hours:"3 小时" },
+  { day:11, date:"12月18日", content:"第三章 2.2—2.3：RNN 公式与 CNN+RNN 应用、<b>注意力机制与自注意力（Q/K/V）</b>。", questions:"第三章第 14—16 题、第 25—26 题", hours:"3 小时" },
+  { day:12, date:"12月19日", content:"第三章 2.4：<b>Transformer 架构</b>——缩放点积注意力、多头、位置编码、编码器/解码器、掩码、交叉注意力、自回归生成。", questions:"第三章第 17—20 题", hours:"3 小时" },
+  { day:13, date:"12月20日", content:"第三章 2.4.8—3.2：BERT vs GPT、GAN、深度学习发展史、框架、应用与挑战。复习第三章错题。", questions:"第三章第 21—22、27—33 题 + 错题重做", hours:"3 小时" },
+  { day:14, date:"12月21日", content:"第四章全部：<b>CV 定义与图像表示</b>、工作原理三阶段、发展历程、<b>分类/检测/分割区别</b>、行为分析、三维视觉、应用与局限。", questions:"第四章第 1—14 题", hours:"2.5 小时" },
+  { day:15, date:"12月22日", content:"第五章 5.1：<b>强化学习定义与特点</b>、组成八要素、Agent 属性与环境、策略、奖励假设。", questions:"第五章第 1—6、19—22 题", hours:"3 小时" },
+  { day:16, date:"12月23日", content:"第五章 5.2：分类方式——有/无模型、基于值/策略/Actor-Critic、回合/单步更新、在线/离线学习、Q-learning 与 DQN。", questions:"第五章第 23—30 题", hours:"3 小时" },
+  { day:17, date:"12月24日", content:"第五章 5.3：<b>马尔可夫性质与 MDP</b>、<b>回报与折扣因子</b>（做回报计算题）。", questions:"第五章第 7—12 题", hours:"3 小时" },
+  { day:18, date:"12月25日", content:"第五章 5.3—5.4：<b>V 函数与 Q 函数及分解式</b>、最优价值函数与最优策略、强化学习应用。复习第五章错题。", questions:"第五章第 13—18、31 题 + 错题重做", hours:"3 小时" },
+  { day:19, date:"12月26日", content:"第六章 6.1—6.2：智能规划概念、<b>A* 算法 f=g+h</b>（做 f 值比较题）、方法对比、遗传/蚁群算法。", questions:"第六章第 1—6、16—19 题", hours:"3 小时" },
+  { day:20, date:"12月27日", content:"第六章 6.2—6.3：<b>MDP 与 POMDP 对比</b>（老虎问题）、多智能体系统概念/特点/分类、任务划分与通信、小世界网络。", questions:"第六章第 7—12、20—23 题", hours:"3 小时" },
+  { day:21, date:"12月28日", content:"第六章 6.3—6.4：<b>博弈论三要素、囚徒困境、占优策略、纳什均衡</b>（做收益表分析题）、研究方向、智能驾驶系统与 AI 技术、挑战。", questions:"第六章第 13—15、24—28 题", hours:"3 小时" },
+  { day:22, date:"12月29日", content:"全课程串联：看“知识图谱”页，把三大流派 → 各章、MDP → POMDP、CNN → CV、DQN → 智能驾驶这几条线自己讲一遍。重做所有错题。", questions:"错题本全部重做", hours:"3 小时" },
+  { day:23, date:"12月30日", content:"<b>模拟考试</b>：限时 120 分钟完成模拟卷，对照评分标准自评，统计各章失分。", questions:"模拟试卷（全套）", hours:"3 小时", tag:"mock" },
+  { day:24, date:"12月31日", content:"<b>查漏补缺（一）</b>：针对模拟卷失分最多的两章，重新打开对应知识点卡片背诵，并重做该章练习题。", questions:"失分章节练习题重做", hours:"3 小时", tag:"mock" },
+  { day:25, date:"1月1日", content:"<b>查漏补缺（二）</b>：通读错题本；快速过一遍六个 ★★★ 知识点卡片；检查“已掌握”标记是否全部打勾。", questions:"错题本 + ★★★ 知识点回顾", hours:"2.5 小时", tag:"mock" }
+];
+
+/* ===================== 渲染逻辑 ===================== */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const LVL_TXT = {3:"★★★ 必考",2:"★★ 常考",1:"★ 了解"};
+const LVL_WHY = {3:"PPT 反复强调 / 篇幅大 / 属于本章核心",2:"PPT 有明确小节讲解，常以选择、简答形式出现",1:"PPT 仅作介绍性提及，了解即可"};
+const store = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+const state = {
+  wrong: store.get("ai_review_wrong", {}),
+  fav: store.get("ai_review_fav", {}),
+  mastered: store.get("ai_review_mastered", {}),
+  answered: store.get("ai_review_answered", {})
+};
+function saveAll(){ store.set("ai_review_wrong", state.wrong); store.set("ai_review_fav", state.fav); store.set("ai_review_mastered", state.mastered); store.set("ai_review_answered", state.answered); }
+const allQ = {}; Object.keys(QS).forEach(c => QS[c].forEach(q => allQ[q.id] = q)); EXAM.parts.forEach(p => p.qs.forEach(q => allQ[q.id] = q));
+const ansTxt = q => Array.isArray(q.a) ? q.a.join(" / ") : q.a;
+const TITLES = Object.assign({}, KP, {exam:{title:"期末模拟试卷（错题）", points:[]}});
+const kpName = {}; Object.keys(KP).forEach(c => KP[c].points.forEach(p => kpName[p.id] = p.name));
+
+function esc(s){ return String(s); }
+function kpLink(id){ return `<span class="kp-chip" onclick="jumpToKp('${id}')">${kpName[id]||id}</span>`; }
+window.jumpToKp = function(id){
+  showView("kp");
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.open = true; el.parentElement.closest("details") && (el.parentElement.closest("details").open = true);
+  toggleSidebar(false);
+  setTimeout(()=>{ el.scrollIntoView({behavior:"smooth", block:"start"}); el.style.outline="3px solid var(--accent)"; setTimeout(()=>el.style.outline="", 1500); }, 50);
+};
+
+/* ---------- 侧边栏 ---------- */
+function renderSidebar(){
+  const box = $("#sideChapters"); box.innerHTML = "";
+  Object.keys(KP).forEach((c, i) => {
+    const ch = KP[c];
+    const d = document.createElement("details"); d.className = "chap-item";
+    d.innerHTML = `<summary><span class="num">${i+1}</span><span>${ch.title}</span><span class="bar"><i style="width:${state.mastered[c]?100:0}%"></i></span></summary>
+      <div class="kp-list">${ch.points.map(p=>`<a href="#" onclick="event.preventDefault();jumpToKp('${p.id}')"><span class="lvl lvl${p.level}">${"★".repeat(p.level)}</span>${p.name}</a>`).join("")}</div>`;
+    box.appendChild(d);
+  });
+  const pct = Math.round(Object.values(state.mastered).filter(Boolean).length / Object.keys(KP).length * 100);
+  $("#progressBar").style.width = pct + "%"; $("#sideProgress").style.width = pct + "%";
+  $("#progressText").textContent = pct + "%"; $("#sideProgressText").textContent = `${Object.values(state.mastered).filter(Boolean).length} / ${Object.keys(KP).length} 章已掌握`;
+  $("#wrongCount").textContent = Object.keys(state.wrong).length ? `(${Object.keys(state.wrong).length})` : "";
+}
+window.toggleMastered = function(c, btn){
+  state.mastered[c] = !state.mastered[c]; saveAll(); renderSidebar();
+  btn.textContent = state.mastered[c] ? "✓ 已掌握" : "标记已掌握"; btn.classList.toggle("done", !!state.mastered[c]);
+};
+
+/* ---------- 知识点 ---------- */
+function renderKp(){
+  const box = $("#kpContainer"); box.innerHTML = "";
+  Object.keys(KP).forEach((c, i) => {
+    const ch = KP[c];
+    const d = document.createElement("details"); d.className = "chapter"; d.id = "chap-" + c; if(i===0) d.open = true;
+    d.innerHTML = `<summary><span class="lvl lvl3" style="font-size:13px">第${["一","二","三","四","五","六"][i]}章</span><h2>${ch.title}</h2>
+      <div class="meta"><span>${ch.points.length} 个知识点 · ${QS[c].length} 道题</span><button class="master-btn ${state.mastered[c]?"done":""}" onclick="event.stopPropagation();toggleMastered('${c}',this)">${state.mastered[c]?"✓ 已掌握":"标记已掌握"}</button></div></summary>
+      <div class="chapter-body"><div class="intro"><b>本章在讲什么：</b>${ch.intro}</div>${ch.points.map(p => kpCard(p)).join("")}
+      <div class="map-links" style="margin-top:10px"><div><b>与其他章节的联系：</b>${ch.links}</div></div></div>`;
+    box.appendChild(d);
+  });
+  const totalKp = Object.values(KP).reduce((s,c)=>s+c.points.length,0), totalQ = Object.values(QS).reduce((s,c)=>s+c.length,0);
+  $("#statKp").textContent = totalKp; $("#statQ").textContent = totalQ;
+  $("#statRow").innerHTML = Object.keys(KP).map((c,i)=>`<div class="stat"><b>${KP[c].points.length}</b><span>第${["一","二","三","四","五","六"][i]}章 知识点（${QS[c].length} 题）</span></div>`).join("");
+}
+function kpCard(p){
+  return `<details class="kp" id="${p.id}"><summary><span class="lvl lvl${p.level}">${LVL_TXT[p.level]}</span><span class="kname">${p.name}</span><span class="slides">${p.slides||""}</span></summary>
+    <div class="kp-body">
+      <h4>通俗理解</h4><p>${p.plain}</p>
+      <h4>课本式标准表述</h4><p>${p.formal}</p>
+      ${p.formula?`<h4>关键公式 / 原理</h4>${p.formula}`:""}
+      ${p.example?`<h4>典型例子</h4><div class="example">${p.example}</div>`:""}
+      ${p.pitfalls && p.pitfalls.length?`<h4>常见易错点</h4>${p.pitfalls.map(x=>`<div class="pitfall">${x}</div>`).join("")}`:""}
+      <h4>重要程度判断理由</h4><p class="why">${LVL_WHY[p.level]}。${p.why||""}</p>
+      ${p.link?`<h4>章节联系</h4><p class="why">${p.link}</p>`:""}
+    </div></details>`;
+}
+
+/* ---------- 题目 ---------- */
+const TYPE_NAME = {choice:"选择题", judge:"判断题", fill:"填空题", term:"名词解释", short:"简答题", calc:"计算/分析题"};
+function renderQuiz(target, list, prefix, showRemove){
+  const box = $(target); box.innerHTML = "";
+  if(!Object.keys(list).length){ box.innerHTML = `<div class="empty">这里还没有题目。去“练习题”里做题，答错的题会自动出现在这里。</div>`; return; }
+  Object.keys(list).forEach(c => {
+    const title = document.createElement("div");
+    title.innerHTML = `<h2 style="font-size:18px;margin:14px 0 10px">${TITLES[c].title} <small style="font-weight:400;color:var(--muted);font-size:13px">本章共 ${KP[c].points.length} 个知识点，共 ${list[c].length} 道题</small></h2>`;
+    box.appendChild(title);
+    list[c].forEach((q, idx) => box.appendChild(qCard(q, prefix + q.id, idx, showRemove)));
+  });
+}
+function qCard(q, domId, idx, showRemove){
+  const el = document.createElement("div"); el.className = "qcard"; el.id = domId; el.dataset.q = q.id;
+  el.innerHTML = `<div class="qhead"><span class="qid">第${idx+1}题</span><span class="tag t-${q.type}">${TYPE_NAME[q.type]}</span><span class="tag d-${q.diff}">${q.diff}</span><span class="kp-refs">${(q.kp||[]).map(kpLink).join("")}</span></div>
+    <div class="stem">${q.q}</div><div class="qbody"></div>
+    <div class="ans-box"><div><span class="lbl">标准答案：</span>${ansTxt(q)}</div><div><span class="lbl">解析：</span>${q.an}</div>${q.tip?`<div class="tip">⚠️ 易错提醒：${q.tip}</div>`:""}</div>
+    <div class="qfoot"><button class="star ${state.fav[q.id]?"on":""}" title="收藏" onclick="toggleFav('${q.id}',this)">★</button><span class="result"></span><span class="spacer"></span>${showRemove?`<button class="btn small ghost" onclick="removeWrong('${q.id}')">移出错题本</button>`:""}</div>`;
+  const body = $(".qbody", el), ans = $(".ans-box", el), res = $(".result", el);
+  const finish = (ok) => {
+    const r = state.answered[q.id] || (state.answered[q.id] = {});
+    if(ok === false){ state.wrong[q.id] = true; } else if(ok === true && state.wrong[q.id]){ delete state.wrong[q.id]; }
+    r.done = true; saveAll(); renderSidebar(); renderQuizStats();
+    if(ok === true || ok === false){ res.textContent = ok ? "✓ 回答正确" : "✗ 回答错误，已加入错题本"; res.className = "result " + (ok ? "ok" : "bad"); }
+  };
+  if(q.type === "choice"){
+    const opts = document.createElement("div"); opts.className = "opts";
+    q.opts.forEach((o, i) => {
+      const b = document.createElement("button"); b.className = "opt"; b.innerHTML = `<b>${String.fromCharCode(65+i)}.</b><span>${o}</span>`;
+      b.onclick = () => {
+        const pick = String.fromCharCode(65+i), ok = pick === q.a;
+        $$(".opt", opts).forEach(x => x.disabled = true);
+        if(!ok) b.classList.add("wrong");
+        $$(".opt", opts)[q.a.charCodeAt(0)-65].classList.add("correct");
+        ans.classList.add("show"); finish(ok);
+      };
+      opts.appendChild(b);
+    });
+    body.appendChild(opts);
+  } else if(q.type === "judge"){
+    const row = document.createElement("div"); row.className = "opts judge-row";
+    ["正确","错误"].forEach(t => {
+      const b = document.createElement("button"); b.className = "opt"; b.textContent = t;
+      b.onclick = () => {
+        const ok = t === q.a; $$(".opt", row).forEach(x => x.disabled = true);
+        b.classList.add(ok ? "correct" : "wrong"); if(!ok) $$(".opt", row)[t === "正确" ? 1 : 0].classList.add("correct");
+        ans.classList.add("show"); finish(ok);
+      };
+      row.appendChild(b);
+    });
+    body.appendChild(row);
+  } else {
+    const b = document.createElement("button"); b.className = "btn ghost"; b.textContent = "显示答案";
+    b.onclick = () => { const on = ans.classList.toggle("show"); b.textContent = on ? "隐藏答案" : "显示答案"; if(on) finish(null); };
+    body.appendChild(b);
+  }
+  return el;
+}
+window.toggleFav = function(id, btn){ if(state.fav[id]) delete state.fav[id]; else state.fav[id] = true; saveAll(); btn.classList.toggle("on", !!state.fav[id]); if($("#view-wrong").classList.contains("active")) renderWrong(); };
+window.removeWrong = function(id){ delete state.wrong[id]; delete state.fav[id]; saveAll(); renderWrong(); renderSidebar(); };
+function renderWrong(){
+  const list = {}; Object.keys(QS).forEach(c => { const arr = QS[c].filter(q => state.wrong[q.id] || state.fav[q.id]); if(arr.length) list[c] = arr; });
+  const ex = EXAM.parts.reduce((a,p)=>a.concat(p.qs),[]).filter(q => state.wrong[q.id] || state.fav[q.id]); if(ex.length) list.exam = ex;
+  renderQuiz("#wrongContainer", list, "w-", true);
+}
+function renderQuizStats(){
+  const done = Object.keys(state.answered).filter(k => state.answered[k].done).length, total = Object.keys(allQ).length;
+  $("#quizStats").innerHTML = `<div class="stat"><b>${done}/${total}</b><span>已做练习题</span></div><div class="stat"><b>${Object.keys(state.wrong).length}</b><span>错题本</span></div><div class="stat"><b>${Object.keys(state.fav).length}</b><span>收藏</span></div>`;
+}
+
+/* ---------- 知识图谱 ---------- */
+function renderMap(){
+  const c = $("#mapContainer");
+  c.innerHTML = `<div class="map-root">
+    <div class="map-node">人工智能导论<br><small style="font-weight:400">让机器做人能做的事：由“能”入“智”</small></div>
+    <div class="map-cols">${Object.keys(KP).map((k,i)=>`<div class="map-col"><h4>${["一","二","三","四","五","六"][i]}、${KP[k].title}</h4><ul>${KP[k].points.map(p=>`<li><span class="lvl lvl${p.level}" style="font-size:9px;padding:1px 4px">${"★".repeat(p.level)}</span> ${p.name}</li>`).join("")}</ul></div>`).join("")}</div>
+    <div class="map-links">${[
+      ["三大流派贯穿全课程","符号主义 → 第6章传统逻辑规划（规则系统、A*）；连接主义 → 第3章深度神经网络、第4章计算机视觉；行为主义 → 第5章强化学习、第6章智能规划中的强化学习。"],
+      ["第2章流程是方法论骨架","数据集 → 模型 → 训练 → 评估：第3章的神经网络、第4章的 CNN 分类器、第5章的 DQN 都遵循“训练集/验证集/测试集”的划分与评估。"],
+      ["第1章历史 = 后面各章的伏笔","1943 M-P 神经元、1958 感知机、1969 XOR 困境 → 第3章单层感知机局限与多层网络；1986 反向传播 → 第3章 BP 网络；CNN/LSTM → 第3章；AlphaGo → 第5章强化学习应用。"],
+      ["第3章 → 第4章","CNN（卷积层提取边缘/纹理特征）是图像分类、目标检测、语义分割等视觉任务的核心方法（AlexNet、ResNet 同时出现在两章）。"],
+      ["第3章 → 第5章","深度神经网络 + Q-learning = Deep Q Network（DQN）；第5章 DeepSeek-R1 用强化学习训练大模型，而大模型正是第3章 Transformer/GPT 的演化产物。"],
+      ["第5章 → 第6章","MDP（S, A, P, R, γ）在第5章是强化学习的数学基础，在第6章是动态环境规划模型；POMDP 在 MDP 上增加观测集合与信念状态。"],
+      ["第6章综合全课程","智能驾驶 = 第4章视觉感知（CNN、SLAM）+ 第5章强化学习决策（DQN）+ 多智能体协同（博弈论、纳什均衡）。"]
+    ].map(x=>`<div><b>${x[0]}</b><br>${x[1]}</div>`).join("")}</div></div>`;
+}
+
+/* ---------- 计划 ---------- */
+function renderPlan(){
+  const box = $("#planContainer");
+  box.innerHTML = `<table class="plan-table"><thead><tr><th>天数</th><th>日期</th><th>复习内容</th><th>要做的题</th><th>预计用时</th></tr></thead><tbody>${
+    PLAN.map(p=>`<tr class="${p.tag||""}"><td class="d">Day ${p.day}</td><td>${p.date}</td><td>${p.content}</td><td>${p.questions}</td><td>${p.hours}</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- 模拟试卷 ---------- */
+const EXAM_STATE = { started:false, finished:false, answers:{}, timer:null, remain:0 };
+function renderExam(){
+  const box = $("#examContainer");
+  $("#examIntro").textContent = `满分 ${EXAM.total} 分，建议用时 ${EXAM.duration} 分钟。各章分值：${EXAM.dist.map(d=>`${d[0]} ${d[1]} 分`).join("，")}。客观题（选择、判断、填空）交卷后自动计分；主观题给出评分标准，可对照自评。`;
+  if(!EXAM_STATE.started){
+    box.innerHTML = `<div class="exam-panel"><div class="score-box"><h2>${EXAM.title}</h2><p>共 ${EXAM.parts.reduce((s,p)=>s+p.qs.length,0)} 题，${EXAM.total} 分，限时 ${EXAM.duration} 分钟。开始后倒计时启动，中途可切换页面浏览，交卷后显示得分与错题解析。</p>
+      <p id="lastScore"></p><button class="btn" style="font-size:16px;padding:10px 28px" onclick="startExam()">开始考试</button></div></div>`;
+    const last = store.get("ai_review_last_score", null); if(last) $("#lastScore").textContent = `上次成绩：${last} 分`;
+    return;
+  }
+  if(EXAM_STATE.finished){ return; }
+  let html = `<div class="exam-bar"><span>剩余时间</span><span class="timer" id="examTimer">--:--</span><span id="examDone"></span><button class="btn bad" onclick="submitExam(true)">交卷</button><span style="font-size:13px;color:var(--muted)">客观题选完自动记录；交卷后自动判分</span></div>`;
+  EXAM.parts.forEach((part, pi) => {
+    html += `<div class="part-title">${part.title}（共 ${part.qs.reduce((s,q)=>s+q.score,0)} 分）</div>`;
+    part.qs.forEach((q, qi) => {
+      const idx = `${pi}-${qi}`;
+      html += `<div class="qcard" id="ex-${idx}"><div class="qhead"><span class="qid">${qi+1}.</span><span class="tag">${q.score} 分</span><span class="kp-refs">${(q.kp||[]).map(kpLink).join("")}</span></div><div class="stem">${q.q}</div><div class="qbody"></div>
+        <div class="ans-box"><div><span class="lbl">参考答案：</span>${ansTxt(q)}</div><div><span class="lbl">评分标准：</span>${q.an}</div>${q.tip?`<div class="tip">易错提醒：${q.tip}</div>`:""}</div><div class="result"></div></div>`;
+    });
+  });
+  box.innerHTML = html;
+  EXAM.parts.forEach((part, pi) => part.qs.forEach((q, qi) => {
+    const idx = `${pi}-${qi}`, card = $("#ex-" + idx), body = $(".qbody", card);
+    if(q.type === "choice"){
+      const opts = document.createElement("div"); opts.className = "opts";
+      q.opts.forEach((o, i) => { const b = document.createElement("button"); b.className = "opt"; b.innerHTML = `<b>${String.fromCharCode(65+i)}.</b><span>${o}</span>`;
+        b.onclick = () => { EXAM_STATE.answers[idx] = String.fromCharCode(65+i); $$(".opt", opts).forEach(x => x.classList.remove("sel")); b.classList.add("sel"); b.style.borderColor = "var(--primary)"; updateExamDone(); }; opts.appendChild(b); });
+      body.appendChild(opts);
+    } else if(q.type === "judge"){
+      const row = document.createElement("div"); row.className = "opts judge-row";
+      ["正确","错误"].forEach(t => { const b = document.createElement("button"); b.className = "opt"; b.textContent = t; b.onclick = () => { EXAM_STATE.answers[idx] = t; $$(".opt", row).forEach(x => x.style.borderColor = ""); b.style.borderColor = "var(--primary)"; updateExamDone(); }; row.appendChild(b); });
+      body.appendChild(row);
+    } else if(q.type === "fill"){
+      const inp = document.createElement("input"); inp.className = "fill-input"; inp.placeholder = "在此填写答案"; inp.value = EXAM_STATE.answers[idx] || ""; inp.oninput = () => { EXAM_STATE.answers[idx] = inp.value; updateExamDone(); }; body.appendChild(inp);
+    } else {
+      const ta = document.createElement("textarea"); ta.className = "fill-input"; ta.rows = 3; ta.placeholder = "可在此写下要点（不参与自动判分）"; ta.value = EXAM_STATE.answers[idx] || ""; ta.oninput = () => EXAM_STATE.answers[idx] = ta.value; body.appendChild(ta);
+    }
+  }));
+  updateExamDone();
+  clearInterval(EXAM_STATE.timer); tickExam(); EXAM_STATE.timer = setInterval(tickExam, 1000);
+}
+function updateExamDone(){ const n = Object.keys(EXAM_STATE.answers).length; $("#examDone").textContent = `已作答 ${n} 题`; }
+function tickExam(){
+  const t = Math.max(0, EXAM_STATE.remain--); const m = Math.floor(t/60), s = t%60;
+  const el = $("#examTimer"); if(el) el.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  if(t === 0){ clearInterval(EXAM_STATE.timer); submitExam(false); }
+}
+window.startExam = function(){ EXAM_STATE.started = true; EXAM_STATE.finished = false; EXAM_STATE.answers = {}; EXAM_STATE.remain = EXAM.duration * 60; renderExam(); window.scrollTo({top:0, behavior:"smooth"}); };
+window.submitExam = function(manual){
+  if(manual && !confirm("确定交卷吗？交卷后将显示得分与解析。")) return;
+  clearInterval(EXAM_STATE.timer); EXAM_STATE.finished = true;
+  let auto = 0, autoTotal = 0;
+  EXAM.parts.forEach((part, pi) => part.qs.forEach((q, qi) => {
+    const idx = `${pi}-${qi}`, card = $("#ex-" + idx), ans = EXAM_STATE.answers[idx] || "", res = $(".result", card), ab = $(".ans-box", card);
+    ab.classList.add("show");
+    if(q.type === "choice" || q.type === "judge" || q.type === "fill"){
+      autoTotal += q.score;
+      let ok;
+      if(q.type === "fill"){ ok = q.a.some(a => ans.trim().replace(/\s/g,"") === a.trim().replace(/\s/g,"")); }
+      else ok = ans === q.a;
+      if(ok) auto += q.score;
+      if(ok) state.answered[q.id] = Object.assign(state.answered[q.id]||{}, {done:true}); else state.wrong[q.id] = true;
+      res.textContent = ok ? `✓ +${q.score} 分` : `✗ 0 分（你的答案：${ans || "未作答"}）`; res.className = "result " + (ok ? "ok" : "bad");
+      if(q.type === "choice" || q.type === "judge") $$(".opt", card).forEach(b => { const pick = q.type === "choice" ? b.textContent.trim().slice(0,1) : b.textContent.trim(); if(pick === q.a) b.classList.add("correct"); else if((q.type==="choice"?b.textContent.trim().slice(0,1):b.textContent.trim()) === ans) b.classList.add("wrong"); });
+    } else {
+      const inp = document.createElement("input"); inp.type = "number"; inp.min = 0; inp.max = q.score; inp.className = "selfscore"; inp.placeholder = `0-${q.score}`; inp.value = store.get("ai_review_self_" + q.id, "");
+      inp.oninput = () => { store.set("ai_review_self_" + q.id, inp.value); updateExamScore(); };
+      res.innerHTML = `对照评分标准自评：`; res.className = "result"; res.appendChild(inp); res.appendChild(document.createTextNode(" 分"));
+    }
+  }));
+  store.set("ai_review_auto", auto); store.set("ai_review_auto_total", autoTotal); saveAll(); renderSidebar(); renderQuizStats();
+  const bar = $(".exam-bar"); if(bar){ bar.innerHTML = `<div style="flex:1"><b>已交卷。</b>客观题自动得分 <b id="examAuto">${auto}</b> / ${autoTotal} 分，自评合计 <b id="examSelf"></b> 分，<b style="font-size:20px;color:var(--primary)">总分 <span id="examTotal"></span> / ${EXAM.total}</b>
+      <button class="btn ghost" onclick="startExam()">重新做一遍</button></div>`; }
+  updateExamScore(); window.scrollTo({top:0, behavior:"smooth"});
+};
+function updateExamScore(){
+  let self = 0; $$(".selfscore").forEach(i => self += Number(i.value) || 0);
+  const auto = store.get("ai_review_auto", 0), total = auto + self;
+  if($("#examAuto")) $("#examAuto").textContent = auto; if($("#examSelf")) $("#examSelf").textContent = self; if($("#examTotal")) $("#examTotal").textContent = total;
+  store.set("ai_review_last_score", total);
+}
+
+/* ---------- 视图切换 / 搜索 / 主题 ---------- */
+function showView(v){
+  $$(".view").forEach(s => s.classList.remove("active")); $("#view-" + v).classList.add("active");
+  $$("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if(v === "wrong") renderWrong();
+  toggleSidebar(false);
+}
+$$("#tabs button").forEach(b => b.onclick = () => showView(b.dataset.view));
+function toggleSidebar(force){
+  const open = force === undefined ? !$("#sidebar").classList.contains("open") : force;
+  $("#sidebar").classList.toggle("open", open);
+  $("#scrim").style.display = open ? "block" : "none";
+  document.body.style.overflow = open ? "hidden" : "";
+}
+$("#menuBtn").onclick = () => toggleSidebar();
+$("#scrim").onclick = () => toggleSidebar(false);
+$("#search").addEventListener("input", e => {
+  const kw = e.target.value.trim().toLowerCase(); const has = kw.length > 0;
+  const match = txt => txt.toLowerCase().includes(kw);
+  $$("#kpContainer details.kp").forEach(d => {
+    const ok = has && match(d.textContent); d.classList.toggle("hidden", has && !ok); if(ok){ d.open = true; d.parentElement.closest("details").open = true; }
+  });
+  $$("#kpContainer details.chapter").forEach(d => { if(has) d.classList.toggle("hidden", !$$("details.kp:not(.hidden)", d).length); else d.classList.remove("hidden"); });
+  $$("#quizContainer .qcard").forEach(c => { const q = allQ[c.dataset.q]; const ok = has && match(q.q + ansTxt(q) + q.an + (q.kp||[]).map(k=>kpName[k]).join("")); c.classList.toggle("hidden", has && !ok); });
+  if(has){ showView("kp"); const first = $("#kpContainer details.kp:not(.hidden)"); if(first) setTimeout(()=>first.scrollIntoView({behavior:"smooth", block:"start"}), 50); }
+});
+$("#themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; store.set("ai_review_theme", t); };
+document.documentElement.dataset.theme = store.get("ai_review_theme", window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+/* ---------- 启动 ---------- */
+renderKp(); renderSidebar(); renderQuiz("#quizContainer", QS, "q-", false); renderQuizStats(); renderMap(); renderPlan(); renderExam();
+function wrapTables(){
+  $$("table").forEach(t => {
+    if(t.parentElement && t.parentElement.classList.contains("tbl-wrap")) return;
+    const w = document.createElement("div"); w.className = "tbl-wrap";
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+}
+wrapTables();
+</script>
+</body>
+</html>
